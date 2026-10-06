@@ -1,16 +1,20 @@
 name: 云端视频制作
-run-name: "${{ github.event_name == 'push' && github.ref_name == 'codex/video-08' && '视频 08 三版交付' || github.event_name == 'push' && '视频 06/07 两组交付（每组 3 版）' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
+run-name: "${{ (github.event_name == 'push' && github.ref_name == 'codex/video-02-08-extra' || inputs.delivery == 'additional-02-08') && '视频 02–08 新增 14 版（7 包，每包 2 支）' || github.event_name == 'push' && github.ref_name == 'codex/video-08' && '视频 08 三版交付' || github.event_name == 'push' && '视频 06/07 两组交付（每组 3 版）' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
 on:
   push:
-    branches: [codex/video-06-07, codex/video-08]
+    branches: [codex/video-06-07, codex/video-08, codex/video-02-08-extra]
     paths:
       - .github/workflows/cloud-video.yml
       - scripts/package_video_group.py
-      - examples/video-06/**
-      - examples/video-07/**
-      - examples/video-08/**
+      - examples/video-*/**
+      - studio/背景素材/**
   workflow_dispatch:
     inputs:
+      delivery:
+        description: single 为单支制作；additional-02-08 按已确认方案制作 14 支新增版
+        type: choice
+        options: [single, additional-02-08]
+        default: single
       video:
         description: 原视频
         type: choice
@@ -47,7 +51,7 @@ permissions:
   contents: read
 jobs:
   render:
-    if: github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && inputs.delivery != 'additional-02-08'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -126,7 +130,7 @@ jobs:
           compression-level: 0
 
   render_groups:
-    if: github.event_name == 'push'
+    if: github.event_name == 'push' && github.ref_name != 'codex/video-02-08-extra'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
@@ -174,6 +178,60 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: geo-${{ matrix.video }}-three-videos-${{ github.run_id }}
+          path: outputs/delivery/${{ matrix.video }}/*.mp4
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  render_additions:
+    if: (github.event_name == 'push' && github.ref_name == 'codex/video-02-08-extra') || (github.event_name == 'workflow_dispatch' && inputs.delivery == 'additional-02-08')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        video: [video-02, video-03, video-04, video-05, video-06, video-07, video-08]
+    env:
+      OMP_NUM_THREADS: '4'
+      VIDEO_ID: ${{ matrix.video }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: 安装视频工具与中文字体
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          python -m pip install -r requirements.txt
+      - name: 准备抠像模型并检查字幕逻辑
+        run: |
+          python scripts/download_models.py --rvm
+          python -m unittest discover -s tests -v
+      - name: 制作两个新增完整版本
+        run: |
+          variants=(blue-neon-095 cafe-sticker-090)
+          backgrounds=("studio/背景素材/蓝调创作室.png" "studio/背景素材/暖色咖啡厅.png")
+          styles=(electric bubble)
+          speeds=(0.95 0.90)
+          for i in "${!variants[@]}"; do
+            variant="${variants[$i]}"
+            python make_video.py "examples/$VIDEO_ID/source.mp4" \
+              --srt "examples/$VIDEO_ID/additional.srt" \
+              --background "${backgrounds[$i]}" \
+              --style "${styles[$i]}" \
+              --speed "${speeds[$i]}" \
+              --style-json "examples/$VIDEO_ID/styles/$variant.json" \
+              --mode full --approve-preview \
+              --output-dir "outputs/$VIDEO_ID/$variant-full"
+          done
+      - name: 按原片只收集两个新增 MP4
+        run: python scripts/package_video_group.py "$VIDEO_ID" --batch additional --stage-dir "outputs/delivery/$VIDEO_ID"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geo-${{ matrix.video }}-additional-two-videos-${{ github.run_id }}
           path: outputs/delivery/${{ matrix.video }}/*.mp4
           if-no-files-found: error
           retention-days: 7

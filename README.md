@@ -58,6 +58,8 @@ bash scripts/setup_cloud.sh --with-asr
 
 第 8 段同样制作三版，单独打成一个只含上述三个 MP4 的 ZIP。推送 `codex/video-08` 分支后，在该次成功运行的 Artifacts 下载 `geo-video-08-three-videos-*`。
 
+第 2–8 段另各新增两版，共 **14 支完整视频、7 个 ZIP**。新增版为 `blue-neon-095.mp4`（0.95 倍速、蓝调创作室、紫绿漫画字幕）和 `cafe-sticker-090.mp4`（0.90 倍速、暖色咖啡厅、绿橙贴纸字幕）。每包只放同一原片的这两个新增 MP4。推送 `codex/video-02-08-extra` 分支会自动制作并按组发布 `geo-video-02-additional-two-videos-*` 至 `geo-video-08-additional-two-videos-*`。详见 [新增两版交付说明](docs/video-02-08-additions.md)。
+
 云端文件不会自动出现在这台 Mac。`git pull` 更新的是仓库里的程序、素材和字幕，Actions 生成的成片要通过上述下载入口获取。
 
 ## 文件位置
@@ -65,7 +67,7 @@ bash scripts/setup_cloud.sh --with-asr
 | 位置 | 内容 |
 |---|---|
 | `examples/video-01` 至 `video-08` | 8 段原片与原片时间轴字幕；第 6–8 段字幕由 ASR 初识并修正了明显术语，仍需逐字复核 |
-| `studio/` | 原有字幕、抠像、漫画渲染程序与 3 张背景图 |
+| `studio/` | 字幕、抠像、漫画渲染程序与 5 张背景图 |
 | `make_video.py` | macOS / Linux 通用、无窗口的运行入口 |
 | `scripts/` | 安装、模型准备、打包和下载工具 |
 | `outputs/`、`downloads/` | 新成片与下载结果，不进入 Git |

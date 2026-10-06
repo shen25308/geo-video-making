@@ -1,0 +1,24 @@
+{
+  "font_size": 56,
+  "max_width": 0.96,
+  "faux_bold": 2.5,
+  "stroke_width": 5.1,
+  "outer_stroke_width": 3.2,
+  "shadow_x": 7,
+  "shadow_y": 10,
+  "text_color": "#F4B4FFFF",
+  "stroke_color": "#201438FF",
+  "outer_stroke_color": "#FFF1FFFF",
+  "shadow_color": "#482F8FEE",
+  "accent_color": "#D6FF5EFF",
+  "highlight_words": {
+    "GEO": "#D6FF5EFF",
+    "AI": "#D6FF5EFF",
+    "Landing Page": "#D6FF5EFF",
+    "llms.txt": "#D6FF5EFF",
+    "营业时间": "#D6FF5EFF",
+    "索引": "#D6FF5EFF",
+    "幻觉": "#D6FF5EFF",
+    "门店": "#D6FF5EFF"
+  }
+}

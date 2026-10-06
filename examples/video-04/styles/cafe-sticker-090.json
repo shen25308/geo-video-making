@@ -1,0 +1,25 @@
+{
+  "font_size": 55,
+  "max_width": 0.96,
+  "faux_bold": 1.3,
+  "stroke_width": 0.35,
+  "outer_stroke_width": 1.5,
+  "shadow_x": 9,
+  "shadow_y": 11,
+  "background_color": "#FFF3D6FF",
+  "text_color": "#153F36FF",
+  "stroke_color": "#153F36FF",
+  "outer_stroke_color": "#FFFFFFFF",
+  "shadow_color": "#E68A32FF",
+  "highlight_words": {
+    "robots.txt": "#D84814FF",
+    "AI": "#D84814FF",
+    "Cloudflare": "#D84814FF",
+    "GPT": "#D84814FF",
+    "GEO": "#D84814FF",
+    "SEO": "#D84814FF",
+    "Google Index": "#D84814FF",
+    "立刻": "#D84814FF",
+    "一篇文章": "#D84814FF"
+  }
+}

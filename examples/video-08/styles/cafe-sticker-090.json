@@ -1,0 +1,27 @@
+{
+  "font_size": 55,
+  "max_width": 0.96,
+  "faux_bold": 1.3,
+  "stroke_width": 0.35,
+  "outer_stroke_width": 1.5,
+  "shadow_x": 9,
+  "shadow_y": 11,
+  "background_color": "#FFF3D6FF",
+  "text_color": "#153F36FF",
+  "stroke_color": "#153F36FF",
+  "outer_stroke_color": "#FFFFFFFF",
+  "shadow_color": "#E68A32FF",
+  "highlight_words": {
+    "Personal Agent": "#D84814FF",
+    "十万美金": "#D84814FF",
+    "天使轮": "#D84814FF",
+    "Muse": "#D84814FF",
+    "Manus": "#D84814FF",
+    "前三名": "#D84814FF",
+    "Nobody cares": "#D84814FF",
+    "投资人": "#D84814FF",
+    "十到二十倍": "#D84814FF",
+    "Pivot": "#D84814FF",
+    "相信": "#D84814FF"
+  }
+}

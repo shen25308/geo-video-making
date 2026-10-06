@@ -36,6 +36,11 @@ digital-human model files; do not use them as cloud startup commands.
   nested ZIPs out of these download packages. The video-06/07 Actions run
   publishes two artifacts, each with three MP4s; the video-08 run publishes
   one artifact with three MP4s.
+- The additional batch for video-02 through video-08 adds two new full videos
+  per source: `blue-neon-095` and `cafe-sticker-090`. Use the source-timeline
+  `additional.srt` (only line breaks differ from `source.srt`) and the matching
+  style JSONs. Package with `--batch additional`: seven ZIPs, each containing
+  only that source's two newly added MP4s. See docs/video-02-08-additions.md.
 - If attachments are unavailable, use the repository's cloud-video.yml Actions
   workflow for artifact delivery. GitHub access in a connector is not proof of
   authenticated gh access. If dispatch is unavailable, provide the exact branch,

@@ -1,0 +1,27 @@
+{
+  "font_size": 56,
+  "max_width": 0.96,
+  "faux_bold": 2.5,
+  "stroke_width": 5.1,
+  "outer_stroke_width": 3.2,
+  "shadow_x": 7,
+  "shadow_y": 10,
+  "text_color": "#F4B4FFFF",
+  "stroke_color": "#201438FF",
+  "outer_stroke_color": "#FFF1FFFF",
+  "shadow_color": "#482F8FEE",
+  "accent_color": "#D6FF5EFF",
+  "highlight_words": {
+    "TL;DR": "#D6FF5EFF",
+    "Too long; didn't read.": "#D6FF5EFF",
+    "摘要": "#D6FF5EFF",
+    "GEO": "#D6FF5EFF",
+    "AI": "#D6FF5EFF",
+    "Blog": "#D6FF5EFF",
+    "H1": "#D6FF5EFF",
+    "H2": "#D6FF5EFF",
+    "H3": "#D6FF5EFF",
+    "Bullet Points": "#D6FF5EFF",
+    "结构": "#D6FF5EFF"
+  }
+}

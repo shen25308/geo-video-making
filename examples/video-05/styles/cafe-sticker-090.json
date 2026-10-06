@@ -1,0 +1,27 @@
+{
+  "font_size": 55,
+  "max_width": 0.96,
+  "faux_bold": 1.3,
+  "stroke_width": 0.35,
+  "outer_stroke_width": 1.5,
+  "shadow_x": 9,
+  "shadow_y": 11,
+  "background_color": "#FFF3D6FF",
+  "text_color": "#153F36FF",
+  "stroke_color": "#153F36FF",
+  "outer_stroke_color": "#FFFFFFFF",
+  "shadow_color": "#E68A32FF",
+  "highlight_words": {
+    "GEO": "#D84814FF",
+    "王宁": "#D84814FF",
+    "泡泡玛特": "#D84814FF",
+    "CEO": "#D84814FF",
+    "象棋": "#D84814FF",
+    "围棋": "#D84814FF",
+    "零和博弈": "#D84814FF",
+    "AI模型": "#D84814FF",
+    "赢家通吃": "#D84814FF",
+    "小而美": "#D84814FF",
+    "上市公司": "#D84814FF"
+  }
+}
