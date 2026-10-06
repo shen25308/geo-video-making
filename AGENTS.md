@@ -17,7 +17,7 @@ digital-human model files; do not use them as cloud startup commands.
 
 ## Production
 
-- Originals and source-timeline SRTs are in `examples/video-01` to `video-05`.
+- Originals and source-timeline SRTs are in `examples/video-01` to `video-08`.
 - Read README.md and docs/云端操作指南.md. Preserve existing source media and
   reviewed subtitles. Use a fresh `outputs/` directory for every render.
 - For a new source/background pair, create an 8-second preview, show it, and
@@ -34,7 +34,8 @@ digital-human model files; do not use them as cloud startup commands.
   `scripts/package_video_group.py`: one ZIP per source, containing only the
   full MP4 variants at the ZIP root. Keep subtitles, reports, previews, and
   nested ZIPs out of these download packages. The video-06/07 Actions run
-  must publish exactly two artifacts, each with three MP4s.
+  publishes two artifacts, each with three MP4s; the video-08 run publishes
+  one artifact with three MP4s.
 - If attachments are unavailable, use the repository's cloud-video.yml Actions
   workflow for artifact delivery. GitHub access in a connector is not proof of
   authenticated gh access. If dispatch is unavailable, provide the exact branch,

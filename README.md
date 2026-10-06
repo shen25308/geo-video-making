@@ -56,13 +56,15 @@ bash scripts/setup_cloud.sh --with-asr
 
 第 6、7 段素材的六版成片按原视频分组交付：`video-06` 和 `video-07` 各一个下载 ZIP，每个 ZIP 根目录只有 `office-comic-097.mp4`、`study-bubble-093.mp4`、`plants-electric-088.mp4` 三个完整视频，没有字幕、报告、预览或内层 ZIP。推送 `codex/video-06-07` 分支会运行该两组交付；在成功运行的 Artifacts 下载两个 `geo-video-06-three-videos-*` / `geo-video-07-three-videos-*` 文件即可。单次手动制作仍使用上面的通用交付方式。
 
+第 8 段同样制作三版，单独打成一个只含上述三个 MP4 的 ZIP。推送 `codex/video-08` 分支后，在该次成功运行的 Artifacts 下载 `geo-video-08-three-videos-*`。
+
 云端文件不会自动出现在这台 Mac。`git pull` 更新的是仓库里的程序、素材和字幕，Actions 生成的成片要通过上述下载入口获取。
 
 ## 文件位置
 
 | 位置 | 内容 |
 |---|---|
-| `examples/video-01` 至 `video-07` | 7 段原片与原片时间轴字幕；第 6、7 段字幕由 ASR 初识并修正了明显术语，仍需逐字复核 |
+| `examples/video-01` 至 `video-08` | 8 段原片与原片时间轴字幕；第 6–8 段字幕由 ASR 初识并修正了明显术语，仍需逐字复核 |
 | `studio/` | 原有字幕、抠像、漫画渲染程序与 3 张背景图 |
 | `make_video.py` | macOS / Linux 通用、无窗口的运行入口 |
 | `scripts/` | 安装、模型准备、打包和下载工具 |
@@ -78,7 +80,7 @@ bash scripts/setup_cloud.sh --with-asr
 - 换背景使用 RVM MobileNetV3 ONNX CPU，静态图片背景，输出统一 30 fps。输入需为已转正、偶数尺寸、方形像素的 SDR 视频，AAC 音轨或无声音。
 - 复杂遮挡、头发和快速手势需要预览检查。不会重新生成输入人物或声音。
 - 默认使用 CPU，不假定云端环境有 NVIDIA GPU。当前项目不包含文生视频或数字人口型生成环境。
-- GitHub Actions 会消耗账号的运行额度及临时产物存储，具体以账号设置为准。通用单版制作由手动触发；推送 `codex/video-06-07` 分支会自动制作第 6、7 段的两组交付。
+- GitHub Actions 会消耗账号的运行额度及临时产物存储，具体以账号设置为准。通用单版制作由手动触发；推送 `codex/video-06-07` 或 `codex/video-08` 分支会自动制作对应的分组交付。
 - 模型首次运行需联网下载，安装脚本已提供预下载入口；权重不进 Git。
 
 依赖来源与许可见 [第三方说明](THIRD_PARTY.md)。

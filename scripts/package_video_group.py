@@ -13,7 +13,7 @@ VARIANTS = ("office-comic-097", "study-bubble-093", "plants-electric-088")
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("video_id", choices=("video-06", "video-07"))
+    parser.add_argument("video_id", choices=("video-06", "video-07", "video-08"))
     parser.add_argument("--outputs-root", type=Path, default=Path("outputs"))
     parser.add_argument("--stage-dir", type=Path, help="Folder uploaded directly as an Actions artifact")
     parser.add_argument("--zip", type=Path, help="Local ZIP containing only the three MP4s")

@@ -1,19 +1,20 @@
 name: 云端视频制作
-run-name: "${{ github.event_name == 'push' && '视频 06/07 两组交付（每组 3 版）' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
+run-name: "${{ github.event_name == 'push' && github.ref_name == 'codex/video-08' && '视频 08 三版交付' || github.event_name == 'push' && '视频 06/07 两组交付（每组 3 版）' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
 on:
   push:
-    branches: [codex/video-06-07]
+    branches: [codex/video-06-07, codex/video-08]
     paths:
       - .github/workflows/cloud-video.yml
       - scripts/package_video_group.py
       - examples/video-06/**
       - examples/video-07/**
+      - examples/video-08/**
   workflow_dispatch:
     inputs:
       video:
         description: 原视频
         type: choice
-        options: [video-07, video-06, video-05, video-04, video-03, video-02, video-01]
+        options: [video-08, video-07, video-06, video-05, video-04, video-03, video-02, video-01]
         default: video-05
       mode:
         description: preview 为前 8 秒，full 为全片，subtitles 只输出字幕
@@ -69,7 +70,7 @@ jobs:
         run: |
           python - <<'PY'
           import os, math
-          assert os.environ['VIDEO_ID'] in {f'video-0{i}' for i in range(1, 8)}
+          assert os.environ['VIDEO_ID'] in {f'video-0{i}' for i in range(1, 9)}
           assert os.environ['MODE'] in {'preview', 'full', 'subtitles'}
           assert os.environ['BACKGROUND'] in {'office', 'study', 'plants', 'none'}
           assert os.environ['STYLE'] in {'comic', 'bubble', 'electric', 'plain'}
@@ -131,7 +132,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        video: [video-06, video-07]
+        video: ${{ fromJSON(github.ref_name == 'codex/video-08' && '["video-08"]' || '["video-06","video-07"]') }}
     env:
       OMP_NUM_THREADS: '4'
       VIDEO_ID: ${{ matrix.video }}
