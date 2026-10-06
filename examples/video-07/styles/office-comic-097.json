@@ -1,0 +1,17 @@
+{
+  "font_size": 61,
+  "max_width": 0.96,
+  "faux_bold": 2.6,
+  "stroke_width": 5.5,
+  "outer_stroke_width": 3.2,
+  "shadow_x": 7,
+  "shadow_y": 10,
+  "text_color": "#FFE75FFF",
+  "stroke_color": "#171428FF",
+  "outer_stroke_color": "#FFFFFFFF",
+  "shadow_color": "#171428DD",
+  "highlight_words": {
+    "TL;DR": "#FF5B3CFF",
+    "GEO": "#FF5B3CFF"
+  }
+}

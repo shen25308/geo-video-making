@@ -1,0 +1,19 @@
+{
+  "font_size": 60,
+  "max_width": 0.96,
+  "faux_bold": 2.5,
+  "stroke_width": 5.0,
+  "outer_stroke_width": 3.0,
+  "shadow_x": 7,
+  "shadow_y": 10,
+  "text_color": "#8AFAFFFF",
+  "stroke_color": "#11234BFF",
+  "outer_stroke_color": "#FFFFFFFF",
+  "shadow_color": "#102C5DDF",
+  "accent_color": "#FF9E42FF",
+  "highlight_words": {
+    "AI": "#FFA33FFF",
+    "索引": "#FFA33FFF",
+    "幻觉": "#FFA33FFF"
+  }
+}

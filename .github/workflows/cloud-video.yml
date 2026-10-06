@@ -1,12 +1,18 @@
 name: 云端视频制作
-run-name: "视频 ${{ inputs.video }} · ${{ inputs.mode }} · ${{ inputs.background }}"
+run-name: "${{ github.event_name == 'push' && '视频 06/07 六版交付' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
 on:
+  push:
+    branches: [codex/video-06-07]
+    paths:
+      - .github/workflows/cloud-video.yml
+      - examples/video-06/**
+      - examples/video-07/**
   workflow_dispatch:
     inputs:
       video:
         description: 原视频
         type: choice
-        options: [video-05, video-04, video-03, video-02, video-01]
+        options: [video-07, video-06, video-05, video-04, video-03, video-02, video-01]
         default: video-05
       mode:
         description: preview 为前 8 秒，full 为全片，subtitles 只输出字幕
@@ -39,6 +45,7 @@ permissions:
   contents: read
 jobs:
   render:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -61,7 +68,7 @@ jobs:
         run: |
           python - <<'PY'
           import os, math
-          assert os.environ['VIDEO_ID'] in {f'video-0{i}' for i in range(1, 6)}
+          assert os.environ['VIDEO_ID'] in {f'video-0{i}' for i in range(1, 8)}
           assert os.environ['MODE'] in {'preview', 'full', 'subtitles'}
           assert os.environ['BACKGROUND'] in {'office', 'study', 'plants', 'none'}
           assert os.environ['STYLE'] in {'comic', 'bubble', 'electric', 'plain'}
@@ -93,6 +100,15 @@ jobs:
           if [[ "$APPROVE_PREVIEW" == 'true' ]]; then
             args+=(--approve-preview)
           fi
+          case "$STYLE" in
+            comic) geo_style_file=office-comic-097.json ;;
+            bubble) geo_style_file=study-bubble-093.json ;;
+            electric) geo_style_file=plants-electric-088.json ;;
+            *) geo_style_file= ;;
+          esac
+          if [[ -n "$geo_style_file" && -f "examples/$VIDEO_ID/styles/$geo_style_file" ]]; then
+            args+=(--style-json "examples/$VIDEO_ID/styles/$geo_style_file")
+          fi
           python make_video.py "${args[@]}"
       - name: 保存可下载的成片与字幕
         uses: actions/upload-artifact@v4
@@ -103,6 +119,57 @@ jobs:
             outputs/result/*.srt
             outputs/result/*.txt
             outputs/result/*.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  render_six:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {video: video-06, variant: office-comic-097, background: office, style: comic, speed: '0.97'}
+          - {video: video-06, variant: study-bubble-093, background: study, style: bubble, speed: '0.93'}
+          - {video: video-06, variant: plants-electric-088, background: plants, style: electric, speed: '0.88'}
+          - {video: video-07, variant: office-comic-097, background: office, style: comic, speed: '0.97'}
+          - {video: video-07, variant: study-bubble-093, background: study, style: bubble, speed: '0.93'}
+          - {video: video-07, variant: plants-electric-088, background: plants, style: electric, speed: '0.88'}
+    env:
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: 安装视频工具与中文字体
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          python -m pip install -r requirements.txt
+      - name: 准备抠像模型并检查字幕逻辑
+        run: |
+          python scripts/download_models.py --rvm
+          python -m unittest discover -s tests -v
+      - name: 制作完整视频
+        run: |
+          python make_video.py "examples/${{ matrix.video }}/source.mp4" \
+            --srt "examples/${{ matrix.video }}/source.srt" \
+            --background "${{ matrix.background }}" \
+            --style "${{ matrix.style }}" \
+            --speed "${{ matrix.speed }}" \
+            --style-json "examples/${{ matrix.video }}/styles/${{ matrix.variant }}.json" \
+            --mode full --approve-preview --output-dir outputs/result
+      - name: 打包视频和字幕
+        run: python scripts/package_result.py outputs/result
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geo-video-${{ matrix.video }}-${{ matrix.variant }}-${{ github.run_id }}
+          path: outputs/result.zip
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
