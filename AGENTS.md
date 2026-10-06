@@ -30,6 +30,11 @@ digital-human model files; do not use them as cloud startup commands.
 - Package successful deliverables using `scripts/package_result.py`. Return an
   actual downloadable MP4/ZIP when the session supports attachments. A remote
   filesystem path alone does not deliver a file to the user's Mac.
+- For a multi-variant delivery, group completed videos by source with
+  `scripts/package_video_group.py`: one ZIP per source, containing only the
+  full MP4 variants at the ZIP root. Keep subtitles, reports, previews, and
+  nested ZIPs out of these download packages. The video-06/07 Actions run
+  must publish exactly two artifacts, each with three MP4s.
 - If attachments are unavailable, use the repository's cloud-video.yml Actions
   workflow for artifact delivery. GitHub access in a connector is not proof of
   authenticated gh access. If dispatch is unavailable, provide the exact branch,

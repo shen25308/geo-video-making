@@ -1,10 +1,11 @@
 name: 云端视频制作
-run-name: "${{ github.event_name == 'push' && '视频 06/07 六版交付' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
+run-name: "${{ github.event_name == 'push' && '视频 06/07 两组交付（每组 3 版）' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
 on:
   push:
     branches: [codex/video-06-07]
     paths:
       - .github/workflows/cloud-video.yml
+      - scripts/package_video_group.py
       - examples/video-06/**
       - examples/video-07/**
   workflow_dispatch:
@@ -123,22 +124,17 @@ jobs:
           retention-days: 7
           compression-level: 0
 
-  render_six:
+  render_groups:
     if: github.event_name == 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {video: video-06, variant: office-comic-097, background: office, style: comic, speed: '0.97'}
-          - {video: video-06, variant: study-bubble-093, background: study, style: bubble, speed: '0.93'}
-          - {video: video-06, variant: plants-electric-088, background: plants, style: electric, speed: '0.88'}
-          - {video: video-07, variant: office-comic-097, background: office, style: comic, speed: '0.97'}
-          - {video: video-07, variant: study-bubble-093, background: study, style: bubble, speed: '0.93'}
-          - {video: video-07, variant: plants-electric-088, background: plants, style: electric, speed: '0.88'}
+        video: [video-06, video-07]
     env:
       OMP_NUM_THREADS: '4'
+      VIDEO_ID: ${{ matrix.video }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -155,21 +151,29 @@ jobs:
         run: |
           python scripts/download_models.py --rvm
           python -m unittest discover -s tests -v
-      - name: 制作完整视频
+      - name: 为同一原片制作三个完整版本
         run: |
-          python make_video.py "examples/${{ matrix.video }}/source.mp4" \
-            --srt "examples/${{ matrix.video }}/source.srt" \
-            --background "${{ matrix.background }}" \
-            --style "${{ matrix.style }}" \
-            --speed "${{ matrix.speed }}" \
-            --style-json "examples/${{ matrix.video }}/styles/${{ matrix.variant }}.json" \
-            --mode full --approve-preview --output-dir outputs/result
-      - name: 打包视频和字幕
-        run: python scripts/package_result.py outputs/result
+          variants=(office-comic-097 study-bubble-093 plants-electric-088)
+          backgrounds=(office study plants)
+          styles=(comic bubble electric)
+          speeds=(0.97 0.93 0.88)
+          for i in "${!variants[@]}"; do
+            variant="${variants[$i]}"
+            python make_video.py "examples/$VIDEO_ID/source.mp4" \
+              --srt "examples/$VIDEO_ID/source.srt" \
+              --background "${backgrounds[$i]}" \
+              --style "${styles[$i]}" \
+              --speed "${speeds[$i]}" \
+              --style-json "examples/$VIDEO_ID/styles/$variant.json" \
+              --mode full --approve-preview \
+              --output-dir "outputs/$VIDEO_ID/$variant-full"
+          done
+      - name: 只收集三个完整 MP4
+        run: python scripts/package_video_group.py "$VIDEO_ID" --stage-dir "outputs/delivery/$VIDEO_ID"
       - uses: actions/upload-artifact@v4
         with:
-          name: geo-video-${{ matrix.video }}-${{ matrix.variant }}-${{ github.run_id }}
-          path: outputs/result.zip
+          name: geo-${{ matrix.video }}-three-videos-${{ github.run_id }}
+          path: outputs/delivery/${{ matrix.video }}/*.mp4
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
