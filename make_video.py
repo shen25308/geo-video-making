@@ -53,7 +53,18 @@ def transcribe(video, job, args):
     print(f"识别完整原片：faster-whisper / {args.asr_model} / CPU", flush=True)
     model = WhisperModel(args.asr_model, device="cpu", compute_type="int8",
                          cpu_threads=4, download_root=str(ROOT / ".cache/whisper"))
-    segments, info = model.transcribe(str(video), language="zh", word_timestamps=True,
+    # Pass samples instead of a filename: recent PyAV versions removed an
+    # av.open keyword still used by faster-whisper's file decoder. FFmpeg is
+    # already required by this project and gives us a stable decode interface.
+    import numpy as np
+    decoded = subprocess.run([
+        "ffmpeg", "-v", "error", "-nostdin", "-i", str(video), "-map", "0:a:0",
+        "-vn", "-ac", "1", "-ar", "16000", "-f", "f32le", "-c:a", "pcm_f32le", "-",
+    ], check=True, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    audio = np.frombuffer(decoded.stdout, dtype="<f4")
+    if not audio.size:
+        raise ValueError("原片没有可识别的音频")
+    segments, info = model.transcribe(audio, language="zh", word_timestamps=True,
                                       beam_size=5, vad_filter=True,
                                       condition_on_previous_text=False,
                                       initial_prompt=args.prompt or None)
