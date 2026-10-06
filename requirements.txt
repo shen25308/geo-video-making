@@ -1,0 +1,5 @@
+# Portable CPU environment, tested with Python 3.12.
+Pillow>=10.4,<13
+numpy>=1.26,<2
+onnxruntime==1.19.2
+opencc-python-reimplemented==0.1.7

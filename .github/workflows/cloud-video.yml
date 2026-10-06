@@ -1,0 +1,108 @@
+name: 云端视频制作
+run-name: "视频 ${{ inputs.video }} · ${{ inputs.mode }} · ${{ inputs.background }}"
+on:
+  workflow_dispatch:
+    inputs:
+      video:
+        description: 原视频
+        type: choice
+        options: [video-05, video-04, video-03, video-02, video-01]
+        default: video-05
+      mode:
+        description: preview 为前 8 秒，full 为全片，subtitles 只输出字幕
+        type: choice
+        options: [preview, full, subtitles]
+        default: preview
+      background:
+        description: office 办公室，study 书房，plants 绿植，none 保留原背景
+        type: choice
+        options: [office, study, plants, none]
+        default: office
+      style:
+        description: comic 黄字漫画，bubble 气泡，electric 青色，plain 白底黑字
+        type: choice
+        options: [comic, bubble, electric, plain]
+        default: comic
+      speed:
+        description: 播放速度（0.5–2）
+        type: string
+        default: '0.93'
+      auto_asr:
+        description: 重新自动识别（否则使用仓库里的校对字幕）
+        type: boolean
+        default: false
+      approve_preview:
+        description: 我已检查此次素材与背景的预览，允许导出全片
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      VIDEO_ID: ${{ inputs.video }}
+      MODE: ${{ inputs.mode }}
+      BACKGROUND: ${{ inputs.background }}
+      STYLE: ${{ inputs.style }}
+      SPEED: ${{ inputs.speed }}
+      AUTO_ASR: ${{ inputs.auto_asr }}
+      APPROVE_PREVIEW: ${{ inputs.approve_preview }}
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: 'requirements*.txt'
+      - name: 检查输入
+        run: |
+          python - <<'PY'
+          import os, math
+          assert os.environ['VIDEO_ID'] in {f'video-0{i}' for i in range(1, 6)}
+          assert os.environ['MODE'] in {'preview', 'full', 'subtitles'}
+          assert os.environ['BACKGROUND'] in {'office', 'study', 'plants', 'none'}
+          assert os.environ['STYLE'] in {'comic', 'bubble', 'electric', 'plain'}
+          speed = float(os.environ['SPEED'])
+          assert math.isfinite(speed) and 0.5 <= speed <= 2
+          if os.environ['MODE'] == 'full' and os.environ['BACKGROUND'] != 'none':
+              assert os.environ['APPROVE_PREVIEW'] == 'true', '请先查看预览再勾选确认'
+          PY
+      - name: 安装视频工具和中文字体
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          python -m pip install -r requirements.txt
+          if [[ "$AUTO_ASR" == 'true' ]]; then
+            python -m pip install -r requirements-asr.txt
+          fi
+      - name: 准备抠像模型
+        if: inputs.background != 'none' && inputs.mode != 'subtitles'
+        run: python scripts/download_models.py --rvm
+      - name: 检查字幕逻辑
+        run: python -m unittest discover -s tests -v
+      - name: 制作视频
+        run: |
+          args=("examples/$VIDEO_ID/source.mp4" --output-dir outputs/result
+                --mode "$MODE" --background "$BACKGROUND" --style "$STYLE" --speed "$SPEED")
+          if [[ "$AUTO_ASR" != 'true' ]]; then
+            args+=(--srt "examples/$VIDEO_ID/source.srt")
+          fi
+          if [[ "$APPROVE_PREVIEW" == 'true' ]]; then
+            args+=(--approve-preview)
+          fi
+          python make_video.py "${args[@]}"
+      - name: 保存可下载的成片与字幕
+        uses: actions/upload-artifact@v4
+        with:
+          name: geo-video-${{ github.run_id }}
+          path: |
+            outputs/result/*.mp4
+            outputs/result/*.srt
+            outputs/result/*.txt
+            outputs/result/*.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0

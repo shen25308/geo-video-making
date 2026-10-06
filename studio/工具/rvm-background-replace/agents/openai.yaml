@@ -1,0 +1,4 @@
+interface:
+  display_name: "RVM 人物换背景"
+  short_description: "复现已认可的 RVM 人物抠像，保留原声音并复用蒙版换背景"
+  default_prompt: "用 $rvm-background-replace 给这条视频换背景，优先保持人物完整和动作连续，保留原声音，记录实际耗时。"

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "video-01",
+    "bytes": 3419723,
+    "sha256": "9b406aac8a344dae63188b80a0899d3c492aa45312f2fad2162d1b854e7849ea",
+    "subtitles": "examples/video-01/source.srt",
+    "source": "examples/video-01/source.mp4"
+  },
+  {
+    "id": "video-02",
+    "bytes": 4149148,
+    "sha256": "7a361d435ed76a6cd6e533784599ab2856aeaf6a600c5920b7499b1131cdd033",
+    "subtitles": "examples/video-02/source.srt",
+    "source": "examples/video-02/source.mp4"
+  },
+  {
+    "id": "video-03",
+    "bytes": 3792547,
+    "sha256": "b088551c4d6b2ebd51335d54828be50ac8f019b29604b1fde65fd7b46f81274b",
+    "subtitles": "examples/video-03/source.srt",
+    "source": "examples/video-03/source.mp4"
+  },
+  {
+    "id": "video-04",
+    "bytes": 3054624,
+    "sha256": "7932fc01396fc46039682239d6c6f9f92c6e5bb3c42bfa3f4706f4221e14381c",
+    "subtitles": "examples/video-04/source.srt",
+    "source": "examples/video-04/source.mp4"
+  },
+  {
+    "id": "video-05",
+    "bytes": 12230901,
+    "sha256": "6e722f8b6eee46c97afdf2b8863d95b6f5530a83b156fddc2316aabf8c907bc4",
+    "subtitles": "examples/video-05/source.srt",
+    "source": "examples/video-05/source.mp4"
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "asr_engine": "digital-human-whisper-tiny",
+  "digital_human_model": "~/.agents/digital-human/engine/musetalk-metal/models/whisper",
+  "digital_human_initial_prompt": "",
+  "model": "mlx-community/whisper-large-v3-turbo-q4",
+  "initial_prompt": "普通话口播，简体中文字幕。专业术语：GEO，llms.txt，网站根目录，Markdown，AI agents，网站目录，Ahrefs，Claude Code，Cursor，编码智能体。",
+  "max_chars": 22,
+  "max_duration": 4.5,
+  "video": {
+    "mirror": true,
+    "speed": 0.93
+  },
+  "style": {
+    "font_size": 42,
+    "max_width": 0.82,
+    "center_x": 0.5,
+    "center_y": 0.63,
+    "padding_x": 18,
+    "padding_y": 12,
+    "radius": 18
+  },
+  "background": {
+    "enabled": true,
+    "image": "背景素材/暖色书房.png",
+    "preview_seconds": 8,
+    "batch_mode": "cycle",
+    "batch_images": [
+      "背景素材/现代办公室.png",
+      "背景素材/暖色书房.png",
+      "背景素材/绿植空间.png"
+    ]
+  }
+}
