@@ -41,7 +41,7 @@ for row,(name,speed,prefix,rawvideo) in enumerate(specs):
  assert abs(float(audio['duration'])-float(video['duration']))<.12
  assert abs(float(video.get('start_time',0)))<.002 and abs(float(audio.get('start_time',0)))<.002
  subprocess.run(['ffmpeg','-v','error','-nostdin','-xerror','-i',str(p),'-map','0:v:0','-map','0:a:0','-f','null','-'],check=True)
- assert audiohash(p)==audiohash(rawvideo),'Evidence pass must preserve audio bitstream'
+ assert audiohash(p)==audiohash(rawvideo),name+': evidence pass must preserve audio bitstream'
  if name!='original':
   folder=JOB/('white-full' if name=='white' else 'full-'+name)
   cues=read_srt(folder/'video.srt')

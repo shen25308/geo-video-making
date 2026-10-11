@@ -60,20 +60,26 @@ def concatenate(timeline):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check-inputs', action='store_true')
+    parser.add_argument('--phase', default='all', choices=['all', 'prepare', 'original',
+                        'white', 'office', 'plants', 'study', 'verify'])
     args = parser.parse_args()
     timeline = check_inputs()
     if args.check_inputs:
         return
-    WORK.mkdir(parents=True, exist_ok=False)
-    shutil.copy2(SOURCE / 'source.srt', WORK / 'reviewed-source.srt')
-    shutil.copy2(SOURCE / 'source-cues.json', WORK / 'reviewed-cues.json')
-    for name in ['white', 'office', 'plants', 'study']:
-        shutil.copy2(SOURCE / 'styles' / (name + '-style.json'), WORK / (name + '-style.json'))
-    concatenate(timeline)
+    if args.phase in ['all', 'prepare']:
+        WORK.mkdir(parents=True, exist_ok=False)
+        shutil.copy2(SOURCE / 'source.srt', WORK / 'reviewed-source.srt')
+        shutil.copy2(SOURCE / 'source-cues.json', WORK / 'reviewed-cues.json')
+        for name in ['white', 'office', 'plants', 'study']:
+            shutil.copy2(SOURCE / 'styles' / (name + '-style.json'), WORK / (name + '-style.json'))
+        concatenate(timeline)
     evidence = ROOT / 'scripts/insert_video08_evidence.py'
-    run([sys.executable, '-u', evidence, 'original'])
+    if args.phase in ['all', 'original']:
+        run([sys.executable, '-u', evidence, 'original'])
     for background, style, speed in [('white', 'plain', '1'), ('office', 'comic', '0.96'),
                                      ('plants', 'electric', '0.88'), ('study', 'bubble', '0.93')]:
+        if args.phase not in ['all', background]:
+            continue
         print('Render full variant:', background, speed, flush=True)
         folder = JOB / ('white-full' if background == 'white' else 'full-' + background)
         command = [sys.executable, '-u', ROOT / 'make_video.py', WORK / 'joined-source.mp4',
@@ -88,14 +94,15 @@ def main():
             command += ['--background', background, '--approve-preview']
         run(command)
         run([sys.executable, '-u', evidence, background])
-    run([sys.executable, '-u', ROOT / 'scripts/validate_video08_delivery.py'])
-    run([sys.executable, ROOT / 'scripts/package_result.py', JOB / '交付视频', '--videos-only'])
-    from zipfile import ZipFile
-    with ZipFile(JOB / '交付视频.zip') as archive:
-        assert archive.testzip() is None
-        assert len(archive.infolist()) == 5
-        assert all(i.filename.endswith('.mp4') and not i.is_dir() for i in archive.infolist())
-    print('Five full MP4 videos verified and ready for artifact upload.', flush=True)
+    if args.phase in ['all', 'verify']:
+        run([sys.executable, '-u', ROOT / 'scripts/validate_video08_delivery.py'])
+        run([sys.executable, ROOT / 'scripts/package_result.py', JOB / '交付视频', '--videos-only'])
+        from zipfile import ZipFile
+        with ZipFile(JOB / '交付视频.zip') as archive:
+            assert archive.testzip() is None
+            assert len(archive.infolist()) == 5
+            assert all(i.filename.endswith('.mp4') and not i.is_dir() for i in archive.infolist())
+        print('Five full MP4 videos verified and ready for artifact upload.', flush=True)
 
 
 if __name__ == '__main__':

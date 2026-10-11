@@ -89,6 +89,10 @@ cmd += ['-filter_complex_threads','2','-filter_complex',';'.join(filters),'-map'
 if a.sample_time is not None:
  cmd += ['-ss',str(a.sample_time/speed),'-frames:v','1','-an',str(dest)]
 else:
- cmd += ['-map','0:a:0','-c:v','libx264','-preset','fast','-crf','18','-threads','2','-pix_fmt','yuv420p','-fps_mode','passthrough','-enc_time_base:v','1:90000','-c:a','copy','-t',f'{48.133333333/speed:.9f}','-map_metadata','-1','-movflags','+faststart',str(dest)]
+ # Let the original video and audio streams reach EOF. A theoretical -t
+ # limit can drop the last AAC packet after atempo on some FFmpeg versions.
+ # All screenshot overlays repeat only their secondary input; the caption
+ # input extends beyond the main video, so neither extends the main stream.
+ cmd += ['-map','0:a:0','-c:v','libx264','-preset','fast','-crf','18','-threads','2','-pix_fmt','yuv420p','-fps_mode','passthrough','-enc_time_base:v','1:90000','-c:a','copy','-map_metadata','-1','-movflags','+faststart',str(dest)]
 subprocess.run(cmd,check=True)
 print(dest,flush=True)

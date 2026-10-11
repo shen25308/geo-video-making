@@ -43,8 +43,20 @@ jobs:
           .venv/bin/python -m unittest discover -s tests -v
       - name: 准备人物抠像模型
         run: .venv/bin/python scripts/download_models.py --rvm
-      - name: 制作并验证五个完整视频
-        run: .venv/bin/python -u scripts/render_video08.py
+      - name: 拼接七段原片
+        run: .venv/bin/python -u scripts/render_video08.py --phase prepare
+      - name: 01 原片加入两张配图
+        run: .venv/bin/python -u scripts/render_video08.py --phase original
+      - name: 02 原片白底黑字字幕
+        run: .venv/bin/python -u scripts/render_video08.py --phase white
+      - name: 03 镜像 0.96 倍速办公室版本
+        run: .venv/bin/python -u scripts/render_video08.py --phase office
+      - name: 04 镜像 0.88 倍速绿植版本
+        run: .venv/bin/python -u scripts/render_video08.py --phase plants
+      - name: 05 镜像 0.93 倍速书房版本
+        run: .venv/bin/python -u scripts/render_video08.py --phase study
+      - name: 验证五个完整视频与纯视频 ZIP
+        run: .venv/bin/python -u scripts/render_video08.py --phase verify
       - name: 上传五个视频到 Artifacts
         id: upload
         uses: actions/upload-artifact@v4
