@@ -27,5 +27,6 @@
     "AI Agent": "#FF7959FF",
     "订单归因": "#FF7959FF",
     "Google Analytics": "#FF7959FF"
-  }
+  },
+  "center_y": 0.63
 }

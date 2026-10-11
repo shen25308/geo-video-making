@@ -1,65 +1,75 @@
-# 第 9 段：七段拼接与五版交付
+# 第 9 段：紧凑剪辑与五版交付
 
-## 输入与顺序
+## 素材与剪辑
 
-原片保存在 `examples/video-09/clips/`，按 **249 → 250 → 251 → 252 → 253 → 256 → 257** 拼接，总长约 79.467 秒。保留完整原声与顺序，统一到 720×1280、30 fps；不添加背景音乐。
+七段原片保存在 `examples/video-09/clips/`，顺序为 **249 → 250 → 251 → 252 → 253 → 256 → 257**。原始总时长约 79.467 秒；按 `clips-tight.json` 的保留帧区间剪去段头、段尾和句中的安静停顿后，基准成片为 **70.267 秒**，共去掉约 **9.2 秒**。统一为 720×1280、30 fps，保留原声，不添加背景音乐。
 
-`clips.json` 记录原始文件顺序和 SHA-256。`source.srt` 使用拼接后、尚未变速的时间轴，共 42 条字幕。根据 ASR 结果和上下文修正了 Muse、GEO、Shopify、无障碍树、退换货规则、订单归因等识别错误；字幕文字未经过用户逐字确认。
+剪切区间根据原始音频的 10 ms 音量分析确定，静音阈值为 -40 dBFS，句中候选停顿至少 180 ms；剪切点对齐 30 fps 视频帧，在声音两侧留出约 25–60 ms 的余量。249 片尾句子结束后的吸气也已去掉。原片和旧版字幕均保留，可按 `edit-plan.json` 追溯每处剪切。
 
-## 两张资料截图
+| 素材 | 去掉段头 | 去掉段尾 | 缩短句中停顿 | 保留时长 |
+|---|---:|---:|---:|---:|
+| 249 | 0.433 | 0.333 | 0.467 | 8.000 |
+| 250 | 0.700 | 0.167 | 0.533 | 7.967 |
+| 251 | 0.400 | 0.200 | 0.000 | 3.033 |
+| 252 | 0.000 | 0.200 | 0.000 | 1.300 |
+| 253 | 0.300 | 0.233 | 1.300 | 14.433 |
+| 256 | 0.500 | 0.100 | 1.533 | 20.033 |
+| 257 | 0.533 | 0.200 | 1.067 | 15.500 |
 
-截图文字保持原样，作为竖屏资料卡展示，原声继续播放。截图和字幕不随人物画面镜像。
+表中单位为秒。剪辑为直接切换，衔接处不插入黑帧、静帧或额外停顿。
 
-| 原片时间 | 图片 | 对应内容 |
+`source.srt` 保留未精剪的旧时间轴；`source-tight.srt` 将原有 42 条字幕完整映射到精剪时间轴，文字不变。后续变速还需由 `make_video.py` 再按播放速度调整字幕时间。
+
+## 两张资料图
+
+人物持续留在画面中。资料图使用透明 PNG 图层，只在画面下方放置完整截图及小标题，不切到全屏资料页。字幕统一位于画面高度约 0.63 处，原片字幕版为嘴唇下方的白底黑字；三种强调字幕也为下方资料图留出空间。资料图和字幕均保持正常阅读方向。
+
+| 精剪后、变速前时间 | 图片 | 对应内容 |
 |---|---|---|
-| 15.733–22.233 秒 | `selling-on-meta.jpg` | AI 直接购买，以及 Shopify 接入 Meta |
-| 42.410–50.570 秒 | `browser-accessibility.jpg` | 浏览器使用无障碍树，按钮应表达明确意图 |
+| 13.266–19.000 秒 | `selling-on-meta.jpg` | AI 直接购买，以及 Shopify 接入 Meta |
+| 36.510–44.137 秒 | `browser-accessibility.jpg` | 浏览器使用无障碍树，按钮应表达明确意图 |
 
-变速版本中，插图和字幕出现时间均除以对应速度。图片配置在 `examples/video-09/inserts.json`。两张截图由用户提供，插入位置用于配合口播，不代表已独立核验口播中的产品能力或官方来源。
+配置为 `examples/video-09/inserts-tight.json`，布局为 `lower_overlay`。插图与字幕时间在变速版中均除以对应速度。旧的 `inserts.json` 和 `inserts-original-captions.json` 仅保留旧版配置记录，最新任务不再使用。
 
-## 输出
+## 五支成片
 
-所有版本均包含对应资料截图。一个 ZIP 根目录只放以下五个完整 MP4：
+一个 ZIP 根目录只放以下五个完整 MP4，五版均使用上述精剪与资料图布局：
 
-| MP4 文件名 | 画面与字幕 | 速度 |
-|---|---|---|
-| `01-joined-original.mp4` | 拼接原片，保留原背景、正常方向，不烧录口播字幕 | 1.00 |
-| `02-original-captions-white.mp4` | 原片白底黑字字幕，放在嘴唇下方，保留原背景、正常方向 | 1.00 |
-| `03-office-comic-093.mp4` | 镜像、办公室背景、黄红漫画粗体及重点词强调 | 0.93 |
-| `04-study-bubble-088.mp4` | 镜像、书房背景、紫红气泡字幕及重点词强调 | 0.88 |
-| `05-plants-electric-096.mp4` | 镜像、绿植背景、青橙粗体字幕及重点词强调 | 0.96 |
+| MP4 文件名 | 画面与字幕 | 速度 | 时长约 |
+|---|---|---:|---:|
+| `01-joined-original.mp4` | 正常方向、原背景，不烧录口播字幕 | 1.00 | 70.3 秒 |
+| `02-original-captions-white.mp4` | 正常方向、原背景、嘴唇下方白底黑字 | 1.00 | 70.3 秒 |
+| `03-office-comic-093.mp4` | 镜像、办公室、黄红漫画粗体和关键词强调 | 0.93 | 75.6 秒 |
+| `04-study-bubble-088.mp4` | 镜像、书房、紫红气泡字幕和关键词强调 | 0.88 | 79.8 秒 |
+| `05-plants-electric-096.mp4` | 镜像、绿植、青橙粗体和关键词强调 | 0.96 | 73.2 秒 |
 
-ZIP 不包含 SRT、报告、截图、预览、原始分段 MOV 或内层 ZIP。
+ZIP 不包含字幕文件、报告、图片、预览、原始分段 MOV 或内层 ZIP。
 
-## 制作命令
+## 制作与下载
+
+使用新目录渲染，不覆盖旧版成片。示例：
 
 ```bash
-.venv/bin/python scripts/concat_clips.py examples/video-09/clips.json \
+.venv/bin/python scripts/concat_clips.py examples/video-09/clips-tight.json \
   --output outputs/video-09/source.mp4
 
 .venv/bin/python make_video.py outputs/video-09/source.mp4 \
-  --srt examples/video-09/source.srt \
-  --inserts-json examples/video-09/inserts-original-captions.json \
+  --srt examples/video-09/source-tight.srt \
+  --inserts-json examples/video-09/inserts-tight.json \
   --no-mirror --background none --style plain --speed 1 \
   --style-json examples/video-09/styles/02-original-captions-white.json \
   --mode full --output-dir outputs/video-09/02-original-captions-white-full
 ```
 
-原片字幕版的字幕中心设为画面高度的 0.63，白底黑字。该版使用 `inserts-original-captions.json`，保留两张完整截图与标题，省略资料卡附加说明，为上移的字幕留出空间。
-
-第一版使用 `--no-subtitles --no-mirror --background none --speed 1`。三个换背景版本使用各自样式 JSON，先输出前 8 秒预览并检查人物边缘，再用 `--mode full --approve-preview` 导出。每个渲染目录必须是新目录。
-
-五版完成后：
+其余版本使用上表对应的背景、样式 JSON 和倍速；第一版增加 `--no-subtitles`。三个换背景版本先生成前 8 秒预览，检查后用 `--mode full --approve-preview` 导出。五版完成后：
 
 ```bash
 .venv/bin/python scripts/package_video_group.py video-09 --batch compilation \
-  --zip outputs/video-09-five-videos-white-093-088-096.zip
+  --zip outputs/video-09-tight-overlay-five-videos.zip
 ```
 
-## 下载
-
-推送 `codex/video-09-compilation` 自动运行 **视频 09 五版交付（原片白底黑字；镜像 0.93 / 0.88 / 0.96）**。也可在该分支手动 Run workflow，选择 `delivery: compilation-09`；其他单支参数不参与这个批次。
+推送 `codex/video-09-compilation` 自动运行 **视频 09 紧凑剪辑（保留人脸、下方资料图）**。也可在该分支手动 Run workflow，选择 `delivery: compilation-09`，其他单支参数不参与此批次。
 
 [本批 Actions 页面](https://github.com/shen25308/geo-video-making/actions/workflows/cloud-video.yml?query=branch%3Acodex%2Fvideo-09-compilation)
 
-成功后下载 `geo-video-09-five-videos-white-093-088-096-运行编号`，得到仅含五个 MP4 的 ZIP。产物保留 7 天。云端路径本身不等于已保存到用户电脑；需要实际下载入口或本机下载工具取回。
+运行成功后，在 Artifacts 下载 `geo-video-09-tight-overlay-five-videos-093-088-096-运行编号`，ZIP 内只有五个 MP4，产物保留 7 天。云端路径本身不表示文件已保存到用户电脑。

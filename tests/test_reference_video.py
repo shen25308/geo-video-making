@@ -12,10 +12,30 @@ from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "studio"))
 import render_cards
+import reference_cards
 
 
 @unittest.skipUnless(shutil.which("ffmpeg") and shutil.which("ffprobe"), "FFmpeg required")
 class ReferenceVideo(unittest.TestCase):
+    def test_lower_reference_layer_keeps_face_area_transparent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            screenshot = Image.new("RGB", (1280, 445), (240, 0, 0))
+            screenshot.paste((0, 0, 240), (640, 0, 1280, 445))
+            screenshot.save(root / "reference.png")
+            spec = root / "inserts.json"
+            spec.write_text(json.dumps([{"start": 1, "end": 2, "image": "reference.png",
+                                         "title": "资料", "layout": "lower_overlay"}]))
+            result = reference_cards.prepare(spec, root, 720, 1280, 3)[0]
+            layer = Image.open(result["path"]).convert("RGBA")
+            self.assertIsNone(layer.getchannel("A").crop((0, 0, 720, 920)).getbbox())
+            left, top, right, bottom = result["overlay_box"]
+            self.assertGreater(top, 920)
+            self.assertLessEqual(bottom, 1256)
+            # The screenshot remains readable left-to-right beneath the title.
+            self.assertGreater(layer.getpixel((left+40, bottom-30))[0], 200)
+            self.assertGreater(layer.getpixel((right-40, bottom-30))[2], 200)
+
     def test_reference_stays_readable_and_follows_speed_with_captions_above(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

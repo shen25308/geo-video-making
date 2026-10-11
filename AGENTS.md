@@ -19,11 +19,13 @@ digital-human model files; do not use them as cloud startup commands.
 
 - Originals and source-timeline SRTs are in `examples/video-01` to `video-08`.
 - The video-09 compilation keeps seven original MOV clips and two supplied
-  screenshots in `examples/video-09`. Join its `clips.json` with
+  screenshots in `examples/video-09`. Join its reviewed `clips-tight.json` frame ranges with
   `scripts/concat_clips.py`, then pass `--inserts-json` to `make_video.py`.
   Screenshots must appear after footage mirroring and before the caption layer.
   Deliver the five full variants with `--batch compilation`, MP4 files only.
-  See docs/video-09-compilation.md for the exact order and reference intervals.
+  Use `source-tight.srt` and `inserts-tight.json` for the edited timeline.
+  Keep the speaker visible: the screenshots are transparent lower-screen
+  overlays below the captions. See docs/video-09-compilation.md for details.
 - Read README.md and docs/云端操作指南.md. Preserve existing source media and
   reviewed subtitles. Use a fresh `outputs/` directory for every render.
 - For a new source/background pair, create an 8-second preview, show it, and
@@ -31,6 +33,11 @@ digital-human model files; do not use them as cloud startup commands.
   use `--mode full --approve-preview` without asking again.
 - Preserve original audio. Mirroring applies to footage, not the subtitles.
   `source.srt` uses source timing; `video.srt` uses rendered timing.
+- For multi-clip talking-head edits, review and remove silent lead-ins, tails,
+  and long hesitation gaps before joining. Inspect audio and picture around
+  cuts; ASR word times alone can include silence. Retime captions and inserts
+  through the same edit map. Keep reference screenshots below captions with
+  the speaker visible unless the user specifically requests a full-frame card.
 - Do not claim ASR is fully correct from segmentation tests. Do not claim visual
   approval from a successful decode. Distinguish a preview from a complete video.
 - Package successful deliverables using `scripts/package_result.py`. Return an

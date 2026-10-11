@@ -1,4 +1,4 @@
-"""Prepare supplied reference screenshots for a portrait video cutaway."""
+"""Prepare full-frame or transparent lower-screen reference screenshot layers."""
 from __future__ import annotations
 
 import hashlib
@@ -29,6 +29,35 @@ def prepare(spec: Path, work: Path, width: int, height: int, duration: float) ->
         if not source.is_file():
             raise FileNotFoundError(source)
         if start >= duration:
+            continue
+        layout = event.get("layout", "full_frame")
+        if layout not in {"full_frame", "lower_overlay"}:
+            raise ValueError("插图布局须为 full_frame 或 lower_overlay")
+        if layout == "lower_overlay":
+            # Keep the speaker and talking-head background visible above the
+            # screenshot. The source image itself is never mirrored or cropped.
+            canvas = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+            draw = ImageDraw.Draw(canvas)
+            with Image.open(source) as original:
+                picture = original.convert("RGB")
+                picture.thumbnail((width - px(52), px(270)), Image.Resampling.LANCZOS)
+            panel_width = picture.width + px(20)
+            panel_height = picture.height + px(54)
+            x = (width - panel_width) // 2
+            y = height - px(24) - panel_height
+            draw.rounded_rectangle((x+px(3), y+px(4), x+panel_width+px(3), y+panel_height+px(4)),
+                                   radius=px(12), fill=(0, 0, 0, 95))
+            draw.rounded_rectangle((x, y, x+panel_width, y+panel_height),
+                                   radius=px(12), fill="#FFFFFFFF")
+            font = ImageFont.truetype(font_path, px(24), index=font_index)
+            draw.text((x+px(12), y+px(8)), event["title"], font=font, fill="#12243AFF")
+            canvas.paste(picture, (x+px(10), y+px(44)))
+            path = work / f"reference-{index:02}.png"
+            canvas.save(path)
+            result.append({"path": str(path), "start": start, "end": min(end, duration),
+                           "layout": layout, "overlay_box": [x, y, x+panel_width, y+panel_height],
+                           "source_image": source.name,
+                           "source_sha256": hashlib.sha256(source.read_bytes()).hexdigest()})
             continue
         canvas = Image.new("RGB", (width, height), "#11223B")
         draw = ImageDraw.Draw(canvas)
