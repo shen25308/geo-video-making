@@ -233,7 +233,7 @@ def _card(text: str, width: int, height: int, settings: dict, font_path: str, fo
 
 def render_video(
     video: Path, cues: list[dict], output: Path, settings: dict, ffmpeg: str, ffprobe: str,
-    *, mirror: bool = False, speed: float = 1.0,
+    *, mirror: bool = False, speed: float = 1.0, references: list[dict] | None = None,
 ) -> None:
     """Burn rounded subtitle cards into a new MP4, leaving ``video`` untouched.
 
@@ -330,14 +330,30 @@ def render_video(
         # in the normal reading direction. Change both image timelines by the
         # same factor; the concat file above deliberately uses source times.
         picture_filters = (["hflip"] if mirror else []) + [f"settb=AVTB,setpts=PTS/{speed:.12g}"]
-        filters = (
-            f"[0:v:0]{','.join(picture_filters)}[picture];"
+        filters = f"[0:v:0]{','.join(picture_filters)}[picture];"
+        reference_inputs = []
+        picture_label = "picture"
+        for index, reference in enumerate(references or []):
+            start, end = float(reference["start"]), float(reference["end"])
+            if not math.isfinite(start) or not math.isfinite(end) or not 0 <= start < end:
+                raise ValueError("Invalid reference-image interval")
+            reference_inputs.extend(["-loop", "1", "-framerate", "30", "-i", str(reference["path"])])
+            next_label = f"reference_picture_{index}"
+            # The source is mirrored first. Supplied screenshots stay readable,
+            # and their original-timeline intervals follow the selected speed.
+            filters += (
+                f"[{picture_label}][{index+2}:v:0]overlay=x=0:y=0:format=auto:"
+                f"eof_action=repeat:shortest=1:enable='gte(t,{start/speed:.6f})*lt(t,{end/speed:.6f})'"
+                f"[{next_label}];"
+            )
+            picture_label = next_label
+        filters += (
             f"[1:v:0]settb=AVTB,setpts=(PTS-STARTPTS)/{speed:.12g}[cards];"
-            "[picture][cards]overlay=x=0:y=0:format=auto:eof_action=repeat:shortest=1[v]"
+            f"[{picture_label}][cards]overlay=x=0:y=0:format=auto:eof_action=repeat:shortest=1[v]"
         )
         command = [
             ffmpeg, "-hide_banner", "-loglevel", "warning", "-nostdin", "-n",
-            "-i", str(video), "-f", "concat", "-safe", "0", "-i", str(concat),
+            "-i", str(video), "-f", "concat", "-safe", "0", "-i", str(concat), *reference_inputs,
             "-filter_complex", filters,
             "-map", "[v]", "-map", "0:a?", "-map_metadata", "0",
             "-c:v", "libx264", "-preset", str(options["preset"]), "-crf", str(options["crf"]),

@@ -26,3 +26,4 @@ downloads/
 *.npz
 # Five small original source clips form the portable examples (27 MB total).
 !examples/video-*/source.mp4
+!examples/video-09/clips/*.mov

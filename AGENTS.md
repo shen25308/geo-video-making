@@ -18,6 +18,12 @@ digital-human model files; do not use them as cloud startup commands.
 ## Production
 
 - Originals and source-timeline SRTs are in `examples/video-01` to `video-08`.
+- The video-09 compilation keeps seven original MOV clips and two supplied
+  screenshots in `examples/video-09`. Join its `clips.json` with
+  `scripts/concat_clips.py`, then pass `--inserts-json` to `make_video.py`.
+  Screenshots must appear after footage mirroring and before the caption layer.
+  Deliver the five full variants with `--batch compilation`, MP4 files only.
+  See docs/video-09-compilation.md for the exact order and reference intervals.
 - Read README.md and docs/云端操作指南.md. Preserve existing source media and
   reviewed subtitles. Use a fresh `outputs/` directory for every render.
 - For a new source/background pair, create an 8-second preview, show it, and

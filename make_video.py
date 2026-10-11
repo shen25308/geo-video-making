@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT / "studio"))
 import backgrounds
 import render_cards
+import reference_cards
 from captions import cues_from_result, read_srt, write_srt, write_txt
 
 
@@ -91,6 +92,8 @@ def parser():
     p.add_argument("--mirror", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--style", choices=["plain", "comic", "bubble", "electric"], default="comic")
     p.add_argument("--style-json", type=Path, help="覆盖字幕样式；如 highlight_words 和 font_path")
+    p.add_argument("--inserts-json", type=Path, help="按原片时间插入资料截图，位于镜像之后、字幕之前")
+    p.add_argument("--no-subtitles", action="store_true", help="保留原片画面与插图，不烧录字幕")
     p.add_argument("--asr-model", default="small", help="faster-whisper 模型名或已下载模型目录")
     p.add_argument("--prompt", default="普通话口播，简体中文。GEO，AI，llms.txt。")
     p.add_argument("--approve-preview", action="store_true", help="已检查换背景预览，允许导出全片")
@@ -162,11 +165,17 @@ def main(argv=None):
                                 "-t", str(limit), "-map", "0:v:0", "-map", "0:a?",
                                 "-c:v", "libx264", "-preset", "fast", "-crf", "18",
                                 "-c:a", "aac", "-pix_fmt", "yuv420p", str(source)], check=True)
-            visible = [dict(c, end=min(c["end"], limit)) for c in cues if c["start"] < limit]
+            visible = ([] if a.no_subtitles else
+                       [dict(c, end=min(c["end"], limit)) for c in cues if c["start"] < limit])
+            references = (reference_cards.prepare(a.inserts_json.resolve(), work, width, height, limit)
+                          if a.inserts_json else [])
+            report["references"] = [{k: v for k, v in ref.items() if k != "path"} for ref in references]
+            report["burn_subtitles"] = not a.no_subtitles
+            report["rendered_cues"] = len(visible)
             output = job / "video.mp4"
             print("合成字幕、镜像与变速…", flush=True)
             render_cards.render_video(source, visible, output, style, "ffmpeg", "ffprobe",
-                                      mirror=a.mirror, speed=a.speed)
+                                      mirror=a.mirror, speed=a.speed, references=references)
             write_srt([dict(c, start=c["start"] / a.speed, end=c["end"] / a.speed)
                        for c in visible], job / "video.srt")
             subprocess.run(["ffmpeg", "-v", "error", "-nostdin", "-xerror", "-i", str(output),

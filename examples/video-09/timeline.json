@@ -1,0 +1,47 @@
+{
+  "duration": 79.466667,
+  "clips": [
+    {
+      "file": "249.mov",
+      "start": 0,
+      "end": 9.233333,
+      "duration": 9.233333
+    },
+    {
+      "file": "250.mov",
+      "start": 9.233333,
+      "end": 18.6,
+      "duration": 9.366667
+    },
+    {
+      "file": "251.mov",
+      "start": 18.6,
+      "end": 22.233333,
+      "duration": 3.633333
+    },
+    {
+      "file": "252.mov",
+      "start": 22.233333,
+      "end": 23.733333,
+      "duration": 1.5
+    },
+    {
+      "file": "253.mov",
+      "start": 23.733333,
+      "end": 40.0,
+      "duration": 16.266667
+    },
+    {
+      "file": "256.mov",
+      "start": 40.0,
+      "end": 62.166667,
+      "duration": 22.166667
+    },
+    {
+      "file": "257.mov",
+      "start": 62.166667,
+      "end": 79.466667,
+      "duration": 17.3
+    }
+  ]
+}

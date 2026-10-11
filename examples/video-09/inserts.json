@@ -1,0 +1,16 @@
+[
+  {
+    "start": 15.733,
+    "end": 22.233,
+    "image": "references/selling-on-meta.jpg",
+    "title": "Shopify × Meta",
+    "summary": "无需离开 Meta，即可完成购买"
+  },
+  {
+    "start": 42.410,
+    "end": 50.570,
+    "image": "references/browser-accessibility.jpg",
+    "title": "浏览器如何理解网页",
+    "summary": "无障碍树 · 明确的按钮意图"
+  }
+]

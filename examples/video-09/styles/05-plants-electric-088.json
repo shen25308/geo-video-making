@@ -1,0 +1,32 @@
+{
+  "font_size": 54,
+  "max_width": 0.96,
+  "faux_bold": 2.3,
+  "stroke_width": 5.0,
+  "outer_stroke_width": 3.0,
+  "shadow_x": 7,
+  "shadow_y": 9,
+  "text_color": "#83F6FFFF",
+  "stroke_color": "#102A49FF",
+  "outer_stroke_color": "#FFFFFFFF",
+  "shadow_color": "#183C69EE",
+  "accent_color": "#FFAF45FF",
+  "highlight_words": {
+    "Muse": "#FFB847FF",
+    "GEO": "#FFB847FF",
+    "AI": "#FFB847FF",
+    "Shopify": "#FFB847FF",
+    "Meta": "#FFB847FF",
+    "购买": "#FFB847FF",
+    "商品目录": "#FFB847FF",
+    "价格": "#FFB847FF",
+    "参数": "#FFB847FF",
+    "退换货": "#FFB847FF",
+    "无障碍树": "#FFB847FF",
+    "按钮": "#FFB847FF",
+    "意图": "#FFB847FF",
+    "AI Agent": "#FFB847FF",
+    "订单归因": "#FFB847FF",
+    "Google Analytics": "#FFB847FF"
+  }
+}

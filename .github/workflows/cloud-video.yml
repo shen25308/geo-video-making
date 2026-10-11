@@ -1,19 +1,23 @@
 name: 云端视频制作
-run-name: "${{ (github.event_name == 'push' && github.ref_name == 'codex/video-02-08-extra' || inputs.delivery == 'additional-02-08') && '视频 02–08 新增 14 版（7 包，每包 2 支）' || github.event_name == 'push' && github.ref_name == 'codex/video-08' && '视频 08 三版交付' || github.event_name == 'push' && '视频 06/07 两组交付（每组 3 版）' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
+run-name: "${{ (github.event_name == 'push' && github.ref_name == 'codex/video-09-compilation' || inputs.delivery == 'compilation-09') && '视频 09 拼接与五版交付（含两张资料截图）' || (github.event_name == 'push' && github.ref_name == 'codex/video-02-08-extra' || inputs.delivery == 'additional-02-08') && '视频 02–08 新增 14 版（7 包，每包 2 支）' || github.event_name == 'push' && github.ref_name == 'codex/video-08' && '视频 08 三版交付' || github.event_name == 'push' && '视频 06/07 两组交付（每组 3 版）' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
 on:
   push:
-    branches: [codex/video-06-07, codex/video-08, codex/video-02-08-extra]
+    branches: [codex/video-06-07, codex/video-08, codex/video-02-08-extra, codex/video-09-compilation]
     paths:
       - .github/workflows/cloud-video.yml
       - scripts/package_video_group.py
+      - scripts/concat_clips.py
+      - make_video.py
+      - studio/render_cards.py
+      - studio/reference_cards.py
       - examples/video-*/**
       - studio/背景素材/**
   workflow_dispatch:
     inputs:
       delivery:
-        description: single 为单支制作；additional-02-08 按已确认方案制作 14 支新增版
+        description: single 单支；additional-02-08 新增 14 支；compilation-09 七段拼接并输出五版
         type: choice
-        options: [single, additional-02-08]
+        options: [single, additional-02-08, compilation-09]
         default: single
       video:
         description: 原视频
@@ -51,7 +55,7 @@ permissions:
   contents: read
 jobs:
   render:
-    if: github.event_name == 'workflow_dispatch' && inputs.delivery != 'additional-02-08'
+    if: github.event_name == 'workflow_dispatch' && inputs.delivery != 'additional-02-08' && inputs.delivery != 'compilation-09'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -130,7 +134,7 @@ jobs:
           compression-level: 0
 
   render_groups:
-    if: github.event_name == 'push' && github.ref_name != 'codex/video-02-08-extra'
+    if: github.event_name == 'push' && github.ref_name != 'codex/video-02-08-extra' && github.ref_name != 'codex/video-09-compilation'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     strategy:
@@ -233,6 +237,60 @@ jobs:
         with:
           name: geo-${{ matrix.video }}-additional-two-videos-${{ github.run_id }}
           path: outputs/delivery/${{ matrix.video }}/*.mp4
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  render_compilation:
+    if: (github.event_name == 'push' && github.ref_name == 'codex/video-09-compilation') || (github.event_name == 'workflow_dispatch' && inputs.delivery == 'compilation-09')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: 安装视频工具与中文字体
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          python -m pip install -r requirements.txt
+      - name: 检查字幕、插图时序并准备抠像模型
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/download_models.py --rvm
+      - name: 按上传顺序拼接七段原片
+        run: python scripts/concat_clips.py examples/video-09/clips.json --output outputs/video-09/source.mp4
+      - name: 导出拼接原片、原片字幕和三个镜像换背景版本
+        run: |
+          variants=(01-joined-original 02-original-captions 03-office-comic-097 04-study-bubble-093 05-plants-electric-088)
+          backgrounds=(none none office study plants)
+          styles=(plain plain comic bubble electric)
+          speeds=(1 1 0.97 0.93 0.88)
+          for i in "${!variants[@]}"; do
+            variant="${variants[$i]}"
+            args=(outputs/video-09/source.mp4 --srt examples/video-09/source.srt
+                  --inserts-json examples/video-09/inserts.json
+                  --background "${backgrounds[$i]}" --style "${styles[$i]}" --speed "${speeds[$i]}"
+                  --mode full --approve-preview --output-dir "outputs/video-09/$variant-full")
+            if (( i < 2 )); then args+=(--no-mirror); fi
+            if (( i == 0 )); then
+              args+=(--no-subtitles)
+            else
+              args+=(--style-json "examples/video-09/styles/$variant.json")
+            fi
+            python make_video.py "${args[@]}"
+          done
+      - name: 只收集五个完整 MP4
+        run: python scripts/package_video_group.py video-09 --batch compilation --stage-dir outputs/delivery/video-09
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geo-video-09-five-videos-${{ github.run_id }}
+          path: outputs/delivery/video-09/*.mp4
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
