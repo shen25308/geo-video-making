@@ -25,6 +25,14 @@
     "styles/plants-style.json": "552f843f7cee63c81ad8f6969b97af905dbaf9e20689a1cf7b515bd59fa16434",
     "styles/study-style.json": "f41a8eb0ef0153524b2a6493dc855cdab5dc21cbc094f15a945f528ab7d487ed",
     "styles/white-style.json": "54b4c5b28fabc65c80bce0bbc900f6dc07d3f8eb47b7c5b884c9f71ee9c7e389",
-    "timeline.json": "3dc2d04d2ea7c0ea56896091f438ddbfad1768a48311674deaf2e29577e41b10"
+    "timeline.json": "3dc2d04d2ea7c0ea56896091f438ddbfad1768a48311674deaf2e29577e41b10",
+    "edits/render-settings.json": "c1a61c3593eacb0c89d998bec723e5771fb3c6cfbc0ad8775b76c59b3fd27651",
+    "edits/source-cues.json": "d8f6a5bd3b81dd8ec9ae2c6f7a5995798939a66427548ef4afc50437b96ca729",
+    "edits/source.srt": "fea37cda54fb575ac0b6ea17e77c2f8f621416a218d9436709f14c7e1b2a7b4c",
+    "edits/timeline.json": "94fd6c714cc9db54b9902523d58faf50e675265bca710380e9be8a4e6d43eea4",
+    "edits/styles/office-style.json": "5eaeff5752c3f49f9455522d4238f007637f2940f865d9e5f570a1754a2f2bc7",
+    "edits/styles/plants-style.json": "a764ea070c66efab76e76959a0712fbaa6c25bd209e31b8dc9df3a3e496e9ba6",
+    "edits/styles/study-style.json": "7306c2175a4ee12ae2d865adc87aa4eaedb763693fd91a11bfea21ef5bbc5922",
+    "edits/styles/white-style.json": "acd3423ec73e9e8cdf34b5520e61b3fac0457635fbad0af25ee86520d72c8fc2"
   }
 }

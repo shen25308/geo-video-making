@@ -1,5 +1,5 @@
 name: ChatGPT 口播五版成片下载
-run-name: "ChatGPT 口播 · 五个完整视频 · ${{ github.run_number }}"
+run-name: "ChatGPT 口播修改版 · 紧凑剪辑与下方配图 · ${{ github.run_number }}"
 
 on:
   push:
@@ -43,9 +43,9 @@ jobs:
           .venv/bin/python -m unittest discover -s tests -v
       - name: 准备人物抠像模型
         run: .venv/bin/python scripts/download_models.py --rvm
-      - name: 拼接七段原片
+      - name: 剪掉首尾空白并紧凑拼接原片
         run: .venv/bin/python -u scripts/render_video08.py --phase prepare
-      - name: 01 原片加入两张配图
+      - name: 01 原片加入下方配图并保留人物
         run: .venv/bin/python -u scripts/render_video08.py --phase original
       - name: 02 原片白底黑字字幕
         run: .venv/bin/python -u scripts/render_video08.py --phase white
@@ -61,8 +61,8 @@ jobs:
         id: upload
         uses: actions/upload-artifact@v4
         with:
-          name: chatgpt-5-videos-20261011-${{ github.run_id }}
-          path: outputs/video-08-delivery/交付视频/*.mp4
+          name: chatgpt-5-videos-revised-${{ github.run_id }}
+          path: outputs/video-08-revision-20261011/交付视频/*.mp4
           if-no-files-found: error
           retention-days: 7
           compression-level: 0

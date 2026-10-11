@@ -9,7 +9,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / 'examples/video-08'
-JOB = ROOT / 'outputs/video-08-delivery'
+EDITS = SOURCE / 'edits'
+SETTINGS = json.loads((EDITS / 'render-settings.json').read_text())
+JOB = ROOT / 'outputs/video-08-revision-20261011'
 WORK = JOB / 'work'
 sys.path.insert(0, str(ROOT / 'studio'))
 from captions import read_srt
@@ -25,13 +27,17 @@ def check_inputs():
         actual = hashlib.sha256((SOURCE / name).read_bytes()).hexdigest()
         if actual != digest:
             raise ValueError('Input checksum mismatch: ' + name)
-    cues = read_srt(SOURCE / 'source.srt')
+    cues = read_srt(EDITS / 'source.srt')
     assert len(cues) == 32
-    timeline = json.loads((SOURCE / 'timeline.json').read_text())
-    assert [c['file'] for c in timeline] == manifest['source_order']
-    assert abs(sum(c['duration'] for c in timeline) - 48.133333333) < .001
+    timeline = json.loads((EDITS / 'timeline.json').read_text())
+    assert list(dict.fromkeys(c['file'] for c in timeline)) == manifest['source_order']
+    assert abs(sum(c['duration'] for c in timeline) - SETTINGS['duration']) < .001
+    assert sum(c['frames'] for c in timeline) == SETTINGS['frames'] == 1319
+    assert all(0 <= c['in_frame'] < c['out_frame'] for c in timeline)
+    assert [c['text'] for c in cues] == [c['text'] for c in read_srt(SOURCE / 'source.srt')]
+    assert cues[-1]['end'] <= SETTINGS['duration'] + .001
     assert len(manifest['source_order']) == 7
-    print('Verified seven unique clips, two screenshots, and reviewed captions.', flush=True)
+    print('Verified seven clips, eight tight cuts, two lower-panel screenshots and 32 retimed captions.', flush=True)
     return timeline
 
 
@@ -43,10 +49,12 @@ def concatenate(timeline):
     for i, clip in enumerate(timeline):
         duration = clip['duration']
         filters += [
-            f'[{i}:v:0]setpts=PTS-STARTPTS,scale=720:1280:force_original_aspect_ratio=increase:flags=lanczos,'
+            f'[{i}:v:0]trim=start={clip["in_seconds"]:.9f}:end={clip["out_seconds"]:.9f},'
+            f'setpts=PTS-STARTPTS,scale=720:1280:force_original_aspect_ratio=increase:flags=lanczos,'
             f'crop=720:1280,setsar=1,fps=30,tpad=stop_mode=clone:stop_duration=0.1,'
             f'trim=duration={duration:.9f},format=yuv420p[v{i}]',
-            f'[{i}:a:0]aresample=48000,asetpts=PTS-STARTPTS,apad,atrim=duration={duration:.9f}[a{i}]',
+            f'[{i}:a:0]atrim=start={clip["in_seconds"]:.9f}:end={clip["out_seconds"]:.9f},'
+            f'aresample=48000,asetpts=PTS-STARTPTS,apad,atrim=duration={duration:.9f}[a{i}]',
         ]
     filters += [''.join(f'[v{i}][a{i}]' for i in range(len(timeline))) +
                 f'concat=n={len(timeline)}:v=1:a=1[v][a]']
@@ -68,10 +76,10 @@ def main():
         return
     if args.phase in ['all', 'prepare']:
         WORK.mkdir(parents=True, exist_ok=False)
-        shutil.copy2(SOURCE / 'source.srt', WORK / 'reviewed-source.srt')
-        shutil.copy2(SOURCE / 'source-cues.json', WORK / 'reviewed-cues.json')
+        shutil.copy2(EDITS / 'source.srt', WORK / 'reviewed-source.srt')
+        shutil.copy2(EDITS / 'source-cues.json', WORK / 'reviewed-cues.json')
         for name in ['white', 'office', 'plants', 'study']:
-            shutil.copy2(SOURCE / 'styles' / (name + '-style.json'), WORK / (name + '-style.json'))
+            shutil.copy2(EDITS / 'styles' / (name + '-style.json'), WORK / (name + '-style.json'))
         concatenate(timeline)
     evidence = ROOT / 'scripts/insert_video08_evidence.py'
     if args.phase in ['all', 'original']:

@@ -1,0 +1,13 @@
+{
+  "font_size": 42,
+  "max_width": 0.92,
+  "center_y": 0.64,
+  "padding_x": 18,
+  "padding_y": 12,
+  "radius": 7,
+  "text_color": "#000000",
+  "background_color": "#FFFFFFFF",
+  "stroke_width": 0,
+  "preset": "fast",
+  "crf": 18
+}

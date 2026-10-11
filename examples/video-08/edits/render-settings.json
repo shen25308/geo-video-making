@@ -1,0 +1,36 @@
+{
+  "revision": "tight-cuts-lower-third-v2",
+  "duration": 43.96666666666667,
+  "frames": 1319,
+  "removed_seconds": 4.166666666666664,
+  "quote_intervals": [
+    [
+      5.166666666666667,
+      7.433333333333334
+    ],
+    [
+      14.366666666666667,
+      20.96666666666667
+    ]
+  ],
+  "chart_intervals": [
+    [
+      20.96666666666667,
+      29.96666666666667
+    ]
+  ],
+  "panel_top": 932,
+  "panel_height": 332,
+  "chart_crop": {
+    "x": 90,
+    "y": 1138,
+    "width": 380,
+    "height": 138
+  },
+  "review_notes": [
+    "Trim silent clip heads and tails; close internal pause before self introduction.",
+    "Preserve face and below-mouth subtitles; evidence appears in lower panel.",
+    "No September mention exists in these seven clips; research panel follows the actual experiment introduction.",
+    "Keep original reviewed subtitle spelling, including Semrush and Devy."
+  ]
+}

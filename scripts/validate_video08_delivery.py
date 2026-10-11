@@ -6,7 +6,8 @@ import time
 import numpy as np
 from PIL import Image,ImageDraw
 
-ROOT=Path(__file__).resolve().parents[1];JOB=ROOT/'outputs/video-08-delivery';WORK=JOB/'work';OUT=JOB/'交付视频'
+ROOT=Path(__file__).resolve().parents[1];JOB=ROOT/'outputs/video-08-revision-20261011';WORK=JOB/'work';OUT=JOB/'交付视频'
+SETTINGS=json.loads((ROOT/'examples/video-08/edits/render-settings.json').read_text())
 sys.path.insert(0,str(ROOT/'studio'))
 from captions import read_srt
 
@@ -36,7 +37,7 @@ for row,(name,speed,prefix,rawvideo) in enumerate(specs):
  assert len(info['streams'])==2
  assert (video['width'],video['height'])==(720,1280)
  assert video['codec_name']=='h264' and video['pix_fmt']=='yuv420p' and audio['codec_name']=='aac'
- expected=48.133333333/speed
+ expected=SETTINGS['duration']/speed
  assert abs(float(video['duration'])-expected)<.12,(name,video['duration'],expected)
  assert abs(float(audio['duration'])-float(video['duration']))<.12
  assert abs(float(video.get('start_time',0)))<.002 and abs(float(audio.get('start_time',0)))<.002
@@ -56,12 +57,17 @@ for row,(name,speed,prefix,rawvideo) in enumerate(specs):
  mirrorerr=float(np.abs(rendered[region].astype(float)-srcframe[:,::-1][region].astype(float)).mean())
  if speed!=1: assert mirrorerr<originalerr*.65,(name,mirrorerr,originalerr)
  else: assert originalerr<mirrorerr*.65,(name,mirrorerr,originalerr)
- for col,t in enumerate([4.5,20.,28.,34.6,41.2,47.8]):
+ # The lower panel must leave the entire face visible during every evidence range.
+ for t in [6.,15.,23.]:
+  final=frame(p,t/speed);raw=frame(rawvideo,t/speed)
+  face=(slice(110,740),slice(120,600))
+  assert float(np.abs(final[face].astype(float)-raw[face].astype(float)).mean())<6,name+': evidence must preserve the face'
+ for col,t in enumerate([4.5,6.,15.,23.,33.,43.5]):
   f=WORK/f'final-{name}-{t}.jpg';im=Image.fromarray(frame(p,t/speed));im.save(f,quality=92)
   im.thumbnail((216,384));x=col*216;y=row*407;contact.paste(im,(x,y));draw.text((x+4,y+388),f'{name} | {t/speed:.2f}s',fill='black')
  checks.append(dict(file=p.name,duration=float(info['format']['duration']),speed=speed,width=720,height=1280,audio_duration=float(audio['duration']),decode_passed=True,audio_bitstream_preserved_after_evidence=True,mirror_verified=speed!=1,subtitle_cues=32 if name!='original' else 0,facial_region_error=dict(unmirrored=originalerr,mirrored=mirrorerr),bytes=p.stat().st_size))
  print(name,round(float(info['format']['duration']),3),'seconds: decode, audio, timing and orientation passed',flush=True)
 contact.save(WORK/'final-contact.jpg',quality=92)
-report=dict(status='completed',output_count=5,outputs=checks,visual_review='Technical checks complete; awaiting contact-sheet review',evidence_source_times=dict(quote=[18.68,23.60],chart=[26.653333333,32.733333333]))
+report=dict(status='completed',output_count=5,outputs=checks,visual_review='Technical checks complete; local revised previews inspected before Actions',evidence_source_times=dict(quote=SETTINGS['quote_intervals'],chart=SETTINGS['chart_intervals']),removed_silence_seconds=SETTINGS['removed_seconds'],evidence_layout='below-mouth captions and face retained; lower panel only')
 (OUT/'report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2))
 print('Technical verification complete',flush=True)
