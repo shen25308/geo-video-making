@@ -1,0 +1,30 @@
+{
+  "font_size": 51,
+  "max_width": 0.94,
+  "center_y": 0.655,
+  "faux_bold": 1.8,
+  "stroke_width": 4.5,
+  "outer_stroke_width": 2.5,
+  "shadow_x": 5,
+  "shadow_y": 7,
+  "preset": "fast",
+  "crf": 18,
+  "highlight_words": {
+    "ChatGPT": "#FF6145FF",
+    "75%": "#FF6145FF",
+    "25.6%": "#FF6145FF",
+    "四分之三": "#FF6145FF",
+    "Instant": "#FF6145FF",
+    "Thinking": "#FF6145FF",
+    "Reddit": "#FF6145FF",
+    "15%": "#FF6145FF",
+    "7%": "#FF6145FF",
+    "UGC": "#FF6145FF",
+    "政府网站": "#FF6145FF",
+    "学术论文": "#FF6145FF",
+    "破局": "#FF6145FF",
+    "GEO": "#FF6145FF",
+    "SEO": "#FF6145FF",
+    "出海增长": "#FF6145FF"
+  }
+}

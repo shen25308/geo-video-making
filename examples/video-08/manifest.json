@@ -1,0 +1,30 @@
+{
+  "source_order": [
+    "1-270.mov",
+    "2-271.mov",
+    "3-273.mov",
+    "9-274.mov",
+    "10-275.mov",
+    "4-277.mov",
+    "5-278.mov"
+  ],
+  "duplicate_excluded": "6-278.mov duplicates the audio/video payload of 5-278.mov",
+  "files": {
+    "assets/chart.jpg": "219670b27784195279056013be20ba80d13be8ba7ad76071d17e96ee4c7defe6",
+    "assets/quote.jpg": "f7f1c112f6aaeffd3038ed7c758ed7054510dcec2e5c78c43c761ade7f4a373e",
+    "clips/1-270.mov": "d7690c12610207b9cc1670135afc2cdc96c8b2bc0380b8972121ff281c4978e8",
+    "clips/10-275.mov": "806d689ff7921e338d24a4f146cf9d87f2eaea39b52a1a3f77940713de4ff7f0",
+    "clips/2-271.mov": "c4ddf7b22fc0d33e43853e295cb0fa2e5b5e7d84fb4fdfbf7de21e1d36845c3c",
+    "clips/3-273.mov": "540d266ecc525b4e943bd409fd3037bfb8781182f3e6ae4fb796eae8d0f1317e",
+    "clips/4-277.mov": "8186d124f04e0008784fa2bb783ce92618f28dab8e4387630023a59f757c7c03",
+    "clips/5-278.mov": "314620fe922c9409e9d74f05968a4b53cb18b834319be4230fbb8943d1014af1",
+    "clips/9-274.mov": "9c2523220192d778c36b5d4359e879d23b3bd2c5d479fd6bb31c986d00be4a2c",
+    "source-cues.json": "4ccd5f6c4bd95ffff5ae48026c57ac7128cbe2bf722768305f85e48adef96914",
+    "source.srt": "e47fc08d171b1822a42bf05261c68b62508682fc81f2f02991e0c6be2356ecda",
+    "styles/office-style.json": "28ee750994d513a456f3344939dcdd38d300a24a8efe1c75c762c4bd887be224",
+    "styles/plants-style.json": "552f843f7cee63c81ad8f6969b97af905dbaf9e20689a1cf7b515bd59fa16434",
+    "styles/study-style.json": "f41a8eb0ef0153524b2a6493dc855cdab5dc21cbc094f15a945f528ab7d487ed",
+    "styles/white-style.json": "54b4c5b28fabc65c80bce0bbc900f6dc07d3f8eb47b7c5b884c9f71ee9c7e389",
+    "timeline.json": "3dc2d04d2ea7c0ea56896091f438ddbfad1768a48311674deaf2e29577e41b10"
+  }
+}

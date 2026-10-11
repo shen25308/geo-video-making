@@ -1,0 +1,62 @@
+name: ChatGPT 口播五版成片下载
+run-name: "ChatGPT 口播 · 五个完整视频 · ${{ github.run_number }}"
+
+on:
+  push:
+    branches: [codex/video-08-delivery]
+    paths:
+      - .github/workflows/video08-delivery.yml
+      - examples/video-08/**
+      - scripts/render_video08.py
+      - scripts/insert_video08_evidence.py
+      - scripts/validate_video08_delivery.py
+      - scripts/package_result.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: video08-delivery-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deliver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装视频工具和中文字体
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+      - name: 核对本批素材与字幕
+        run: |
+          .venv/bin/python scripts/render_video08.py --check-inputs
+          .venv/bin/python -m unittest discover -s tests -v
+      - name: 准备人物抠像模型
+        run: .venv/bin/python scripts/download_models.py --rvm
+      - name: 制作并验证五个完整视频
+        run: .venv/bin/python -u scripts/render_video08.py
+      - name: 上传五个视频到 Artifacts
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: chatgpt-5-videos-20261011-${{ github.run_id }}
+          path: outputs/video-08-delivery/交付视频/*.mp4
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+      - name: 记录下载入口
+        env:
+          DOWNLOAD_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          printf '%s\n' '五个完整 MP4 已生成，Artifact 中只包含视频。' >> "$GITHUB_STEP_SUMMARY"
+          printf '\n[下载五个视频](%s)\n' "$DOWNLOAD_URL" >> "$GITHUB_STEP_SUMMARY"
