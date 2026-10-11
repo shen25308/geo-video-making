@@ -64,12 +64,17 @@ bash scripts/setup_cloud.sh --with-asr
 | `studio/` | 原有字幕、抠像、漫画渲染程序与 3 张背景图 |
 | `make_video.py` | macOS / Linux 通用、无窗口的运行入口 |
 | `scripts/` | 安装、模型准备、打包和下载工具 |
+| `third_party/cy-carousel-skill/` | 独立保存的图文轮播 skill，尚未接入视频工作流 |
 | `outputs/`、`downloads/` | 新成片与下载结果，不进入 Git |
 | 仓库 Releases 的 `folder-backup-20261006` | 原“geo视频”文件夹按目录保存的业务文件备份 |
 
 原目录备份包括原片、成片、字幕、制作脚本、记录和非缓存中间文件；排除虚拟环境、模型权重、缓存、系统元数据。具体清单见 `docs/backup-inventory.json`。原有业务文件不移动、不删除。
 
 `studio/*.command` 和 `studio/workflow.py` 是保留的 Mac 旧入口，依赖原 Mac 的 MLX / 数字人模型环境；云端统一使用根目录 `make_video.py`。旧锁文件仅记录原环境，不要在 Linux 安装。
+
+## 待规划的外部 skill
+
+[cy-carousel-skill](third_party/cy-carousel-skill/README.md) 已作为完整上游快照保存在独立目录中，用于后续规划图文轮播能力。目前仅保存文件，没有注册 skill、安装其依赖或接入现有视频工作流。来源版本、许可和隔离约定见 [外部资源说明](third_party/README.md)。
 
 ## 限制与依赖
 

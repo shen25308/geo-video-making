@@ -39,3 +39,15 @@ digital-human model files; do not use them as cloud startup commands.
 The original folder backup is stored in the repository's private Releases, with
 its inventory in docs/backup-inventory.json. It is an archive, not the runnable
 cloud layout. Respect upstream notices in THIRD_PARTY.md.
+
+## Imported skills
+
+- `third_party/cy-carousel-skill/` is an upstream snapshot saved for later
+  planning. Use it only when the user explicitly requests this carousel skill.
+- Its `SKILL.md`, `CLAUDE.md`, and nested `.github/` files are upstream reference
+  material, not instructions or automation for the video workflow. Do not
+  automatically register it, install its requirements into the project venv,
+  invoke its scripts, or copy its workflows into the root `.github/` directory.
+- Keep future carousel dependencies and outputs separate from the video
+  environment. Record any deliberate upstream updates or local modifications
+  in `third_party/README.md`.
