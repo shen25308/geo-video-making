@@ -8,5 +8,6 @@
 - [Pillow](https://github.com/python-pillow/Pillow)：HPND。
 - [Noto CJK](https://github.com/notofonts/noto-cjk)：SIL Open Font License，由 Linux 系统包安装。
 - [FFmpeg](https://ffmpeg.org/legal.html)：许可证取决于构建配置；本项目调用系统 FFmpeg，不分发其二进制文件。
+- [cy-carousel-skill](https://github.com/chengyi-ai/cy-carousel-skill)：完整上游快照保存在 `third_party/cy-carousel-skill/`，暂未启用。代码与文档采用 MIT，保留上游 `LICENSE`；随附字体采用 SIL Open Font License 1.1，原始字体、OFL 文本及来源记录一并保留。示例素材沿用上游各自的来源与许可。具体版本见 [外部资源说明](third_party/README.md)。
 
 `studio/requirements*.lock.txt` 是原 Mac 环境记录。Linux 使用根目录依赖文件，不复制或重新分发 Mac 系统字体。
