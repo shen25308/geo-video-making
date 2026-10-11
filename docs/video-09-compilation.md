@@ -25,9 +25,9 @@
 |---|---|---|
 | `01-joined-original.mp4` | 拼接原片，保留原背景、正常方向，不烧录口播字幕 | 1.00 |
 | `02-original-captions.mp4` | 原片加清晰白字字幕，保留原背景、正常方向 | 1.00 |
-| `03-office-comic-097.mp4` | 镜像、办公室背景、黄红漫画粗体及重点词强调 | 0.97 |
-| `04-study-bubble-093.mp4` | 镜像、书房背景、紫红气泡字幕及重点词强调 | 0.93 |
-| `05-plants-electric-088.mp4` | 镜像、绿植背景、青橙粗体字幕及重点词强调 | 0.88 |
+| `03-office-comic-093.mp4` | 镜像、办公室背景、黄红漫画粗体及重点词强调 | 0.93 |
+| `04-study-bubble-088.mp4` | 镜像、书房背景、紫红气泡字幕及重点词强调 | 0.88 |
+| `05-plants-electric-096.mp4` | 镜像、绿植背景、青橙粗体字幕及重点词强调 | 0.96 |
 
 ZIP 不包含 SRT、报告、截图、预览、原始分段 MOV 或内层 ZIP。
 
@@ -51,13 +51,13 @@ ZIP 不包含 SRT、报告、截图、预览、原始分段 MOV 或内层 ZIP。
 
 ```bash
 .venv/bin/python scripts/package_video_group.py video-09 --batch compilation \
-  --zip outputs/video-09-five-videos.zip
+  --zip outputs/video-09-five-videos-speeds-093-088-096.zip
 ```
 
 ## 下载
 
-推送 `codex/video-09-compilation` 自动运行 **视频 09 拼接与五版交付（含两张资料截图）**。也可在该分支手动 Run workflow，选择 `delivery: compilation-09`；其他单支参数不参与这个批次。
+推送 `codex/video-09-compilation` 自动运行 **视频 09 五版交付（镜像倍速 0.93 / 0.88 / 0.96）**。也可在该分支手动 Run workflow，选择 `delivery: compilation-09`；其他单支参数不参与这个批次。
 
 [本批 Actions 页面](https://github.com/shen25308/geo-video-making/actions/workflows/cloud-video.yml?query=branch%3Acodex%2Fvideo-09-compilation)
 
-成功后下载 `geo-video-09-five-videos-运行编号`，得到仅含五个 MP4 的 ZIP。产物保留 7 天。云端路径本身不等于已保存到用户电脑；需要实际下载入口或本机下载工具取回。
+成功后下载 `geo-video-09-five-videos-093-088-096-运行编号`，得到仅含五个 MP4 的 ZIP。产物保留 7 天。云端路径本身不等于已保存到用户电脑；需要实际下载入口或本机下载工具取回。

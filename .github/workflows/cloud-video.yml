@@ -1,5 +1,5 @@
 name: 云端视频制作
-run-name: "${{ (github.event_name == 'push' && github.ref_name == 'codex/video-09-compilation' || inputs.delivery == 'compilation-09') && '视频 09 拼接与五版交付（含两张资料截图）' || (github.event_name == 'push' && github.ref_name == 'codex/video-02-08-extra' || inputs.delivery == 'additional-02-08') && '视频 02–08 新增 14 版（7 包，每包 2 支）' || github.event_name == 'push' && github.ref_name == 'codex/video-08' && '视频 08 三版交付' || github.event_name == 'push' && '视频 06/07 两组交付（每组 3 版）' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
+run-name: "${{ (github.event_name == 'push' && github.ref_name == 'codex/video-09-compilation' || inputs.delivery == 'compilation-09') && '视频 09 五版交付（镜像倍速 0.93 / 0.88 / 0.96）' || (github.event_name == 'push' && github.ref_name == 'codex/video-02-08-extra' || inputs.delivery == 'additional-02-08') && '视频 02–08 新增 14 版（7 包，每包 2 支）' || github.event_name == 'push' && github.ref_name == 'codex/video-08' && '视频 08 三版交付' || github.event_name == 'push' && '视频 06/07 两组交付（每组 3 版）' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
 on:
   push:
     branches: [codex/video-06-07, codex/video-08, codex/video-02-08-extra, codex/video-09-compilation]
@@ -267,10 +267,10 @@ jobs:
         run: python scripts/concat_clips.py examples/video-09/clips.json --output outputs/video-09/source.mp4
       - name: 导出拼接原片、原片字幕和三个镜像换背景版本
         run: |
-          variants=(01-joined-original 02-original-captions 03-office-comic-097 04-study-bubble-093 05-plants-electric-088)
+          variants=(01-joined-original 02-original-captions 03-office-comic-093 04-study-bubble-088 05-plants-electric-096)
           backgrounds=(none none office study plants)
           styles=(plain plain comic bubble electric)
-          speeds=(1 1 0.97 0.93 0.88)
+          speeds=(1 1 0.93 0.88 0.96)
           for i in "${!variants[@]}"; do
             variant="${variants[$i]}"
             args=(outputs/video-09/source.mp4 --srt examples/video-09/source.srt
@@ -289,7 +289,7 @@ jobs:
         run: python scripts/package_video_group.py video-09 --batch compilation --stage-dir outputs/delivery/video-09
       - uses: actions/upload-artifact@v4
         with:
-          name: geo-video-09-five-videos-${{ github.run_id }}
+          name: geo-video-09-five-videos-093-088-096-${{ github.run_id }}
           path: outputs/delivery/video-09/*.mp4
           if-no-files-found: error
           retention-days: 7

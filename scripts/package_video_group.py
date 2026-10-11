@@ -10,8 +10,8 @@ from zipfile import ZIP_STORED, ZipFile
 
 VARIANTS = ("office-comic-097", "study-bubble-093", "plants-electric-088")
 ADDITIONAL_VARIANTS = ("blue-neon-095", "cafe-sticker-090")
-COMPILATION_VARIANTS = ("01-joined-original", "02-original-captions", "03-office-comic-097",
-                        "04-study-bubble-093", "05-plants-electric-088")
+COMPILATION_VARIANTS = ("01-joined-original", "02-original-captions", "03-office-comic-093",
+                        "04-study-bubble-088", "05-plants-electric-096")
 
 
 def main() -> None:

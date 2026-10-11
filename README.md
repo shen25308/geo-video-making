@@ -62,7 +62,7 @@ bash scripts/setup_cloud.sh --with-asr
 
 云端文件不会自动出现在这台 Mac。`git pull` 更新的是仓库里的程序、素材和字幕，Actions 生成的成片要通过上述下载入口获取。
 
-第 9 段由 249、250、251、252、253、256、257 七段 MOV 按顺序拼接，配两张资料截图。交付一个 ZIP：拼接原片、原片字幕版，以及三个镜像、变速、换背景和强化字幕版本，共五个 MP4。推送 `codex/video-09-compilation` 自动制作，或手动选择 `delivery: compilation-09`。详见 [第 9 段制作说明](docs/video-09-compilation.md)。
+第 9 段由 249、250、251、252、253、256、257 七段 MOV 按顺序拼接，配两张资料截图。三个镜像版本依次为办公室 0.93、书房 0.88、绿植 0.96 倍速。交付一个 ZIP：拼接原片、原片字幕版，以及三个镜像、变速、换背景和强化字幕版本，共五个 MP4。推送 `codex/video-09-compilation` 自动制作，或手动选择 `delivery: compilation-09`。详见 [第 9 段制作说明](docs/video-09-compilation.md)。
 
 ## 文件位置
 
