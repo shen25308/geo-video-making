@@ -1,0 +1,111 @@
+name: 补充 Multimodal 资料图并交付四版
+run-name: "四版补图 · 原版 / 0.88 / 0.93 / 0.95"
+on:
+  push:
+    branches: [codex/multimodal-four-088-093-095-20261014]
+    paths:
+      - .github/workflows/multimodal-reference-patch.yml
+      - scripts/patch_multimodal_reference.py
+      - references/multimodal-four-20261014/**
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+jobs:
+  patch_and_publish:
+    if: github.ref_name == 'codex/multimodal-four-088-093-095-20261014'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: 确认补图程序已提供
+        run: |
+          if [[ ! -f scripts/patch_multimodal_reference.py ]]; then
+            echo "::error::缺少补图脚本 scripts/patch_multimodal_reference.py。"
+            exit 1
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装补图与交付校验依赖
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          python -m venv .venv
+          .venv/bin/python -m pip install 'Pillow>=10.4,<13' opencc-python-reimplemented==0.1.7
+      - name: 获取 Google 官方公告中的原始资料图
+        run: |
+          curl --fail --location --retry 3 --max-time 60 \
+            'https://developers.google.com/static/search/blog/images/lens_pr_image_new%402x.png' \
+            --output references/multimodal-four-20261014/search-console-multimodal.png
+      - name: 校验资料图可正常解码
+        run: |
+          .venv/bin/python - <<'PY'
+          from PIL import Image
+          path = 'references/multimodal-four-20261014/search-console-multimodal.png'
+          with Image.open(path) as image:
+              if image.format != 'PNG' or image.width < 1 or image.height < 1:
+                  raise ValueError('资料图必须是有效 PNG')
+              image.verify()
+          PY
+      - name: 下载上次已完成的四版视频及字幕
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: '38511611014'
+          artifact-ids: '11870360935,11870681046,11870800848,11871010415'
+          merge-multiple: true
+          path: outputs/source-videos
+      - name: 给四个完整成片补入资料图
+        run: |
+          .venv/bin/python scripts/patch_multimodal_reference.py \
+            --stage-dir outputs/source-videos \
+            --image references/multimodal-four-20261014/search-console-multimodal.png \
+            --output-dir outputs/patched
+      - name: 复核四支成片并打包
+        run: |
+          .venv/bin/python scripts/multimodal_four.py package \
+            --stage-dir outputs/patched --output-dir outputs/delivery
+      - name: 保存原图和四版画面供视检
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multimodal-reference-review-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            references/multimodal-four-20261014/search-console-multimodal.png
+            outputs/patched-review/*.png
+            outputs/patched/*.json
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: 保存四版下载包作为备用入口
+        uses: actions/upload-artifact@v4
+        with:
+          name: multimodal-four-reference-${{ github.run_id }}-${{ github.run_attempt }}
+          path: outputs/delivery.zip
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: 发布新的补图版 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          geo_release_tag="multimodal-four-reference-20261014-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          mkdir -p outputs/release-videos
+          cp 'outputs/delivery/01_原版_白底黑字_1.00x.mp4' outputs/release-videos/01_original_1.00x.mp4
+          cp 'outputs/delivery/02_办公室_漫画黄字_0.88x.mp4' outputs/release-videos/02_office_0.88x.mp4
+          cp 'outputs/delivery/03_书房_暖色气泡_0.93x.mp4' outputs/release-videos/03_study_0.93x.mp4
+          cp 'outputs/delivery/04_绿植_青橙字幕_0.95x.mp4' outputs/release-videos/04_plants_0.95x.mp4
+          gh release create "$geo_release_tag" \
+            --target "$GITHUB_SHA" \
+            --title "多模态口播四版（补资料图）：1.00 / 0.88 / 0.93 / 0.95" \
+            --notes-file references/multimodal-four-20261014/release-notes.md \
+            outputs/release-videos/*.mp4 outputs/delivery.zip
+          gh release view "$geo_release_tag" --json url --jq '.url' >> "$GITHUB_STEP_SUMMARY"
