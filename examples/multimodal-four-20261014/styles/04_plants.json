@@ -1,0 +1,17 @@
+{
+  "font_size": 48,
+  "max_width": 0.94,
+  "center_y": 0.61,
+  "padding_x": 10,
+  "padding_y": 8,
+  "faux_bold": 1.2,
+  "stroke_width": 3.5,
+  "outer_stroke_width": 1.7,
+  "shadow_x": 3,
+  "shadow_y": 4,
+  "highlight_words": {
+    "GEO": "#FFAF48FF",
+    "AI": "#FFAF48FF",
+    "Google Lens": "#FFAF48FF"
+  }
+}

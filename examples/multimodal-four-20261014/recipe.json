@@ -1,0 +1,141 @@
+{
+  "schema": 1,
+  "source_identity": "Eight user-uploaded MP4 originals; none match the seven MOV originals on codex/video-09-compilation at f5d94608a553405b8a9d9dfb06435138e92a5396.",
+  "width": 544,
+  "height": 960,
+  "fps": 30,
+  "overlap_frames": 2,
+  "order": [
+    8,
+    1,
+    2,
+    4,
+    3,
+    6,
+    5,
+    7
+  ],
+  "expected_master_frames": 1271,
+  "caption_count": 35,
+  "mirror": false,
+  "clips": [
+    {
+      "index": 1,
+      "file": "clips/01.mp4",
+      "original_name": "4e49d05782fe190a8938cb149a71cc29.mp4",
+      "bytes": 1139690,
+      "sha256": "740fb453d4a43a7a3ee7c40893db9dde414827625304208ed896ff4ca5e026ef",
+      "git_blob_sha": "d8c2a0b317d2a4da299eb67a9f53c93ced63abf3",
+      "start": 0.2916666666666667,
+      "end": 6.875,
+      "expected_normalized_frames": 198
+    },
+    {
+      "index": 2,
+      "file": "clips/02.mp4",
+      "original_name": "665f898660eb1834f4be813550d5d774.mp4",
+      "bytes": 778666,
+      "sha256": "b1946dee03bdddcd3cf891e62201462a739314a2717f3b8782cb788047343ff2",
+      "git_blob_sha": "ef1e800c8cf4df2a4683ab42118c92cc0bd09873",
+      "start": 0,
+      "end": 4.5,
+      "expected_normalized_frames": 135
+    },
+    {
+      "index": 3,
+      "file": "clips/03.mp4",
+      "original_name": "67c5f32f4440e380a74945360df0d417.mp4",
+      "bytes": 516951,
+      "sha256": "b10cc2198e7b3971e3d800109f6745dbd4e6874928d361172ea0290a5dc53958",
+      "git_blob_sha": "c3156f113b660d61e4bf2e36cffde548bf105a11",
+      "start": 0.375,
+      "end": 3.0,
+      "expected_normalized_frames": 79
+    },
+    {
+      "index": 4,
+      "file": "clips/04.mp4",
+      "original_name": "3ca9740bc9df0d015f6970bc8794dd5d.mp4",
+      "bytes": 398395,
+      "sha256": "6fc611928b64c9641627d323718fdde8bd756e7ea1af6f3c8af3a1e16004ccc7",
+      "git_blob_sha": "1b7482c1671fe91e9f38f1a5e5e08fc4672aee06",
+      "start": 0.375,
+      "end": 2.3333333333333335,
+      "expected_normalized_frames": 59
+    },
+    {
+      "index": 5,
+      "file": "clips/05.mp4",
+      "original_name": "7c678786a9eb3c98b20ac49eae8efdc1.mp4",
+      "bytes": 934027,
+      "sha256": "386e793fc178cf54b388a62645c13a4e1a15603ecff613fa2bdaea670002546a",
+      "git_blob_sha": "2c347c8adf6a8fe6d64a1ffd2810e12c1cb558f4",
+      "start": 0.4166666666666667,
+      "end": 5.541666666666667,
+      "expected_normalized_frames": 154
+    },
+    {
+      "index": 6,
+      "file": "clips/06.mp4",
+      "original_name": "983345044521468e3d7ff1fc40f0acbe.mp4",
+      "bytes": 1971775,
+      "sha256": "ac38c669e281475b81dc33448d6ac975bdec2eabb37df5849327a5d6cdf14af6",
+      "git_blob_sha": "76ea0055ef9c7931c46958a9c35f853634900463",
+      "start": 0.375,
+      "end": 11.833333333333334,
+      "expected_normalized_frames": 344
+    },
+    {
+      "index": 7,
+      "file": "clips/07.mp4",
+      "original_name": "2371b81acdef3faf09306887d0c59bc1.mp4",
+      "bytes": 523992,
+      "sha256": "cedebbc12641af35ec568b0dce83a276a0a246bc7dc79947c4ad56488cd3d001",
+      "git_blob_sha": "c5f6e4f6b1d68883dafaf64f714f848db96a7ceb",
+      "start": 0,
+      "end": 3.1666666666666665,
+      "expected_normalized_frames": 95
+    },
+    {
+      "index": 8,
+      "file": "clips/08.mp4",
+      "original_name": "efb25e0d93569fae491bea636e4b5371.mp4",
+      "bytes": 14976416,
+      "sha256": "efd01ac7f012fdc3e1d25afb736ea8992227c1755a6fe868858ac2a740c6e39e",
+      "git_blob_sha": "9d9bc40ecc27036156f18343be21d323da6bfcea",
+      "start": 0.25,
+      "end": 7.625,
+      "expected_normalized_frames": 221
+    }
+  ],
+  "variants": [
+    {
+      "id": "01_original",
+      "file": "01_原版_白底黑字_1.00x",
+      "background": "none",
+      "style": "plain",
+      "speed": 1.0
+    },
+    {
+      "id": "02_office",
+      "file": "02_办公室_漫画黄字_0.88x",
+      "background": "office",
+      "style": "comic",
+      "speed": 0.88
+    },
+    {
+      "id": "03_study",
+      "file": "03_书房_暖色气泡_0.93x",
+      "background": "study",
+      "style": "bubble",
+      "speed": 0.93
+    },
+    {
+      "id": "04_plants",
+      "file": "04_绿植_青橙字幕_0.95x",
+      "background": "plants",
+      "style": "electric",
+      "speed": 0.95
+    }
+  ]
+}

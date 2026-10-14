@@ -1,0 +1,10 @@
+{
+  "font_size": 44,
+  "max_width": 0.95,
+  "center_y": 0.6,
+  "padding_x": 16,
+  "padding_y": 10,
+  "radius": 10,
+  "text_color": "#000000FF",
+  "background_color": "#FFFFFFFF"
+}

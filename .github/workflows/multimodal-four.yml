@@ -1,0 +1,139 @@
+name: 多模态口播四版交付
+run-name: "四版完整视频 · 原版 / 0.88 / 0.93 / 0.95"
+on:
+  push:
+    branches: [codex/multimodal-four-088-093-095-20261014]
+    paths:
+      - .github/workflows/multimodal-four.yml
+      - examples/multimodal-four-20261014/**
+      - scripts/multimodal_four.py
+      - scripts/package_result.py
+      - make_video.py
+      - studio/**
+      - requirements.txt
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    shell: bash
+env:
+  OMP_NUM_THREADS: '4'
+jobs:
+  prepare:
+    if: github.ref_name == 'codex/multimodal-four-088-093-095-20261014'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装剪辑依赖
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+      - name: 检查逻辑与原始素材并复现已审查剪辑
+        run: |
+          .venv/bin/python -m unittest discover -s tests -v
+          .venv/bin/python scripts/multimodal_four.py prepare --output-dir outputs/prepared
+      - uses: actions/upload-artifact@v4
+        with:
+          name: multimodal-prepared-${{ github.run_id }}
+          path: |
+            outputs/prepared/master.mp4
+            outputs/prepared/timeline.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [01_original, 02_office, 03_study, 04_plants]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装渲染依赖
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: multimodal-prepared-${{ github.run_id }}
+          path: outputs/prepared
+      - name: 下载并校验人物抠像模型
+        if: matrix.variant != '01_original'
+        run: .venv/bin/python scripts/download_models.py --rvm
+      - name: 导出完整成片与同步字幕
+        env:
+          GEO_VARIANT: ${{ matrix.variant }}
+        run: |
+          .venv/bin/python scripts/multimodal_four.py render \
+            --master outputs/prepared/master.mp4 \
+            --variant "$GEO_VARIANT" --output-dir "outputs/$GEO_VARIANT"
+      - name: 保存单版可下载成片
+        uses: actions/upload-artifact@v4
+        with:
+          name: multimodal-render-${{ matrix.variant }}-${{ github.run_id }}
+          path: outputs/${{ matrix.variant }}/delivery/*
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+  publish:
+    needs: render
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装交付验证依赖
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m venv .venv
+          .venv/bin/python -m pip install opencc-python-reimplemented==0.1.7
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: multimodal-render-*-${{ github.run_id }}
+          merge-multiple: true
+          path: outputs/staging
+      - name: 逐一校验四支成片并打包
+        run: |
+          .venv/bin/python scripts/multimodal_four.py package \
+            --stage-dir outputs/staging --output-dir outputs/delivery
+      - name: 保存完整下载包作为备用入口
+        uses: actions/upload-artifact@v4
+        with:
+          name: multimodal-four-088-093-095-${{ github.run_id }}
+          path: outputs/delivery.zip
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: 发布到私有仓库 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          geo_release_tag="multimodal-four-088-093-095-20261014-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$geo_release_tag" \
+            --target "$GITHUB_SHA" \
+            --title "多模态口播四版：1.00 / 0.88 / 0.93 / 0.95" \
+            --notes-file examples/multimodal-four-20261014/release-notes.md \
+            outputs/delivery/*.mp4 outputs/delivery.zip
+          gh release view "$geo_release_tag" --json url --jq '.url' >> "$GITHUB_STEP_SUMMARY"

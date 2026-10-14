@@ -26,3 +26,5 @@ downloads/
 *.npz
 # Five small original source clips form the portable examples (27 MB total).
 !examples/video-*/source.mp4
+# The eight unmodified user uploads for this explicitly requested delivery.
+!examples/multimodal-four-20261014/clips/*.mp4
