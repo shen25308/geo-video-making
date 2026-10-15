@@ -1,0 +1,81 @@
+name: 九段拼接四版成片下载
+run-name: "九段拼接 · 四版成片"
+on:
+  push:
+    branches: ["codex/nine-clips-four-versions-20261015"]
+    paths: [".github/workflows/deliver-nine-clips-four-versions.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  deliver:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: 取回四版成片并验证完整性
+        env:
+          DELIVERY_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import json
+          import os
+          import time
+          from pathlib import Path
+          from zipfile import ZipFile
+          from urllib.request import Request, urlopen
+          
+          manifest = json.loads('{"package_size":36607015,"package_sha256":"78082f588747a9d7b019c1e8c963207835e41779556a121b931c9ac2e9c886f1","videos":["delivery/01_original_1.00x.mp4","delivery/02_office_0.88x.mp4","delivery/03_study_0.93x.mp4","delivery/04_plants_0.95x.mp4"],"members":["delivery/01_original_1.00x.json","delivery/01_original_1.00x.mp4","delivery/01_original_1.00x.srt","delivery/02_office_0.88x.json","delivery/02_office_0.88x.mp4","delivery/02_office_0.88x.srt","delivery/03_study_0.93x.json","delivery/03_study_0.93x.mp4","delivery/03_study_0.93x.srt","delivery/04_plants_0.95x.json","delivery/04_plants_0.95x.mp4","delivery/04_plants_0.95x.srt","delivery/report.json","delivery/\\u8bf4\\u660e.txt"],"chunks":[{"uploaded_sha":"42370eabb4d645948eb40d8f916c83f9b6430263","size":3145728,"sha256":"1f08a570288888f6e2ba292c610c2f3556465cb189c05c10ee9a553c618d73b3"},{"uploaded_sha":"05a0f1fec2ef9f42463aa7cc0363cc75493b442d","size":3145728,"sha256":"0e54ffb3432cdacab02b4da0bc76525b960337606ddbc80804b1ff0d21d2d4c9"},{"uploaded_sha":"ec86a4e5387537a8d75107b8bd9c2587c437c8fe","size":3145728,"sha256":"dd929e7c1d81f81397919830ceb006961315e4d09c5a3cd7b8063cd368f80efe"},{"uploaded_sha":"abb443d3a9d05220c61104db9f9ddada4c0dbbd8","size":3145728,"sha256":"4c5da637edbf7a01248aba3d5f279cd2c4d5fbddb6aa86960b72424ce1b64ade"},{"uploaded_sha":"a0c63eb492df13aa8ed138735a93661b4c4d5ac3","size":3145728,"sha256":"b065537802e08aa0327f753e8f75a6ded663f42e99658463b3bb2964638e4f91"},{"uploaded_sha":"87d340134bd178d91b13ae08ecdcf59bf8939fa3","size":3145728,"sha256":"2d492ddbeb4917764ed377c9387a547c7519c9ce8be2b21f457095cede2e0fdb"},{"uploaded_sha":"287a698fd7be9519cff80cf28e8c7643ef899313","size":3145728,"sha256":"6a8163616309148bad81cd7bda934cb0dbf609843e55eb6dd7bea7346ef3c679"},{"uploaded_sha":"bbb606ed71ef65c1a450df617ab992057332461e","size":3145728,"sha256":"b9189d249905d85e9780a4d92f289d02c402b0f9507a89d3f2bec887233ec0f1"},{"uploaded_sha":"ae95f3fcb55f2da8edbb884c5bd568f7c00a8d04","size":3145728,"sha256":"7b06f3b9ba71685575aa7df61d7777cb1605af0ce497533c1560af9fe9488b73"},{"uploaded_sha":"6e86ac68bd4ca89550856dbf0a48c640ac2d796b","size":3145728,"sha256":"5ed8e15f5eb99fc4463f99b6c591573dfe218f442a4d7bf06d36e92578fad036"},{"uploaded_sha":"6e98b40974c48d5372b480f1c7547957bd063ac9","size":3145728,"sha256":"1fb3d9827b42f573305c1fed1060efa5327c8c4ae2d30977e1f797584918cb44"},{"uploaded_sha":"8dcdcefbaa566cd757cc07b5ac0b56ad1e51ee6b","size":2004007,"sha256":"a98c61b7e4995f9efb255e548b55316e5f624ea46428fb9cf857ed368e5a9a73"}]}')
+          folder = Path("artifact")
+          folder.mkdir()
+          archive = folder / "nine-clips-four-versions.zip"
+          whole_hash = hashlib.sha256()
+          with archive.open("wb") as output:
+              for index, chunk in enumerate(manifest["chunks"]):
+                  url = f"{os.environ['GITHUB_API_URL']}/repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs/{chunk['uploaded_sha']}"
+                  request = Request(url, headers={
+                      "Authorization": f"Bearer {os.environ['DELIVERY_TOKEN']}",
+                      "Accept": "application/vnd.github+json",
+                      "X-GitHub-Api-Version": "2022-11-28",
+                  })
+                  for attempt in range(4):
+                      try:
+                          with urlopen(request, timeout=90) as response:
+                              payload = json.load(response)
+                          if payload["encoding"] != "base64":
+                              raise ValueError("Unexpected blob encoding")
+                          data = base64.b64decode(payload["content"])
+                          if len(data) != chunk["size"] or hashlib.sha256(data).hexdigest() != chunk["sha256"]:
+                              raise ValueError("Blob checksum or size mismatch")
+                          break
+                      except Exception:
+                          if attempt == 3:
+                              raise
+                          time.sleep(2 ** attempt)
+                  output.write(data)
+                  whole_hash.update(data)
+                  print(f"Verified chunk {index + 1}/{len(manifest['chunks'])}")
+          if archive.stat().st_size != manifest["package_size"]:
+              raise ValueError("Package size mismatch")
+          if whole_hash.hexdigest() != manifest["package_sha256"]:
+              raise ValueError("Package SHA-256 mismatch")
+          with ZipFile(archive) as package:
+              if package.testzip() is not None:
+                  raise ValueError("ZIP integrity failed")
+              if package.namelist() != manifest["members"]:
+                  raise ValueError("ZIP manifest changed")
+              videos = [name for name in package.namelist() if name.lower().endswith(".mp4")]
+              if len(videos) != 4 or videos != manifest["videos"]:
+                  raise ValueError("Expected the four verified final MP4s")
+          print(f"Verified four complete videos: {archive.stat().st_size:,} bytes")
+          print(f"SHA-256: {whole_hash.hexdigest()}")
+          PY
+      - name: 保存可下载的四版视频合集
+        uses: actions/upload-artifact@v4
+        with:
+          name: geo-nine-clips-four-versions-20261015
+          path: artifact/nine-clips-four-versions.zip
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
