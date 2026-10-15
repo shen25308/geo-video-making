@@ -1,0 +1,107 @@
+name: 数据表补图四版成片下载
+run-name: "Data collected 表图替换 · 四版完整视频"
+
+on:
+  push:
+    branches: ["codex/add-data-collected-20261015"]
+    paths:
+      - .github/workflows/add-data-collected-four-versions.yml
+      - assets/data-collected/**
+      - scripts/restore_nine_clip_delivery.py
+      - scripts/add_data_collected_to_four_versions.py
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-collected-four-versions-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deliver:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/add-data-collected-20261015'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 安装视频工具
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m venv .venv
+      - name: 恢复已有四版成片并验证源包
+        env:
+          DELIVERY_TOKEN: ${{ github.token }}
+        run: |
+          .venv/bin/python scripts/restore_nine_clip_delivery.py \
+            --manifest assets/data-collected/source-manifest.json \
+            --output-dir inputs/nine-clips
+      - name: 替换数据表画面并导出四版全片
+        run: |
+          .venv/bin/python scripts/add_data_collected_to_four_versions.py \
+            --input-dir inputs/nine-clips/delivery \
+            --image assets/data-collected/data_collected_recreated.png \
+            --output-dir outputs/data-collected-four-versions
+      - name: 打包完整视频、字幕、源表图和报告
+        run: |
+          .venv/bin/python scripts/package_result.py outputs/data-collected-four-versions
+          .venv/bin/python - <<'PY'
+          import hashlib
+          import json
+          from pathlib import Path
+          from zipfile import ZipFile
+
+          folder = Path("outputs/data-collected-four-versions")
+          archive = folder.with_suffix(".zip")
+          report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
+          if report.get("status") != "completed":
+              raise ValueError("The correction is not marked complete")
+          if len(list(folder.glob("*.mp4"))) != 4 or len(list(folder.glob("*.srt"))) != 4:
+              raise ValueError("Expected four complete MP4s and four matching SRTs")
+          source_image = folder / "images/data_collected_recreated.png"
+          if not source_image.is_file():
+              raise ValueError("The recreated source table is missing")
+          with ZipFile(archive, "a") as package:
+              package.write(source_image, arcname=f"{folder.name}/images/{source_image.name}")
+          with ZipFile(archive) as package:
+              if package.testzip() is not None:
+                  raise ValueError("Delivery ZIP integrity check failed")
+          with archive.open("rb") as package:
+              sha256 = hashlib.file_digest(package, "sha256").hexdigest()
+          archive.with_suffix(".zip.sha256").write_text(f"{sha256}  {archive.name}\n", encoding="utf-8")
+          print(f"Packaged four complete videos with the recreated source table: {archive}")
+          print(f"SHA-256: {sha256}")
+          PY
+      - name: 保存可下载的四版补图成片
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: geo-data-collected-four-versions-${{ github.run_id }}
+          path: |
+            outputs/data-collected-four-versions.zip
+            outputs/data-collected-four-versions.zip.sha256
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+      - name: 显示下载入口
+        env:
+          ARTIFACT_URL: ${{ steps.upload.outputs.artifact-url }}
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+
+          summary = (
+              "四版完整视频已打包。Data collected 使用按截图重绘的横版表图，替换原有表图区间。\n\n"
+              f"[下载四版视频、字幕、报告与表图]({os.environ['ARTIFACT_URL']})\n\n"
+              "需登录有此私有仓库访问权限的 GitHub 账号；产物保留 30 天。\n"
+          )
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as output:
+              output.write(summary)
+          PY
