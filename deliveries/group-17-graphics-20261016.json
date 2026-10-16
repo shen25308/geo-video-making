@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "repository": "shen25308/geo-video-making",
+  "batch_number": 17,
+  "kind": "graphics",
+  "archive_name": "17-xiaohongshu.zip",
+  "bytes": 3337476,
+  "sha256": "7e90e38f33fd690a7758d7959b2b22434517eab74755275fa8d5ba8299b96389",
+  "raw_sources_included": false,
+  "parts": [
+    {
+      "bytes": 262144,
+      "sha256": "24ed32bb3f6332c3bdc8d7bfaabdfa012da17ed77b7ac58f00bc980999a2359b",
+      "blob_sha": "ca0b10c7c5b6ae259e09f690ea495250dd4a717a"
+    },
+    {
+      "bytes": 262144,
+      "sha256": "d8b339d2c55a1966fa5b6f54cb259624462a16dfc154bbe52c7ebbd35ca52379",
+      "blob_sha": "2f4f3c958fd184f5a69c15154946ab73d89f21a7"
+    },
+    {
+      "bytes": 262144,
+      "sha256": "7bc6f5dabc197230ecfcd427956b57d877e98bf81f8359367e7d11f84fa71fd4",
+      "blob_sha": "08ab70de242c2fee36f3abc69ed901600e54073c"
+    },
+    {
+      "bytes": 262144,
+      "sha256": "ac745b6fe5b72ab38f28d58e7843bb1e052bdeb513c54e410483773e63564809",
+      "blob_sha": "8090087fec8da29e0b9f138db1a96ab8f8c99209"
+    },
+    {
+      "bytes": 262144,
+      "sha256": "22556566a3cd3be1d405bd9441d2a2dd1969efdff3c7662b41b58d9ac6eec29d",
+      "blob_sha": "84a74232ec17103201965679baae2f3d40a2b977"
+    },
+    {
+      "bytes": 262144,
+      "sha256": "bffb544aef156efd49aa29e1105cacc8bbebff173438cc34449be6fe5bdb9d67",
+      "blob_sha": "2159261382b359c8519c4df6addbbf1e34f7689c"
+    },
+    {
+      "bytes": 262144,
+      "sha256": "944f6fe70d59ee76ba3d131889f9518c0dfbbf7a36183b1c0e6693a314fdfddb",
+      "blob_sha": "0843f3b611cdf7e3dff914a5f965b70de37316ef"
+    },
+    {
+      "bytes": 262144,
+      "sha256": "0335aeb87d8e96b086150e0d8b6827ef47d34d2878c8390c88635427a1d2db43",
+      "blob_sha": "a9d84159b9d70b37d1c81b442aa4f4b347bac52b"
+    },
+    {
+      "bytes": 262144,
+      "sha256": "12605e435a03294b821845bccf32acd7a2e6395fe3da9acd64bf00e3abc66319",
+      "blob_sha": "ef34899879d9b3128400c95ddc46e5636dd78623"
+    },
+    {
+      "bytes": 262144,
+      "sha256": "1099f80329237ddb4b5ab322eb13c18f310afa7082fca07d104af4e601a2d5df",
+      "blob_sha": "450673d003bfef0f7f34ad54d6e08743abf6d1d6"
+    },
+    {
+      "bytes": 262144,
+      "sha256": "6bf6661ad9270821fd20813714274cfcf4555ae2cf4070bbccb34886ee8c3a6d",
+      "blob_sha": "ca475fd99ed375ec4fac6c603626df0db0531a49"
+    },
+    {
+      "bytes": 262144,
+      "sha256": "01d16b9ef3a408d8a478bbe974d8d05029217efb17d1cee86fad4accbc16ccbb",
+      "blob_sha": "4eb64f3ffb6c60d4d4470ea0c66c35237f2d5a06"
+    },
+    {
+      "bytes": 191748,
+      "sha256": "20b2b65052968463f70d131242f866942826b1b728e5820dc0ef11012d4fdacc",
+      "blob_sha": "3edbd68605397ba4327ae96a6300da10f6e1ba50"
+    }
+  ],
+  "files": [
+    {
+      "path": "graphics-final/README.md",
+      "bytes": 2235,
+      "sha256": "b02a463990d66b7d6b42ce36d17316afcf01f4232266a25b2d4e393931207d68"
+    },
+    {
+      "path": "graphics-final/index.html",
+      "bytes": 13711,
+      "sha256": "2f033d26ffae7789827fd8942c9e1c2903945b8e06d2791d8ba13bc69f9dcdca"
+    },
+    {
+      "path": "graphics-final/manifest.json",
+      "bytes": 13199,
+      "sha256": "752599686101742b0d60e5c4c62f3ade7012469b3dec90b86226129a99e13005"
+    },
+    {
+      "path": "graphics-final/report.json",
+      "bytes": 1716,
+      "sha256": "a586d252b0c94aafa70f15765a7ffbd0fe9208e0a318ed7b6da2e34e82d49ab8"
+    },
+    {
+      "path": "graphics-final/research/事实表.md",
+      "bytes": 2343,
+      "sha256": "5183acbf084e9903f165b5b83098ce1d54591ac26c89eab8088386386a61b932"
+    },
+    {
+      "path": "graphics-final/video-17/A/01.png",
+      "bytes": 181829,
+      "sha256": "a3fdc0e0d2b7e287da88135c7a562de669479f2ce692d5c98bd1f955019f1316"
+    },
+    {
+      "path": "graphics-final/video-17/A/02.png",
+      "bytes": 189048,
+      "sha256": "528287cb41f6df4d14c7e0924d1f1a28b1917c0c5f23ec2cc8efdf2294d4f81f"
+    },
+    {
+      "path": "graphics-final/video-17/A/03.png",
+      "bytes": 180893,
+      "sha256": "a40559303d66fb1443838f2147aca233178fe3d46fe1d0dbaefb0fee57ac0811"
+    },
+    {
+      "path": "graphics-final/video-17/A/04.png",
+      "bytes": 188258,
+      "sha256": "7664dbe73396b7446f6fb8ef9e25630112ab508dd6d6f3b3756e6f65cf133912"
+    },
+    {
+      "path": "graphics-final/video-17/A/完整文案.md",
+      "bytes": 6510,
+      "sha256": "578c1cffd69aa92d98f31c20832a405d7002d971062aa6e061888a587368ae49"
+    },
+    {
+      "path": "graphics-final/video-17/A/来源.md",
+      "bytes": 2996,
+      "sha256": "8a91d829b6e16a91711d7f1b0455f96286a07303f52512a8294680fe698d1b81"
+    },
+    {
+      "path": "graphics-final/video-17/A/标题.txt",
+      "bytes": 33,
+      "sha256": "11975e21c03816f742ab85502f243d464ac53ddb592554623f48f872a422db89"
+    },
+    {
+      "path": "graphics-final/video-17/A/正文.txt",
+      "bytes": 1409,
+      "sha256": "06222d2f6edca3a56912f3f2c1dae80c7dfac081fb153194d3747ffcc4fa8c6e"
+    },
+    {
+      "path": "graphics-final/video-17/A/置顶评论.txt",
+      "bytes": 692,
+      "sha256": "cb4a28f64f3898a3e3e33a3a2ec46713699dfb3b5c60b8089cb23c5ea09bf233"
+    },
+    {
+      "path": "graphics-final/video-17/B/01.png",
+      "bytes": 196304,
+      "sha256": "04029b4f5ac3bfd44dea17c56bc11d309bb6998cac812593ba00575c925bba91"
+    },
+    {
+      "path": "graphics-final/video-17/B/02.png",
+      "bytes": 203139,
+      "sha256": "16097c5dc036501f5b611603ad46d0ed8a19f4d051502b10b2d0e9e89b8ca08b"
+    },
+    {
+      "path": "graphics-final/video-17/B/03.png",
+      "bytes": 209089,
+      "sha256": "a4cdc4eac2490c29e8a52ffa67ce0fd325e32a369a6446d1e175502c42fdc193"
+    },
+    {
+      "path": "graphics-final/video-17/B/04.png",
+      "bytes": 216678,
+      "sha256": "32ba6c6fe0dfade8dd8a3a9ce1b35f0fab0e415ed7e6483c081d874bc312c50c"
+    },
+    {
+      "path": "graphics-final/video-17/B/完整文案.md",
+      "bytes": 6716,
+      "sha256": "0deb50b0d07708feb9d21bd9ce910ddd3d53abdd07e7e9d60ca865e642e15814"
+    },
+    {
+      "path": "graphics-final/video-17/B/来源.md",
+      "bytes": 2983,
+      "sha256": "d100110f5db36443dd3ccff85f992e1f48956779b3dcdf5d3baf000fcaa9ac45"
+    },
+    {
+      "path": "graphics-final/video-17/B/标题.txt",
+      "bytes": 37,
+      "sha256": "a72120f136b77c7313621f75bd7a84e8c548ea13abf623b8377d771cd53106ae"
+    },
+    {
+      "path": "graphics-final/video-17/B/正文.txt",
+      "bytes": 1589,
+      "sha256": "23f487508bffe9a2a24e96bad9a582b3be7ed160fd5a04837e51f6089b7b9a2b"
+    },
+    {
+      "path": "graphics-final/video-17/B/置顶评论.txt",
+      "bytes": 692,
+      "sha256": "cb4a28f64f3898a3e3e33a3a2ec46713699dfb3b5c60b8089cb23c5ea09bf233"
+    },
+    {
+      "path": "graphics-final/video-17/C/01.png",
+      "bytes": 173279,
+      "sha256": "bc3e2b64649637a7104e88bdfe1a9023fc2ca3934c4d2d42a884a7d8cc354833"
+    },
+    {
+      "path": "graphics-final/video-17/C/02.png",
+      "bytes": 172774,
+      "sha256": "6b3ff791ca701002b8ad65bba13146bf3ae936d4b5897812bed04d2a4de5beba"
+    },
+    {
+      "path": "graphics-final/video-17/C/03.png",
+      "bytes": 171934,
+      "sha256": "391c7ab70eb8283bc21ef54a66bd0524766bde0f20523d9b54547a84c6b1a1d8"
+    },
+    {
+      "path": "graphics-final/video-17/C/04.png",
+      "bytes": 174339,
+      "sha256": "3f9669dafc066505541d1296c046f9c54f1e45661ed3793917def87a27868ab6"
+    },
+    {
+      "path": "graphics-final/video-17/C/完整文案.md",
+      "bytes": 5992,
+      "sha256": "023991517a37e099734715ab683f06f34b1825804a88fc402de3bd50aa43841e"
+    },
+    {
+      "path": "graphics-final/video-17/C/来源.md",
+      "bytes": 2525,
+      "sha256": "3a7901b223330beca9a97dcfe4cf1ddc5cdc2d01a52f913c1b3ffbbd601cd380"
+    },
+    {
+      "path": "graphics-final/video-17/C/标题.txt",
+      "bytes": 40,
+      "sha256": "873857929a5fa837651a32c45f2fb3e7b32feefec751240eb85e64744b7df73c"
+    },
+    {
+      "path": "graphics-final/video-17/C/正文.txt",
+      "bytes": 1564,
+      "sha256": "0562237ea0cf2120e02c692498f2995c6519b951c20fa980309e2d5cd9abe39b"
+    },
+    {
+      "path": "graphics-final/video-17/C/置顶评论.txt",
+      "bytes": 557,
+      "sha256": "5ac24b50edfb58e4e920519367f8f18ee5b9c2c0c56afba844a1ccc11abf7f30"
+    },
+    {
+      "path": "graphics-final/video-17/D/01.png",
+      "bytes": 181585,
+      "sha256": "eea5524903059c39593e26fe0db68146589a0120f1934cbb6a3d1e1275f4bf07"
+    },
+    {
+      "path": "graphics-final/video-17/D/02.png",
+      "bytes": 173537,
+      "sha256": "ee187dc0643d55ef982618f69433bd28196f414a1a1e0efd891125acd777a882"
+    },
+    {
+      "path": "graphics-final/video-17/D/03.png",
+      "bytes": 174755,
+      "sha256": "abd8bfb3511c1ac36bc55ad312e17e6066b4f713804056ae87104252b810bfa8"
+    },
+    {
+      "path": "graphics-final/video-17/D/04.png",
+      "bytes": 182256,
+      "sha256": "61716fff32923085ca079bda3006f42f633707dbbb052939cd76bcb101675900"
+    },
+    {
+      "path": "graphics-final/video-17/D/完整文案.md",
+      "bytes": 5674,
+      "sha256": "231a452ac2dc7676766cfd152f314063879df866144063f3f6bd20ad4c0cc607"
+    },
+    {
+      "path": "graphics-final/video-17/D/来源.md",
+      "bytes": 2146,
+      "sha256": "08786f3dc5ebfaf356796b7ce247a1e977a0dd7ead36847773caf1776deeb486"
+    },
+    {
+      "path": "graphics-final/video-17/D/标题.txt",
+      "bytes": 31,
+      "sha256": "031d0c85abbb3cfa8fe22f44cfc2165f5e3e0b106324c888c4b10b2e573f9391"
+    },
+    {
+      "path": "graphics-final/video-17/D/正文.txt",
+      "bytes": 1562,
+      "sha256": "ad303528f43fa1b1f299cfb0a7a9ca7cea1596160c5fe99a6d0da2d75cef3ae8"
+    },
+    {
+      "path": "graphics-final/video-17/D/置顶评论.txt",
+      "bytes": 449,
+      "sha256": "addeb870b89e43870f17915927d920560ef13a222c7095a938f57832cd30be42"
+    },
+    {
+      "path": "graphics-final/发布清单.csv",
+      "bytes": 1549,
+      "sha256": "bbf6afe98b5fc9c6be4ed0acdc17776ae44285cb6b4f8d84c50129f4442e00f2"
+    },
+    {
+      "path": "graphics-final/四个角度与文件对应.txt",
+      "bytes": 511,
+      "sha256": "e8cc2880f1e91441e2f63c6bef7012ba930c782cabe1d0056ab6de866ed2d2f7"
+    },
+    {
+      "path": "graphics-final/来源/video-17.json",
+      "bytes": 29302,
+      "sha256": "504d8572e8adb51aa1ceac38a43cabcd8dc428d9734ef5995013282638162c3b"
+    },
+    {
+      "path": "graphics-final/来源/video-17.srt",
+      "bytes": 1301,
+      "sha256": "efbc197e99a3cec0237e364a757cd441e1f3843dca8d0d75747eeab4b8a7a81c"
+    },
+    {
+      "path": "graphics-final/来源与改写说明.md",
+      "bytes": 6240,
+      "sha256": "d444b26d1abcfa59fb419d33d188695174834c31ee0801792b100e0ad520032f"
+    },
+    {
+      "path": "graphics-final/检查记录.json",
+      "bytes": 1524,
+      "sha256": "54bf07507e437dcc6bac857c9fa86c888f6334423439e5b0715b2978d2341778"
+    },
+    {
+      "path": "graphics-final/模板/AI实测-对照记录.csv",
+      "bytes": 196,
+      "sha256": "4e56db467095e33c1f99591addf6f0fe6c7edda4f31cdee3e2c08f91e26ad33b"
+    },
+    {
+      "path": "graphics-final/模板/使用说明.txt",
+      "bytes": 325,
+      "sha256": "861b274dbc6a313ce4a2f586b3635814ed782832073317fabb2eb341831824c5"
+    },
+    {
+      "path": "graphics-final/模板/品牌运营-官网验收单.csv",
+      "bytes": 157,
+      "sha256": "e012490dbb130cd65acd8ff9fd04295a9b3e40797202a2279ca0c65eb13b8ce8"
+    },
+    {
+      "path": "graphics-final/素材清单.json",
+      "bytes": 3773,
+      "sha256": "62ca90b2fae82b8565fb1a392e20ca1f6121b250eef2dffe63fc2b4510997be9"
+    },
+    {
+      "path": "graphics-final/预览/video-17-总览.jpg",
+      "bytes": 563167,
+      "sha256": "d79382d4e998acf54a31a014e8a204578d63409a916bc7f92d881680fc1df258"
+    }
+  ]
+}
