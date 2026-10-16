@@ -23,7 +23,8 @@ from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = "shen25308/geo-video-making"
-BATCH = "prompt-tracking-four-20261016"
+BATCH = "prompt-tracking-four-20261016-web-citations"
+SUPPORTED_BATCHES = {"prompt-tracking-four-20261016", BATCH}
 MAX_ARCHIVE_BYTES = 150 * 1024 * 1024
 MAX_EXTRACTED_BYTES = 300 * 1024 * 1024
 MAX_PART_BYTES = 4 * 1024 * 1024
@@ -60,11 +61,11 @@ def check_hash_record(record: dict, maximum: int, label: str) -> None:
 
 def validate_manifest(manifest: dict, require_blobs: bool = True) -> dict:
     if (manifest.get("schema_version") != 1 or manifest.get("repository") != REPOSITORY
-            or manifest.get("batch") != BATCH or manifest.get("raw_sources_included") is not False):
+            or manifest.get("batch") not in SUPPORTED_BATCHES or manifest.get("raw_sources_included") is not False):
         raise ValueError("Unexpected manifest version, repository, batch, or source policy")
     root = safe_path(manifest["archive_root"])
-    if (len(root.parts) != 1 or str(root) in {"release-assets", "release-notes.md", BATCH + ".zip"}
-            or manifest.get("archive_name") != BATCH + ".zip"):
+    if (len(root.parts) != 1 or str(root) in {"release-assets", "release-notes.md", manifest["batch"] + ".zip"}
+            or manifest.get("archive_name") != manifest["batch"] + ".zip"):
         raise ValueError("Archive root must be one directory and archive name must match the batch")
     check_hash_record(manifest, MAX_ARCHIVE_BYTES, "archive")
     parts = manifest.get("parts", [])
