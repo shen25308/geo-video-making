@@ -1,0 +1,3 @@
+# Graphic cards only; no video, ML, or GPU dependencies.
+Pillow>=10.4,<13
+fonttools>=4.55,<5

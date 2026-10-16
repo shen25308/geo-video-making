@@ -1,0 +1,43 @@
+name: 第16组视频与四账号图文交付
+run-name: 第16组 · 两个 ZIP Release · ${{ github.run_number }}
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - deliveries/group-16.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: group-16-delivery
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 准备仅用于交付校验的环境
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m venv .venv
+          .venv/bin/python -m unittest discover -s tests -p 'test_group16_delivery.py' -v
+      - name: 校验成片分块并发布独立视频与图文 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TARGET: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          .venv/bin/python scripts/publish_group16_delivery.py deliveries/group-16.json \
+            --run-id "$GITHUB_RUN_ID" --run-attempt "$GITHUB_RUN_ATTEMPT" \
+            --target "$RELEASE_TARGET"
