@@ -1,0 +1,75 @@
+{
+  "plain": {
+    "font_size": 42,
+    "text_color": "#000000FF",
+    "background_color": "#FFFFFFFF",
+    "stroke_width": 0,
+    "radius": 8,
+    "max_width": 0.9
+  },
+  "comic": {
+    "font_size": 61,
+    "max_width": 0.96,
+    "faux_bold": 2.6,
+    "stroke_width": 5.5,
+    "outer_stroke_width": 3.2,
+    "shadow_x": 7,
+    "shadow_y": 10,
+    "text_color": "#FFE75FFF",
+    "stroke_color": "#171428FF",
+    "outer_stroke_color": "#FFFFFFFF",
+    "shadow_color": "#171428DD",
+    "highlight_words": {
+      "GEO": "#FF5B3CFF",
+      "llms.txt": "#FF5B3CFF",
+      "TL;DR": "#FF5B3CFF"
+    }
+  },
+  "bubble": {
+    "font_size": 57,
+    "max_width": 0.95,
+    "faux_bold": 2.0,
+    "stroke_width": 1.0,
+    "outer_stroke_width": 2.0,
+    "shadow_x": 9,
+    "shadow_y": 10,
+    "background_color": "#FFF5DCFF",
+    "text_color": "#35203FFF",
+    "stroke_color": "#35203FFF",
+    "outer_stroke_color": "#FFFFFFFF",
+    "shadow_color": "#E76C9ADD",
+    "highlight_words": {
+      "门店": "#F35637FF",
+      "Landing Page": "#F35637FF",
+      "H1": "#F35637FF",
+      "H2": "#F35637FF",
+      "H3": "#F35637FF",
+      "Blog": "#F35637FF",
+      "GEO": "#F35637FF",
+      "TL;DR": "#F35637FF"
+    }
+  },
+  "electric": {
+    "font_size": 60,
+    "max_width": 0.96,
+    "faux_bold": 2.5,
+    "stroke_width": 5.0,
+    "outer_stroke_width": 3.0,
+    "shadow_x": 7,
+    "shadow_y": 10,
+    "text_color": "#8AFAFFFF",
+    "stroke_color": "#11234BFF",
+    "outer_stroke_color": "#FFFFFFFF",
+    "shadow_color": "#102C5DDF",
+    "accent_color": "#FF9E42FF",
+    "highlight_words": {
+      "AI": "#FFA33FFF",
+      "索引": "#FFA33FFF",
+      "幻觉": "#FFA33FFF",
+      "Bullet Points": "#FFA33FFF",
+      "摘要": "#FFA33FFF",
+      "GEO": "#FFA33FFF",
+      "TL;DR": "#FFA33FFF"
+    }
+  }
+}
