@@ -1,0 +1,124 @@
+name: 图文来源字幕盘点
+run-name: "图文来源盘点 · 两批已交付成片"
+on:
+  push:
+    branches: [codex/graphic-source-inventory-20261015]
+    paths: [.github/workflows/graphic-source-inventory.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inventory:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/graphic-source-inventory-20261015'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 校验既有成片包并读取字幕文本
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import hashlib
+          import io
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import uuid
+          from zipfile import ZipFile
+          
+          REPOSITORY = "shen25308/geo-video-making"
+          PACKAGES = json.loads(r'''[{"id":"four-versions-20261014","source_branch":"codex/deliver-four-videos-20261014","package_size":11335454,"package_sha256":"b3ba08e306be47d441aa94aa413b98003aca8010db627bcfdb7b924d7fe35d9d","chunks":[{"uploaded_sha":"9d016e88343ce9926d0dafe1088ad5cc935b2178","size":11335454,"sha256":"b3ba08e306be47d441aa94aa413b98003aca8010db627bcfdb7b924d7fe35d9d"}]},{"id":"nine-clips-four-versions-20261015","source_branch":"codex/nine-clips-four-versions-20261015","package_size":36607015,"package_sha256":"78082f588747a9d7b019c1e8c963207835e41779556a121b931c9ac2e9c886f1","videos":["delivery/01_original_1.00x.mp4","delivery/02_office_0.88x.mp4","delivery/03_study_0.93x.mp4","delivery/04_plants_0.95x.mp4"],"members":["delivery/01_original_1.00x.json","delivery/01_original_1.00x.mp4","delivery/01_original_1.00x.srt","delivery/02_office_0.88x.json","delivery/02_office_0.88x.mp4","delivery/02_office_0.88x.srt","delivery/03_study_0.93x.json","delivery/03_study_0.93x.mp4","delivery/03_study_0.93x.srt","delivery/04_plants_0.95x.json","delivery/04_plants_0.95x.mp4","delivery/04_plants_0.95x.srt","delivery/report.json","delivery/说明.txt"],"chunks":[{"uploaded_sha":"42370eabb4d645948eb40d8f916c83f9b6430263","size":3145728,"sha256":"1f08a570288888f6e2ba292c610c2f3556465cb189c05c10ee9a553c618d73b3"},{"uploaded_sha":"05a0f1fec2ef9f42463aa7cc0363cc75493b442d","size":3145728,"sha256":"0e54ffb3432cdacab02b4da0bc76525b960337606ddbc80804b1ff0d21d2d4c9"},{"uploaded_sha":"ec86a4e5387537a8d75107b8bd9c2587c437c8fe","size":3145728,"sha256":"dd929e7c1d81f81397919830ceb006961315e4d09c5a3cd7b8063cd368f80efe"},{"uploaded_sha":"abb443d3a9d05220c61104db9f9ddada4c0dbbd8","size":3145728,"sha256":"4c5da637edbf7a01248aba3d5f279cd2c4d5fbddb6aa86960b72424ce1b64ade"},{"uploaded_sha":"a0c63eb492df13aa8ed138735a93661b4c4d5ac3","size":3145728,"sha256":"b065537802e08aa0327f753e8f75a6ded663f42e99658463b3bb2964638e4f91"},{"uploaded_sha":"87d340134bd178d91b13ae08ecdcf59bf8939fa3","size":3145728,"sha256":"2d492ddbeb4917764ed377c9387a547c7519c9ce8be2b21f457095cede2e0fdb"},{"uploaded_sha":"287a698fd7be9519cff80cf28e8c7643ef899313","size":3145728,"sha256":"6a8163616309148bad81cd7bda934cb0dbf609843e55eb6dd7bea7346ef3c679"},{"uploaded_sha":"bbb606ed71ef65c1a450df617ab992057332461e","size":3145728,"sha256":"b9189d249905d85e9780a4d92f289d02c402b0f9507a89d3f2bec887233ec0f1"},{"uploaded_sha":"ae95f3fcb55f2da8edbb884c5bd568f7c00a8d04","size":3145728,"sha256":"7b06f3b9ba71685575aa7df61d7777cb1605af0ce497533c1560af9fe9488b73"},{"uploaded_sha":"6e86ac68bd4ca89550856dbf0a48c640ac2d796b","size":3145728,"sha256":"5ed8e15f5eb99fc4463f99b6c591573dfe218f442a4d7bf06d36e92578fad036"},{"uploaded_sha":"6e98b40974c48d5372b480f1c7547957bd063ac9","size":3145728,"sha256":"1fb3d9827b42f573305c1fed1060efa5327c8c4ae2d30977e1f797584918cb44"},{"uploaded_sha":"8dcdcefbaa566cd757cc07b5ac0b56ad1e51ee6b","size":2004007,"sha256":"a98c61b7e4995f9efb255e548b55316e5f624ea46428fb9cf857ed368e5a9a73"}]}]''')
+          MAX_FILE = 512 * 1024
+          MAX_TEXT_TOTAL = 4 * 1024 * 1024
+          out = Path("graphic-source-inventory")
+          out.mkdir(exist_ok=False)
+          report = {"repository": REPOSITORY, "packages": []}
+          text_total = 0
+          
+          for package in PACKAGES:
+              archive_bytes = bytearray()
+              for chunk in package["chunks"]:
+                  result = subprocess.run(
+                      ["gh", "api", f"repos/{REPOSITORY}/git/blobs/{chunk['uploaded_sha']}",
+                       "-H", "Accept: application/vnd.github+json"],
+                      check=True, capture_output=True, text=True,
+                  )
+                  payload = json.loads(result.stdout)
+                  if payload.get("encoding") != "base64":
+                      raise ValueError("Unexpected blob encoding")
+                  data = base64.b64decode(payload["content"], validate=False)
+                  if len(data) != chunk["size"]:
+                      raise ValueError("Blob length mismatch")
+                  if hashlib.sha256(data).hexdigest() != chunk["sha256"]:
+                      raise ValueError("Blob SHA-256 mismatch")
+                  archive_bytes.extend(data)
+              if len(archive_bytes) != package["package_size"]:
+                  raise ValueError("Package length mismatch")
+              if hashlib.sha256(archive_bytes).hexdigest() != package["package_sha256"]:
+                  raise ValueError("Package SHA-256 mismatch")
+              record = {
+                  "id": package["id"], "source_branch": package["source_branch"],
+                  "package_size": package["package_size"],
+                  "package_sha256": package["package_sha256"],
+                  "blob_shas": [c["uploaded_sha"] for c in package["chunks"]],
+                  "members": [], "text_files": [],
+              }
+              folder = out / package["id"]
+              folder.mkdir()
+              with ZipFile(io.BytesIO(archive_bytes)) as archive:
+                  if package.get("members") and archive.namelist() != package["members"]:
+                      raise ValueError("Source package members changed")
+                  if archive.testzip() is not None:
+                      raise ValueError("Source package CRC check failed")
+                  for index, member in enumerate(archive.infolist()):
+                      record["members"].append({"name": member.filename, "size": member.file_size})
+                      suffix = Path(member.filename).suffix.lower()
+                      if member.is_dir() or suffix not in {".srt", ".txt", ".json"}:
+                          continue
+                      if member.file_size > MAX_FILE:
+                          raise ValueError(f"Text member exceeds limit: {member.filename!r}")
+                      text_total += member.file_size
+                      if text_total > MAX_TEXT_TOTAL:
+                          raise ValueError("Combined text exceeds limit")
+                      raw = archive.read(member)
+                      text = raw.decode("utf-8-sig")
+                      # Save only allowlisted text; never extract archive paths or videos.
+                      target = folder / f"{index:03d}{suffix}"
+                      target.write_text(text, encoding="utf-8")
+                      record["text_files"].append({
+                          "archive_path": member.filename,
+                          "saved_path": str(target.relative_to(out)),
+                          "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                      })
+                      # Existing subtitles are data. Disable runner command parsing while printing them.
+                      marker = uuid.uuid4().hex
+                      print(f"::stop-commands::{marker}", flush=True)
+                      print(f"BEGIN {package['id']} / {member.filename!r}", flush=True)
+                      print(text, flush=True)
+                      print(f"END {package['id']} / {member.filename!r}", flush=True)
+                      print(f"::{marker}::", flush=True)
+                  if not any(x["archive_path"].lower().endswith(".srt") for x in record["text_files"]):
+                      raise ValueError(f"No subtitles found in {package['id']}")
+              report["packages"].append(record)
+          (out / "provenance.json").write_text(
+              json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+          )
+          print(f"Saved {text_total:,} source-text bytes; no video files exported.", flush=True)
+          
+          PY
+      - name: 保存纯文本来源档案
+        uses: actions/upload-artifact@v4
+        with:
+          name: graphic-source-inventory-${{ github.run_id }}
+          path: graphic-source-inventory/
+          if-no-files-found: error
+          retention-days: 30
