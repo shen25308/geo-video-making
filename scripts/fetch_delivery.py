@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch approved final exports from GitHub blobs into an Actions artifact.
+"""Fetch approved final exports from GitHub blobs for Release delivery.
 
 The Git tree stores only the delivery manifest. Source clips are never read or
 uploaded by this utility. Completed exports are uploaded separately as blobs.
@@ -45,6 +45,9 @@ def main():
         package.extend(block)
     if len(package) != m["bytes"] or hashlib.sha256(package).hexdigest() != m["sha256"]:
         raise ValueError("成片包校验失败")
+    archive_path = a.output_dir.with_suffix(".zip")
+    if archive_path.exists():
+        raise FileExistsError(archive_path)
     a.output_dir.mkdir(parents=True, exist_ok=False)
     with ZipFile(io.BytesIO(package)) as archive:
         for item in archive.infolist():
@@ -56,6 +59,9 @@ def main():
         if len([x for x in archive.namelist() if x.endswith("/video.mp4")]) != 4:
             raise ValueError("交付包必须包含四个视频")
         archive.extractall(a.output_dir)
+    # Keep the exact approved bytes for a reproducible, retryable Release upload.
+    with archive_path.open("xb") as stream:
+        stream.write(package)
     (a.output_dir / "delivery.json").write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("四版成片包校验通过；原始素材未包含在交付中。")
 

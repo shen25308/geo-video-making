@@ -1,73 +1,73 @@
 {
   "repository": "shen25308/geo-video-making",
-  "batch": "video-08",
-  "bytes": 53222221,
-  "sha256": "c20621e639d8e7ba3ea669f679cac8b66e14cc473c01c4f5f21a55255e53c193",
+  "batch": "video-08-google-screenshots",
+  "bytes": 53165282,
+  "sha256": "93df68ee52f6dc1e1c2324a273fc2227df4ee33e04ff3419b7bebec432f7e254",
   "parts": [
     {
-      "blob_sha": "cf754773eccca84bf5dbdc410e77311bcc2231f8",
       "bytes": 4194304,
-      "sha256": "d5552b2f2b639ff62b564039f933ca2913f880aa9753d343a175acdfa99ec5bb"
+      "sha256": "e8e480f68a5fc98dc7f45cacf8d177916edaa64f28d709c4cecb351643c4227b",
+      "blob_sha": "a093a7ae463d65eccc2c91cccad6c86bb8eaa6c1"
     },
     {
-      "blob_sha": "b9c2074fa5d863feaae240191512050cdc4d0268",
       "bytes": 4194304,
-      "sha256": "f934761cdb2ca5eb6b9c59d8606eba575bd6b03221f91ce990e851de1dd66eea"
+      "sha256": "dcc2d834aaa88f1283107a981aca184df830ad24ec417f86910fb647c2b5c30c",
+      "blob_sha": "901531617c2450aaaca571faedbd5bbd6473b93a"
     },
     {
-      "blob_sha": "32d9cb7753409cc0ca8a9d100590914ef79ea414",
       "bytes": 4194304,
-      "sha256": "8d328ef4ad4aa33e2e6366a3ab99471ffabae9574243a4bb131a5db9854c5827"
+      "sha256": "653eb43a2f33bc563e6fe6571c8d4fd03ad483f17c8df9da82401983c5889331",
+      "blob_sha": "26d48ba2c8c00239446d3baac678dad6af6c5a07"
     },
     {
-      "blob_sha": "0b64eeb761ac1ec436032be352e8f3f4df451e81",
       "bytes": 4194304,
-      "sha256": "435ba9865f66fd6590f422a6a6a11c811a9f83363f86e540608ddf14e550d8b0"
+      "sha256": "b3f70c376638c7633311c980fec651a709854edd6f911121535ddf0c0c7fd76d",
+      "blob_sha": "ed48cea8f6d284b0ea6bc8015fc7e9e95beeb380"
     },
     {
-      "blob_sha": "9ad1febb13e412271d1f46089f1c6194dfbee5fd",
       "bytes": 4194304,
-      "sha256": "c2234b204f9611ca7a5366b26bb7656a265f556bc7ee61489af38e9b70a08780"
+      "sha256": "33d1cfb27960343e39ffbbb641b4f2309e97bbd3427b66e072b238a4b639a2e2",
+      "blob_sha": "eb9a6a23c04ffa97aea0100dfe8fda6d5d0e4e7d"
     },
     {
-      "blob_sha": "0698bbf6286ea1dd2e69b04eb30ff1493416dffe",
       "bytes": 4194304,
-      "sha256": "e357a157d50a28aa482e489e4ddc9b7ffc353e2c95540fccfae5ca9f448ebb59"
+      "sha256": "edee541ae60dea8167b9b0085b6b0e19eb9db783ab1d595296f24fa7ab9515fe",
+      "blob_sha": "c7853928fc79f6446c07f990f096efffc8071af1"
     },
     {
-      "blob_sha": "184cd23e1ebb10586e89ff04f0a3172b90affa4b",
       "bytes": 4194304,
-      "sha256": "aa0f8dd6cbc361704d54a7f260dfa33038dd17cda4fe72a86e09611b7bb578c0"
+      "sha256": "c2c32d715aef3158d4af7a9b8f9ff883b48fd4bb983f65cd6ed75a89c6a7456b",
+      "blob_sha": "b5a2e85a3fd758e25443dc528732d39620f6728f"
     },
     {
-      "blob_sha": "be751dad8eb9ff26f14bbed8abe80530e7ff274c",
       "bytes": 4194304,
-      "sha256": "23700a8246ee015b85f0b659a59a9c4abccb3171f159ea9eab8fbd1748966705"
+      "sha256": "ef4d0f0dcea6c3bc61c3b58910e242ebe0df03cb64aac2a4431dce40d6d6d3f3",
+      "blob_sha": "fcfa91b81bc2a979ca6565e7b2f2175c97cd4eb3"
     },
     {
-      "blob_sha": "92088a963c8c227f0ff6fd6687f9e3107d225f4d",
       "bytes": 4194304,
-      "sha256": "526cf02986ee6c89ae8e855fe5674c3107ea330ab7844de15155852f660af3f2"
+      "sha256": "af5245e86b46901f61fa5227231bd0aa1ba25f0b382e8521fec78a84fa15559e",
+      "blob_sha": "a1c0afd5f2ac73c3d27f64cffd3461ded9bcd3bf"
     },
     {
-      "blob_sha": "95b7f58f837d3879bb940687c8daeab309849ae0",
       "bytes": 4194304,
-      "sha256": "6cdf24fd62c66bb508bfa0710a7701700eced9c1e7722d03599f475c3e6611e9"
+      "sha256": "f6407e19f3e46c4dd9010135bf2c6f55afa0b532029606eed37f563281061f7b",
+      "blob_sha": "1ebb55a9b1d7772a62231689a8431bfa332f9724"
     },
     {
-      "blob_sha": "5a693f9bc34f77ba9d24251cff0dedf65ceef0ff",
       "bytes": 4194304,
-      "sha256": "b0e29910bb2708cbea521e11bdc142df66ed6d52ddd8b70c37d041fa464ce952"
+      "sha256": "829d783e65a3093b6ca493b8276eed566ec3b27481ab6ba02fbf062fe1d153ce",
+      "blob_sha": "d8aa383019437b6096ed9027c4a71d8333c4e491"
     },
     {
-      "blob_sha": "530f5754cf64181a90a9114c5e4954892ebe4eb5",
       "bytes": 4194304,
-      "sha256": "8d32c1da6e31809e1825a0aaecd10e6bbd2e40376be13091f3cd960433f0db94"
+      "sha256": "36a3b4246e112b979eff9199f1f7c0c692081c45f177daefe29ea222ec6dd774",
+      "blob_sha": "1f6aae910c21a8ff4a5719bf2b165b059d148bc9"
     },
     {
-      "blob_sha": "9abeee09df406965f723e52d264f764d38a84c0f",
-      "bytes": 2890573,
-      "sha256": "8338d399c175727826d53fb3d8d6222e8b2dd68cb32f306e9772647c0fdd2b25"
+      "bytes": 2833634,
+      "sha256": "6780ffa7d77929729e3aafdbd7b772054e6522a37c3d1503ec1a772f7be32a41",
+      "blob_sha": "60e264d101274e1e36e7be19f34a17f9e7fbe9ca"
     }
   ],
   "raw_sources_included": false,
@@ -75,22 +75,44 @@
     {
       "id": "01-original",
       "speed": 1,
-      "duration": 30.1
+      "duration": 30.1,
+      "bytes": 13435860,
+      "sha256": "86deb91ecc8d713559ccf3a3f1d9adbb6e83c5bec4aa11a85f239e76284698f0",
+      "audio_video_delta": 0.0009999999999976694,
+      "audio_bitstream_unchanged": true
     },
     {
       "id": "02-office",
       "speed": 0.97,
-      "duration": 31.014327
+      "duration": 31.014327,
+      "bytes": 12694203,
+      "sha256": "e3729fbfbd9c072870c30a0f790e734c0184c1e57c49467120d49443c0d6b93e",
+      "audio_video_delta": 0.017327000000001647,
+      "audio_bitstream_unchanged": true
     },
     {
       "id": "03-study",
       "speed": 0.93,
-      "duration": 32.346269
+      "duration": 32.346269,
+      "bytes": 12938500,
+      "sha256": "f1e71c0db63bcefeba47045b2962c7a95dc6bbfe576650b3d9f0ddf860da512b",
+      "audio_video_delta": 0.019269000000001313,
+      "audio_bitstream_unchanged": true
     },
     {
       "id": "04-plants",
       "speed": 0.88,
-      "duration": 34.182965
+      "duration": 34.182965,
+      "bytes": 14139797,
+      "sha256": "182957ff76e16605f3673bd964726638be52d99212fcba543b723a1ee9022b20",
+      "audio_video_delta": 0.018965000000001453,
+      "audio_bitstream_unchanged": true
     }
-  ]
+  ],
+  "release": {
+    "publish": true,
+    "tag": "video-08-20261016-google-screenshots",
+    "title": "四版成片｜Google 官方文档真实截图修订版",
+    "notes": "四版口播成片，按 1→3→2→5→4→6 拼接并剪除明确空白。\n\n- 原版：原背景、白底黑字、1.00 倍速\n- 办公室：黄色漫画字幕、0.97 倍速\n- 书房：奶油色气泡字幕、0.93 倍速\n- 绿植：青色字幕、0.88 倍速\n\n引用画面采用 Chrome 从 Google 官方文档直接取得的真实截图，保留原文与网页版式，不添加额外标签。\n\n官方出处：\n- https://developers.google.com/search/docs/appearance/ai-features?hl=zh-CN\n- https://support.google.com/webmasters/answer/9012289?hl=zh-Hans\n\n四个 MP4 可单独下载；four-videos.zip 包含全部成片、字幕和记录。全部通过完整解码检查，音轨与此前成片一致；已做抽帧检查。原始素材未上传。截图抓取信息见 source-provenance.json，文件校验值见 SHA256SUMS.txt。\n"
+  }
 }

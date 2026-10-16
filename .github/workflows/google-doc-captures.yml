@@ -1,14 +1,10 @@
 name: Google 官方文档截图
 on:
-  pull_request:
-    paths:
-      - scripts/capture_google_docs.cjs
-      - .github/workflows/google-doc-captures.yml
+  workflow_dispatch:
 permissions:
   contents: write
 jobs:
   capture:
-    if: github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:

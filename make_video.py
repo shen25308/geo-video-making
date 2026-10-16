@@ -111,7 +111,7 @@ def parser():
     p.add_argument("--mirror", action=argparse.BooleanOptionalAction, default=True)
     p.add_argument("--style", choices=["plain", "comic", "bubble", "electric"], default="comic")
     p.add_argument("--style-json", type=Path, help="覆盖字幕样式；如 highlight_words 和 font_path")
-    p.add_argument("--citations", type=Path, help="原片时间轴的已核实引用说明卡 JSON")
+    p.add_argument("--citations", type=Path, help="原片时间轴的已核实官方截图 JSON")
     p.add_argument("--asr-model", default="small", help="faster-whisper 模型名或已下载模型目录")
     p.add_argument("--prompt", default="普通话口播，简体中文。GEO，AI，llms.txt。")
     p.add_argument("--approve-preview", action="store_true", help="已检查换背景预览，允许导出全片")
@@ -194,7 +194,7 @@ def main(argv=None):
             render_cards.render_video(source, visible, captioned, style, "ffmpeg", "ffprobe",
                                       mirror=a.mirror, speed=a.speed)
             if a.citations:
-                state.stage("citations", "加入已核实的引用说明卡")
+                state.stage("citations", "加入已核实的官方截图")
                 cited = citation_cards.overlay(captioned, a.citations, output, limit / a.speed, speed=a.speed)
                 if cited != output:
                     output.hardlink_to(cited)
