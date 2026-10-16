@@ -1,0 +1,115 @@
+{
+  "repository": "shen25308/geo-video-making",
+  "review_date": "2026-10-15",
+  "timezone": "America/Los_Angeles",
+  "deduplication": "按同源内容主题合并背景、速度、紧凑剪辑及补图版本。主题不同即分别交付。",
+  "theme_count": 11,
+  "variant_count": 44,
+  "image_count": 176,
+  "sources": [
+    {
+      "video_id": "video-01",
+      "source_commit": "218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916",
+      "source_path": "examples/video-01/source.srt",
+      "local_srt": "examples/video-01/source.srt",
+      "note": "以仓库原片字幕提炼主题；同源变速/背景版不重复计数。",
+      "sha256": "fd2b65bbf1b7d49a90cdf2740ca11f03236064ecb8132b36fdcf463444f66947",
+      "source_url": "https://github.com/shen25308/geo-video-making/blob/218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916/examples/video-01/source.srt"
+    },
+    {
+      "video_id": "video-02",
+      "source_commit": "218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916",
+      "source_path": "examples/video-02/source.srt",
+      "local_srt": "examples/video-02/source.srt",
+      "note": "第2个视频前半段复用01，图文选用后半段产品参数表话题。",
+      "sha256": "ecfe9256efa24aa3f8c49d9ccc98afc359b6b9a63f2c0a55e8858ebee2d6d1bb",
+      "source_url": "https://github.com/shen25308/geo-video-making/blob/218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916/examples/video-02/source.srt"
+    },
+    {
+      "video_id": "video-03",
+      "source_commit": "218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916",
+      "source_path": "examples/video-03/source.srt",
+      "local_srt": "examples/video-03/source.srt",
+      "note": "以仓库原片字幕提炼主题；同源变速/背景版不重复计数。",
+      "sha256": "3a00069c6027f09f1dea80e7c7e91d40ae28844d9b8151935df9fbba7c45045a",
+      "source_url": "https://github.com/shen25308/geo-video-making/blob/218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916/examples/video-03/source.srt"
+    },
+    {
+      "video_id": "video-04",
+      "source_commit": "218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916",
+      "source_path": "examples/video-04/source.srt",
+      "local_srt": "examples/video-04/source.srt",
+      "note": "以仓库原片字幕提炼主题；同源变速/背景版不重复计数。",
+      "sha256": "f4160557e3f9683777a0e186c7bc974d86b7f933c99ef426a126146a21b65e31",
+      "source_url": "https://github.com/shen25308/geo-video-making/blob/218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916/examples/video-04/source.srt"
+    },
+    {
+      "video_id": "video-05",
+      "source_commit": "218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916",
+      "source_path": "examples/video-05/source.srt",
+      "local_srt": "examples/video-05/source.srt",
+      "note": "以仓库原片字幕提炼主题；同源变速/背景版不重复计数。",
+      "sha256": "80476aefae7f1ae09b3acfb57b68efc7c455f10cecf2ea0ed1564f60fb8f0959",
+      "source_url": "https://github.com/shen25308/geo-video-making/blob/218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916/examples/video-05/source.srt"
+    },
+    {
+      "video_id": "video-06",
+      "source_commit": "218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916",
+      "source_path": "examples/video-06/source.srt",
+      "local_srt": "examples/video-06/source.srt",
+      "note": "以仓库原片字幕提炼主题；同源变速/背景版不重复计数。",
+      "sha256": "68af8ec5e4e4128e92d0823a7cc35e51ed28dc316e6f2f8be417072f49dd6828",
+      "source_url": "https://github.com/shen25308/geo-video-making/blob/218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916/examples/video-06/source.srt"
+    },
+    {
+      "video_id": "video-07",
+      "source_commit": "218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916",
+      "source_path": "examples/video-07/source.srt",
+      "local_srt": "examples/video-07/source.srt",
+      "note": "以仓库原片字幕提炼主题；同源变速/背景版不重复计数。",
+      "sha256": "8a1985d01a0720c491d891685c96287fd57574ef4a01b1e2eb13be01182d91fd",
+      "source_url": "https://github.com/shen25308/geo-video-making/blob/218cf1a425ed7d6ca5ab2fbe9358e4cbe297b916/examples/video-07/source.srt"
+    },
+    {
+      "video_id": "video-08",
+      "source_commit": "52d96e2b2c2b66e62720f364e586f0ee0aa6d1ae",
+      "source_path": "examples/video-08/edits/source.srt",
+      "local_srt": "content/graphic-posts/source-transcripts/video-08.srt",
+      "note": "ChatGPT Instant/Thinking引用差异；合并08早期与后续修改/变速成片。",
+      "sha256": "a06d0bec8d2e4ff3dc9717b65d292fbb58b31ebb53d887f8f7e53f546d69ed3c",
+      "source_url": "https://github.com/shen25308/geo-video-making/blob/52d96e2b2c2b66e62720f364e586f0ee0aa6d1ae/examples/video-08/edits/source.srt"
+    },
+    {
+      "video_id": "video-09",
+      "source_commit": "f5d94608a553405b8a9d9dfb06435138e92a5396",
+      "source_path": "examples/video-09/source-tight.srt",
+      "local_srt": "content/graphic-posts/source-transcripts/video-09.srt",
+      "note": "AI代理购物；合并原稿、紧凑剪辑和不同倍速版本。",
+      "sha256": "a5e98602ca75a9edbcc4d385e355e1e71916bdfe5625b8cd476ca64cf324302d",
+      "source_url": "https://github.com/shen25308/geo-video-making/blob/f5d94608a553405b8a9d9dfb06435138e92a5396/examples/video-09/source-tight.srt"
+    },
+    {
+      "video_id": "video-10",
+      "source_commit": "85ca08a9a44f9393732f82918c69457737ef9ff8",
+      "source_path": "examples/multimodal-four-20261014/source.srt",
+      "local_srt": "content/graphic-posts/source-transcripts/video-10.srt",
+      "note": "图片搜索与说明；video-10是本图文包的顺序编号，原分支名为multimodal-four。",
+      "sha256": "79914a3b4f1b549226ac4207dd98c48086bac6e9656b53002b511f9fc4836ab7",
+      "source_url": "https://github.com/shen25308/geo-video-making/blob/85ca08a9a44f9393732f82918c69457737ef9ff8/examples/multimodal-four-20261014/source.srt"
+    },
+    {
+      "video_id": "video-11",
+      "source_commit": "15b9090f6f742abf3115637d0b9822892bbfcfdb",
+      "source_path": "delivery/01_original_1.00x.srt (verified archived ZIP)",
+      "local_srt": "content/graphic-posts/source-transcripts/video-11.srt",
+      "note": "品牌提及研究；10月14短版、10月15九段拼接长版及Data collected补图版为同主题，不按视频文件数重复。",
+      "archive_sha256": "78082f588747a9d7b019c1e8c963207835e41779556a121b931c9ac2e9c886f1",
+      "short_archive_sha256": "b3ba08e306be47d441aa94aa413b98003aca8010db627bcfdb7b924d7fe35d9d",
+      "short_srt": "content/graphic-posts/source-transcripts/video-11-short.srt",
+      "extraction_run": "https://github.com/shen25308/geo-video-making/actions/runs/38839533555",
+      "sha256": "ee84c2bf3447ccfff74e271a96bbbb62f84f90ceef7c6ad5a7ba7d13c94887b3",
+      "source_url": "https://github.com/shen25308/geo-video-making/tree/15b9090f6f742abf3115637d0b9822892bbfcfdb"
+    }
+  ],
+  "reference_skill": "https://github.com/shen25308/geo-video-making/blob/9957ca4851f8454bb128333d8bc913f81e66f788/third_party/cy-carousel-skill/SKILL.md"
+}

@@ -4,6 +4,8 @@
 
 已有能力：中文语音识别、人工校对字幕、人物抠像换静态背景、漫画字幕、镜像、保持音调的变速、MP4 导出。输入是现有视频；文生视频、换声音和数字人口型生成需要另外接入模型或服务。
 
+也可将现有视频转成小红书图文：每视频一个主题、四套独立角度，每套四张实际图片与发布文案。制作和 GitHub ZIP 下载方法见 [小红书图文交付](docs/小红书图文交付.md)，复用流程见 [视频转图文 Skill](studio/工具/video-to-graphic-posts/SKILL.md)。
+
 ## 在云端 AI 中使用
 
 1. 在 Codex 中选择 **Work in → Cloud → Create environment**，关联本仓库 `shen25308/geo-video-making`。
@@ -60,7 +62,8 @@ bash scripts/setup_cloud.sh --with-asr
 
 | 位置 | 内容 |
 |---|---|
-| `examples/video-01` 至 `video-05` | 5 段原片与原片时间轴的校对字幕，原视频合计约 27 MB |
+| `examples/video-XX/` | 原片与原片时间轴的校对字幕；图文素材覆盖范围见各批交付总览 |
+| `content/graphic-posts/` | 视频转小红书图文的主题、四套原创角度、来源和内容规范 |
 | `studio/` | 原有字幕、抠像、漫画渲染程序与 3 张背景图 |
 | `make_video.py` | macOS / Linux 通用、无窗口的运行入口 |
 | `scripts/` | 安装、模型准备、打包和下载工具 |
@@ -76,7 +79,7 @@ bash scripts/setup_cloud.sh --with-asr
 - 换背景使用 RVM MobileNetV3 ONNX CPU，静态图片背景，输出统一 30 fps。输入需为已转正、偶数尺寸、方形像素的 SDR 视频，AAC 音轨或无声音。
 - 复杂遮挡、头发和快速手势需要预览检查。不会重新生成输入人物或声音。
 - 默认使用 CPU，不假定云端环境有 NVIDIA GPU。当前项目不包含文生视频或数字人口型生成环境。
-- GitHub Actions 会消耗账号的运行额度及临时产物存储，具体以账号设置为准。仅手动触发，推送不会自动制作视频。
+- GitHub Actions 会消耗账号的运行额度及临时产物存储，具体以账号设置为准。支持手动制作；指定交付分支内符合路径规则的变动也会触发对应的视频或图文工作流，其他分支推送不会自动制作。
 - 模型首次运行需联网下载，安装脚本已提供预下载入口；权重不进 Git。
 
 依赖来源与许可见 [第三方说明](THIRD_PARTY.md)。
