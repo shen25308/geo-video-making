@@ -1,0 +1,150 @@
+{
+  "repository": "shen25308/geo-video-making",
+  "batch": "pac-seven-clips-four-versions-20261016",
+  "bytes": 59588472,
+  "sha256": "7f98ea73adb796736931f03c3eea35b08747d92fbdf7f683eb8136a6068edb54",
+  "parts": [
+    {
+      "bytes": 4194304,
+      "sha256": "be4ebdadced252d84a156e4ac453231c9d0312bbce36faf5b965c72332e7b75e",
+      "blob_sha": "e0dcbfc61bf2bbd5bfcea4d7446e26f5a7bd4a48"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "b8bfdab69b32918fca44088482268d0586fd835b8624250abf004a67e7ff3c32",
+      "blob_sha": "05cfd02e077df745a7f1a740574aac8ffb47692d"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "a591ffc95fde048afaebbdddd982125522ced47f507ee00500a79035c4ef05e9",
+      "blob_sha": "2f16ef909dd5c07c8016a3b939bdeb7e703e4273"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "ad63173d677fac8d242841f99b244ebc4bcaac0558221e6ae03cabfcda841157",
+      "blob_sha": "3371a642f4a923e39c57fe469fbfc1201ce87f48"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "5cdb173dae689a7918e3df7488fd432bae9e5ff117faf7ed30020513ae35d0ed",
+      "blob_sha": "afdb919d4c6be19cc9d1b2587b177aac43fc6365"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "91f29c523b12b90965ab8ea2b9d9b7ba79dd29ff985009a459aa8065934faf52",
+      "blob_sha": "81934bef91ce5d15f7ee796bf7abc68e53e394f2"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "ad015ee3c8bef613b2b285c8455163e5da323b65d070cd033b0ffa497986dd33",
+      "blob_sha": "f4c12375a3cb79a22cc8152146f41ebb834ae709"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "575b491e3b725db6825cab0e91ff878f410f01d21f47451c7178a036baa49aec",
+      "blob_sha": "ec79da0df594d6aeb431bbd7ee511c081f056c53"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "b7ac693effbd39368fd98c2b7bd7f657e4f7671a2db191912fa99ce538ed7034",
+      "blob_sha": "db6fa1630841d7dde64f1e536e148119f59c35f7"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "e35c08b638c0b8c6ed830dd45ef5d7201856458b465c1e4f7b2b290392dfd3ca",
+      "blob_sha": "38af9a5996de9168d061351e848a5790b61344d0"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "331cfad6d2d23a8a0c028c6da507277474b68e008ab6b5405450697c76b9c85b",
+      "blob_sha": "91c7e276f3a2cd6fb7cde0089f2b462c42ab112a"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "e7382ae76c2c973c7a60f3b8f7eaa854f651c0c99636f68a1eb0c6a0e057c9cf",
+      "blob_sha": "2d2cc1d90b4f592e02157a5985d8a45640425b62"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "1eace06879f9895d023b13bf724025df4e49ce02d0c026310e4c5615ae9db251",
+      "blob_sha": "d54cf48022f6a089a345ea7bc21b08a67babee20"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "002ebd8c7419a785a35b751f6cb9a9c829278fc8643172ad84b74450f3574846",
+      "blob_sha": "2eec06a13861fedae65f64e8bfc32dd950b8528c"
+    },
+    {
+      "bytes": 868216,
+      "sha256": "1b97a4c8429d373b90bef20a6007daa0451f57da1508e62b76baf3d613128f66",
+      "blob_sha": "26987ca99dc689cddd07485825050a0901563fb5"
+    }
+  ],
+  "raw_sources_included": false,
+  "versions": [
+    {
+      "version": "01-original",
+      "speed": 1,
+      "video_duration": 36.433333,
+      "audio_duration": 36.433,
+      "decoded_frames": 1093,
+      "resolution": [
+        720,
+        1280
+      ],
+      "fps": 30,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "full_decode_passed": true,
+      "bytes": 14957267
+    },
+    {
+      "version": "02-office-1.06x",
+      "speed": 1.06,
+      "video_duration": 34.366667,
+      "audio_duration": 34.351,
+      "decoded_frames": 1031,
+      "resolution": [
+        720,
+        1280
+      ],
+      "fps": 30,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "full_decode_passed": true,
+      "bytes": 14629077
+    },
+    {
+      "version": "03-study-0.96x",
+      "speed": 0.96,
+      "video_duration": 37.966667,
+      "audio_duration": 37.966,
+      "decoded_frames": 1139,
+      "resolution": [
+        720,
+        1280
+      ],
+      "fps": 30,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "full_decode_passed": true,
+      "bytes": 15496829
+    },
+    {
+      "version": "04-plants-1.12x",
+      "speed": 1.12,
+      "video_duration": 32.533333,
+      "audio_duration": 32.509,
+      "decoded_frames": 976,
+      "resolution": [
+        720,
+        1280
+      ],
+      "fps": 30,
+      "video_codec": "h264",
+      "audio_codec": "aac",
+      "full_decode_passed": true,
+      "bytes": 14571322
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+name: PAC 四版成片下载
+
+on:
+  push:
+    branches:
+      - codex/four-video-delivery-20261016
+    paths:
+      - deliveries/pac-four-versions-20261016.json
+      - scripts/fetch_pac_delivery.py
+      - .github/workflows/pac-four-video-delivery.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Recover and verify the exact existing delivery
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_pac_delivery.py
+      - name: Decode all four complete MP4s
+        shell: bash
+        run: |
+          mapfile -d '' videos < <(find outputs/pac-delivery -type f -name '*.mp4' -print0)
+          test "${#videos[@]}" -eq 4
+          for video in "${videos[@]}"; do
+            ffmpeg -v error -nostdin -xerror -i "$video" -map 0:v:0 -map 0:a:0 -f null -
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pac-four-videos-${{ github.run_id }}
+          path: outputs/pac-delivery/four-videos-delivery-20261016/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
