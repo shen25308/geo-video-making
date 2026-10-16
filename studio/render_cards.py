@@ -12,8 +12,11 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import time
 
 from PIL import Image, ImageColor, ImageDraw, ImageFont
+
+from process_control import run_logged
 
 
 DEFAULTS = {
@@ -48,13 +51,41 @@ def _rgba(value, name: str) -> tuple[int, int, int, int]:
 
 def _run(command: list[str], label: str) -> subprocess.CompletedProcess:
     try:
-        result = subprocess.run(command, capture_output=True, text=True)
+        result = subprocess.run(command, capture_output=True, text=True, timeout=30)
     except FileNotFoundError as exc:
         raise RuntimeError(f"{label}失败：找不到程序 {command[0]}") from exc
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(f"{label}超时（30 秒），已停止子进程。") from exc
     if result.returncode:
         detail = (result.stderr or result.stdout).strip()[-6000:]
         raise RuntimeError(f"{label}失败（退出码 {result.returncode}）：\n{detail}")
     return result
+
+
+def _encoding_progress(duration: float):
+    """Print one readable update per FFmpeg progress block, about every 5 seconds."""
+    seconds = 0.0
+    previous = None
+
+    def on_line(line: str) -> None:
+        nonlocal seconds, previous
+        key, separator, value = line.strip().partition("=")
+        if not separator:
+            return
+        if key == "out_time_us":
+            try:
+                seconds = max(0.0, int(value) / 1_000_000)
+            except ValueError:
+                return
+        elif key == "progress":
+            completed = min(duration, seconds)
+            percent = min(100, round(completed / duration * 100))
+            update = (round(completed, 1), value)
+            if update != previous:
+                print(f"字幕合成：{percent}%（{completed:.1f}/{duration:.1f} 秒）", flush=True)
+                previous = update
+
+    return on_line
 
 
 def _probe(video: Path, ffprobe: str) -> tuple[dict, int, int, float]:
@@ -301,6 +332,8 @@ def render_video(
         Image.new("RGBA", (width, height), (0, 0, 0, 0)).save(work / "blank.png")
         intervals = []
         position = 0.0
+        last_card_update = time.monotonic()
+        print(f"生成字幕卡片：0/{len(normalized)}", flush=True)
         for index, (start, end, text) in enumerate(normalized):
             if start > position:
                 intervals.append(("blank.png", start - position))
@@ -308,6 +341,10 @@ def render_video(
             _card(text, width, height, options, font_path, font_index).save(work / filename)
             intervals.append((filename, end - start))
             position = end
+            now = time.monotonic()
+            if now - last_card_update >= 5 or index + 1 == len(normalized):
+                print(f"生成字幕卡片：{index + 1}/{len(normalized)}", flush=True)
+                last_card_update = now
         if position < duration:
             intervals.append(("blank.png", duration - position))
         # Every still image has a 1 ms time base. The subtitle input extends past
@@ -337,16 +374,20 @@ def render_video(
         )
         command = [
             ffmpeg, "-hide_banner", "-loglevel", "warning", "-nostdin", "-n",
-            "-i", str(video), "-f", "concat", "-safe", "0", "-i", str(concat),
-            "-filter_complex", filters,
+            "-nostats", "-stats_period", "5", "-progress", "pipe:1",
+            "-threads", "2", "-i", str(video),
+            "-threads", "2", "-f", "concat", "-safe", "0", "-i", str(concat),
+            "-filter_complex_threads", "2", "-filter_complex", filters,
             "-map", "[v]", "-map", "0:a?", "-map_metadata", "0",
-            "-c:v", "libx264", "-preset", str(options["preset"]), "-crf", str(options["crf"]),
+            "-c:v", "libx264", "-threads", "2", "-preset", str(options["preset"]), "-crf", str(options["crf"]),
             "-pix_fmt", "yuv420p", "-fps_mode", "passthrough", "-enc_time_base:v", "1:90000", *audio_args,
             "-movflags", "+faststart", str(rendered),
         ]
-        _run(command, "合成字幕视频")
-        _, result_width, result_height, result_duration = _probe(rendered, ffprobe)
         expected_duration = duration / speed
+        run_logged(command, "合成字幕视频", output.parent / ".work" / "subtitles.log",
+                   timeout=max(300, duration * 60), idle_timeout=300,
+                   on_line=_encoding_progress(expected_duration))
+        _, result_width, result_height, result_duration = _probe(rendered, ffprobe)
         if (result_width, result_height) != (width, height) or abs(result_duration - expected_duration) > 0.25:
             raise RuntimeError("导出检查失败：成片尺寸或变速后的时长不符合预期，未保存成片。")
         # Exclusive creation prevents overwriting even if another process wrote

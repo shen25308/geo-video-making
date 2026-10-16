@@ -122,6 +122,18 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
+      - name: 保存失败诊断日志
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geo-video-diagnostics-${{ github.run_id }}
+          path: |
+            outputs/result/report.json
+            outputs/result/run.log
+            outputs/result/.work/*.log
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7
 
   render_six:
     if: github.event_name == 'push'
@@ -173,3 +185,15 @@ jobs:
           if-no-files-found: error
           retention-days: 7
           compression-level: 0
+      - name: 保存失败诊断日志
+        if: failure() || cancelled()
+        uses: actions/upload-artifact@v4
+        with:
+          name: geo-video-diagnostics-${{ matrix.video }}-${{ matrix.variant }}-${{ github.run_id }}
+          path: |
+            outputs/result/report.json
+            outputs/result/run.log
+            outputs/result/.work/*.log
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7

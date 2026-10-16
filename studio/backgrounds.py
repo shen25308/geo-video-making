@@ -12,6 +12,8 @@ import subprocess
 import sys
 import uuid
 
+from process_control import run_logged
+
 BASE = Path(__file__).resolve().parent
 MODEL_SHA = "88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828"
 PRESETS = ("现代办公室", "暖色书房", "绿植空间")
@@ -117,7 +119,7 @@ def runtime() -> tuple[Path, Path, Path]:
 
 
 def source_config(video: Path, seconds: float | None) -> dict:
-    info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video)]))
+    info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(video)], timeout=30))
     v = next(s for s in info["streams"] if s.get("codec_type") == "video" and not s.get("disposition", {}).get("attached_pic"))
     duration = min(float(v.get("duration") or info["format"]["duration"]), seconds or float("inf"))
     w, h = v["width"], v["height"]
@@ -161,22 +163,14 @@ def replace(video: Path, output: Path, config: dict, *, seconds: float | None = 
     print("换背景：" + ("复用已校验的人物蒙版…" if reuse else "识别人物并保留动作…"), flush=True)
     output.parent.mkdir(parents=True, exist_ok=True)
     log = output.with_suffix(".log")
-    tail = []
-    with log.open("x", encoding="utf-8") as stream:
-        process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        try:
-            for line in process.stdout:
-                stream.write(line)
-                tail = (tail + [line])[-40:]
-                if line.rstrip().endswith(" frames"):
-                    print("  人物处理进度：" + line.strip().replace(" frames", " 帧"), flush=True)
-            if process.wait():
-                detail = "".join(tail)[-3000:]
-                raise RuntimeError("换背景未完成。输入需为已转正的 SDR 视频、方形像素、AAC 音轨。\n" + detail + f"\n记录：{log}")
-        finally:
-            if process.poll() is None:
-                process.terminate()
-                process.wait()
+    def progress(line):
+        if line.rstrip().endswith(" frames"):
+            print("  人物处理进度：" + line.strip().replace(" frames", " 帧"), flush=True)
+        elif line.startswith(("阶段：", "进度：")):
+            print(line.rstrip(), flush=True)
+
+    run_logged(args, "换背景", log, timeout=max(600, expected["duration"] * 120),
+               idle_timeout=300, on_line=progress)
     report = json.loads(output.with_suffix(".timing.json").read_text(encoding="utf-8"))
     if report["config"] != expected or not report.get("decode_passed"):
         raise RuntimeError("换背景结果与当前视频设置不一致，已停止后续导出。")

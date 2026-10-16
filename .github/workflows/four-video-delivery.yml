@@ -1,0 +1,55 @@
+name: 四版成片 Release
+run-name: 四版成片 · 校验与发布 Release
+on:
+  pull_request:
+    paths:
+      - deliveries/**
+      - .github/workflows/four-video-delivery.yml
+      - scripts/fetch_delivery.py
+      - scripts/publish_delivery.py
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: 已上传成片的交付清单
+        type: string
+        default: deliveries/video-08.json
+permissions:
+  contents: write
+concurrency:
+  group: four-video-delivery-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  deliver:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      DELIVERY_MANIFEST: ${{ inputs.manifest || 'deliveries/video-08.json' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 下载并校验四版成片
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_delivery.py "$DELIVERY_MANIFEST" --output-dir outputs/delivery
+      - name: 检查全部视频和音轨
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          for file in outputs/delivery/*/video.mp4; do
+            ffmpeg -v error -nostdin -xerror -threads 2 -i "$file" -map 0:v:0 -map 0:a:0 -f null -
+          done
+      - name: 发布并下载复核 GitHub Release 附件
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TARGET: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python scripts/publish_delivery.py "$DELIVERY_MANIFEST" outputs/delivery
+      - name: 保存发布校验记录
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-receipt-${{ github.run_id }}
+          path: outputs/delivery/release-receipt.json
+          if-no-files-found: error
+          retention-days: 30

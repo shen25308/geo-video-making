@@ -26,3 +26,5 @@ downloads/
 *.npz
 # Five small original source clips form the portable examples (27 MB total).
 !examples/video-*/source.mp4
+# This batch contains private working inputs; user authorized only final exports.
+/examples/video-08/
