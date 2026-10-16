@@ -5,12 +5,25 @@ from pathlib import Path
 import stat
 import tempfile
 import unittest
+from unittest.mock import patch
 import zipfile
 
 from scripts import publish_group16_delivery as delivery
 
 
 class Group16DeliveryTests(unittest.TestCase):
+    def test_finds_draft_before_git_tag_exists_across_release_pages(self):
+        tag = "group-16-graphics-" + "a" * 64
+        draft = {"id": 123, "tag_name": tag, "draft": True, "assets": []}
+        pages = [[{"id": 122, "tag_name": "old-release", "draft": False}], [draft]]
+        with patch.object(delivery, "gh_json", return_value=pages) as api:
+            self.assertEqual(delivery.read_release(tag), draft)
+            api.assert_called_once_with("api", "--paginate", "--slurp",
+                                        f"repos/{delivery.REPOSITORY}/releases?per_page=100")
+        with patch.object(delivery, "gh_json", return_value=pages):
+            with self.assertRaisesRegex(ValueError, "not visible"):
+                delivery.read_release("missing-release")
+
     def test_manifest_rejects_injected_paths_bad_digests_and_inconsistent_parts(self):
         package = {"name": "16.zip", "bytes": 3, "sha256": "a" * 64,
                    "parts": [{"blob_sha": "b" * 40, "bytes": 3, "sha256": "c" * 64}]}

@@ -174,7 +174,13 @@ def release_list():
 
 
 def read_release(tag):
-    return gh_json("api", f"repos/{REPOSITORY}/releases/tags/{tag}")
+    # A newly created draft may not have a Git tag yet. GitHub's get-by-tag
+    # endpoint can return 404 for it, while the authenticated release listing
+    # includes drafts and their requested tag_name.
+    for release in release_list():
+        if release.get("tag_name") == tag:
+            return release
+    raise ValueError(f"Release is not visible in this repository: {tag}")
 
 
 def remote_hash_matches(release, package):
