@@ -1,82 +1,100 @@
 # GEO 视频制作
 
-这是从本地“geo视频”文件夹整理的可运行项目，供 Codex / ChatGPT 云端 AI 处理口播视频。
+本项目把多段口播素材按指定顺序先拼成一条完整母片，再固定制作四个完整视频，最后上传到 GitHub Release。每次发布只上传一个 `videos.zip`，ZIP 内只包含以下四个 MP4，不附带字幕、报告、预览或中间文件。
 
-已有能力：中文语音识别、人工校对字幕、人物抠像换静态背景、漫画字幕、镜像、保持音调的变速、MP4 导出。输入是现有视频；文生视频、换声音和数字人口型生成需要另外接入模型或服务。
+| 文件名 | 背景 | 字幕 | 倍速 | 镜像 |
+|---|---|---|---|---|
+| `01-original.mp4` | 原背景 | 白底黑字，位于嘴巴下方一点 | 1.00 | 否 |
+| `02-office-comic-088.mp4` | 现代办公室 | 沿用 comic 漫画样式 | 0.88 | 是 |
+| `03-study-bubble-093.mp4` | 书房 | 沿用 bubble 气泡样式 | 0.93 | 是 |
+| `04-plants-electric-096.mp4` | 绿植 | 沿用 electric 电光样式 | 0.96 | 是 |
 
-## 在云端 AI 中使用
+四版使用同一条拼接母片、相同内容与剪辑点，保留原声；变速版保持音调，字幕时间同步调整。拼接只删去确认的较长静音，保留说话边缘的余量，避免截断语音。第一版的字幕位置根据人脸估计自动确定，镜像只作用于人物画面，不翻转字幕。
 
-1. 在 Codex 中选择 **Work in → Cloud → Create environment**，关联本仓库 `shen25308/geo-video-making`。
-2. 告诉设置助手：**“按 AGENTS.md 安装本项目，运行 bash scripts/setup_cloud.sh --with-asr，准备 small 语音模型和 RVM 模型，并验证测试。”**
-3. 查看环境设置结果后选择 **Publish**。在这个环境中新开任务，使用下面的指令。
+## 固定制作与发布
+
+在 GitHub 打开本仓库 **Actions → 云端四版视频制作 → Run workflow**，选择分支，在唯一的 `sources` 输入框中按顺序填写素材路径，每行一条。默认顺序是：
 
 ```text
-处理 examples/video-05/source.mp4，使用 examples/video-05/source.srt 的校对字幕，
-换成现代办公室，保留原声，左右镜像，0.93 倍速，使用漫画字幕。
-先输出前 8 秒预览到新的 outputs 目录，不覆盖已有文件。
-运行技术检查，将 MP4、字幕和报告打包成 ZIP，提供可下载文件。
-如果当前会话不能提供可下载附件，请说明并使用仓库的 Actions 交付方式。
+examples/video-06/source.mp4
+examples/video-07/source.mp4
 ```
 
-背景边缘和动作需要看预览确认；确认后再要求制作全片。AI 识别字幕仍需校对，技术检查通过不代表字幕全部正确或人物边缘全部合格。
+每个视频必须有同目录、同文件名主体的校对字幕，例如 `source.mp4` 对应 `source.srt`。提交后自动完成拼接、四版全片渲染、检查、打包和 Release 上传，不需要再选择预览、背景、样式或倍速。
 
-详细操作、云端网络要求和下载方法见 [云端操作指南](docs/云端操作指南.md)。界面名称以账号当前可用功能为准；本仓库准备好不等于云端环境已经在账号中创建。
+成功后在仓库 **Releases** 下载本次发布的 `videos.zip`。它解压后只有表中四个 MP4。GitHub 页面还会自动显示 Source code 下载链接，这是 GitHub 自带的仓库源码入口，不是工作流上传的交付文件，也不在 `videos.zip` 内。
 
-## 本地或云端命令入口
+推送代码不会自动制作视频；工作流仅支持手动运行。素材和代码必须已在所选分支中。更完整的操作说明见 [云端操作指南](docs/云端操作指南.md)。
 
-建议 Python 3.12。Ubuntu/Debian 支持自动安装；macOS 需先有 FFmpeg。
+## 本地或云端命令
+
+建议 Python 3.12。Ubuntu/Debian 支持自动安装；macOS 需先有 FFmpeg。固定流程使用已有校对字幕，不需要安装语音识别模型。
 
 ```bash
-bash scripts/setup_cloud.sh --with-asr
+bash scripts/setup_cloud.sh
+.venv/bin/python make_four_videos.py \
+  examples/video-06/source.mp4 examples/video-07/source.mp4 \
+  --output-dir outputs/result
+```
+
+素材顺序就是命令参数顺序。使用新的输出目录，`outputs/result/` 仅放四个 MP4；母片、字幕和技术报告保存在独立的 `outputs/.result.work/`，不参与交付打包。固定入口不接受倍速、样式、背景或预览模式参数。若特殊画面的人脸估计导致字幕位置不合适，可在本地命令中通过 `--caption-y` 覆盖位置后重新生成；参数是字幕中心距顶部占画面高度的比例，必须介于 0 和 1 之间。
+
+将完成的结果发布到 Release：
+
+```bash
+.venv/bin/python scripts/publish_release.py outputs/result \
+  --repo shen25308/geo-video-making \
+  --run-id 运行编号 --run-attempt 1 --target 提交SHA
+```
+
+发布工具在成片目录外生成 `videos.zip`，并发布到 `geo-video-运行编号-尝试次数`。发布需要 `gh` 已认证并具备仓库写权限；Actions 会使用自己的工作流令牌。云端环境连接了仓库，不代表终端里的 `gh` 已获得认证。只有上传成功并取得 Release 下载入口，才算完成远程交付。
+
+## 下载到 Mac
+
+在仓库 Releases 下载 `videos.zip`，或在已登录 GitHub CLI 的本机运行：
+
+```bash
+python3 scripts/download_results.py
+# 下载指定运行：
+python3 scripts/download_results.py 运行编号
+```
+
+也可双击 `下载云端成片.command`。默认下载最近一次成功的固定视频工作流结果，保存在 `downloads/run-运行编号-时间/videos.zip`，校验后保留 ZIP，不自动解压。云端文件不会自动出现在 Mac；`git pull` 更新程序、素材和字幕，成片要从 Release 下载。
+
+## 可选的单片实验入口
+
+`make_video.py` 保留用于单片预览、字幕识别和参数实验，不是固定四片发布入口。示例：
+
+```bash
 .venv/bin/python make_video.py examples/video-05/source.mp4 \
   --srt examples/video-05/source.srt \
   --background office --style comic --speed 0.93 \
   --mode preview --output-dir outputs/video05-preview
 ```
 
-查看预览后导出全片：
-
-```bash
-.venv/bin/python make_video.py examples/video-05/source.mp4 \
-  --srt examples/video-05/source.srt \
-  --background office --style comic --speed 0.93 \
-  --mode full --approve-preview --output-dir outputs/video05-full
-.venv/bin/python scripts/package_result.py outputs/video05-full
-```
-
-省略 `--srt` 会用 faster-whisper small 识别完整原片。已有校对字幕时可以只运行 `bash scripts/setup_cloud.sh`，不安装语音识别环境。只识别字幕用 `--mode subtitles`，校对生成的 `source.srt` 后再次传给 `--srt`。
-
-选项：`--background office|study|plants|none` 或自定义图片路径；`--style comic|bubble|electric|plain`；`--no-mirror` 取消镜像；`--style-json` 指定字体、字号、关键词颜色等样式。Linux 使用 Noto 中文字体，与 Mac 字体的字形略有差异。
-
-## 成片下载到本地
-
-- **云端 AI 直接处理**：要求运行 `scripts/package_result.py`，把 ZIP 或 MP4 作为可下载文件交付。若当前会话没有文件下载能力，使用下一种方式。
-- **GitHub 可下载交付**：进入仓库 **Actions → 云端视频制作 → Run workflow**，选择视频与参数。成功后在该次任务的 **Artifacts** 下载 `geo-video-运行编号`，解压得到 MP4、SRT 和报告。当前配置保留 7 天。
-- **本机快捷下载**：双击 `下载云端成片.command`，下载最近一次成功的 Actions 视频任务，保存在本项目 `downloads/` 中。需要 GitHub CLI 已登录且有本私有仓库的读取权限。
-
-云端文件不会自动出现在这台 Mac。`git pull` 更新的是仓库里的程序、素材和字幕，Actions 生成的成片要通过上述下载入口获取。
+省略 `--srt` 时需要先用 `bash scripts/setup_cloud.sh --with-asr` 安装 faster-whisper small；识别结果需校对。实验产物不进入固定流程的 ZIP。
 
 ## 文件位置
 
 | 位置 | 内容 |
 |---|---|
-| `examples/video-01` 至 `video-05` | 5 段原片与原片时间轴的校对字幕，原视频合计约 27 MB |
-| `studio/` | 原有字幕、抠像、漫画渲染程序与 3 张背景图 |
-| `make_video.py` | macOS / Linux 通用、无窗口的运行入口 |
-| `scripts/` | 安装、模型准备、打包和下载工具 |
-| `outputs/`、`downloads/` | 新成片与下载结果，不进入 Git |
+| `examples/video-01` 至 `video-07` | 原片与原片时间轴的校对字幕 |
+| `studio/` | 字幕、抠像、渲染程序与已有背景图、固定字幕样式配置 |
+| `make_four_videos.py` | 固定拼接、四版全片制作入口 |
+| `make_video.py` | 可选的单片制作与字幕实验入口 |
+| `scripts/` | 安装、模型准备、打包、Release 发布和下载工具 |
+| `outputs/`、`downloads/` | 成片、独立工作文件与下载结果，不进入 Git |
 | 仓库 Releases 的 `folder-backup-20261006` | 原“geo视频”文件夹按目录保存的业务文件备份 |
 
 原目录备份包括原片、成片、字幕、制作脚本、记录和非缓存中间文件；排除虚拟环境、模型权重、缓存、系统元数据。具体清单见 `docs/backup-inventory.json`。原有业务文件不移动、不删除。
 
-`studio/*.command` 和 `studio/workflow.py` 是保留的 Mac 旧入口，依赖原 Mac 的 MLX / 数字人模型环境；云端统一使用根目录 `make_video.py`。旧锁文件仅记录原环境，不要在 Linux 安装。
+`studio/*.command` 和 `studio/workflow.py` 是保留的 Mac 旧入口，依赖原 Mac 的 MLX / 数字人模型环境；不要用于云端启动。旧锁文件仅记录原环境，不要在 Linux 安装。
 
-## 限制与依赖
+## 依赖与检查
 
-- 换背景使用 RVM MobileNetV3 ONNX CPU，静态图片背景，输出统一 30 fps。输入需为已转正、偶数尺寸、方形像素的 SDR 视频，AAC 音轨或无声音。
-- 复杂遮挡、头发和快速手势需要预览检查。不会重新生成输入人物或声音。
-- 默认使用 CPU，不假定云端环境有 NVIDIA GPU。当前项目不包含文生视频或数字人口型生成环境。
-- GitHub Actions 会消耗账号的运行额度及临时产物存储，具体以账号设置为准。仅手动触发，推送不会自动制作视频。
-- 模型首次运行需联网下载，安装脚本已提供预下载入口；权重不进 Git。
+- 换背景使用 RVM MobileNetV3 ONNX CPU 和静态图片背景，拼接母片统一 30 fps，变速版同步调整画面时间戳；不重新生成输入人物或声音。
+- 默认使用 CPU，不假定环境有 NVIDIA GPU。模型首次安装需要联网，权重不进入 Git。
+- 技术检查验证成片和打包约束，不等于人工确认了字幕文本、每处接点、头发边缘或快速手势。固定流程自动完成制作和发布，仍可下载后检查实际画面。
+- GitHub Actions 会消耗账号的运行额度和存储，具体以账号设置为准。
 
 依赖来源与许可见 [第三方说明](THIRD_PARTY.md)。
