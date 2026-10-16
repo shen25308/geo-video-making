@@ -46,7 +46,7 @@ const targets = [
       }, target.paragraphs);
       if (region.clip.height > 650 || region.clip.width < 400) throw new Error('Unexpected official-page layout: ' + JSON.stringify(region.clip));
       const filename = target.id + '.png';
-      const bytes = await page.screenshot({ path: path.join(folder, filename), clip: region.clip });
+      const bytes = await page.screenshot({ path: path.join(folder, filename), fullPage: true, clip: region.clip });
       results.push({ ...target, filename, actual_url: page.url(), title: await page.title(),
         captured_at: new Date().toISOString(), http_status: response.status(), css_clip: region.clip,
         page_text: region.text, sha256: crypto.createHash('sha256').update(bytes).digest('hex'), bytes: bytes.length,
