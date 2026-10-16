@@ -1,0 +1,51 @@
+name: Google 官方文档截图
+on:
+  pull_request:
+    paths:
+      - scripts/capture_google_docs.cjs
+      - .github/workflows/google-doc-captures.yml
+permissions:
+  contents: write
+jobs:
+  capture:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 准备浏览器和中文字体
+        run: |
+          google-chrome --version
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          npm install --prefix /tmp/citation-browser --no-save playwright-core@1.56.1
+      - name: 截取真实官方网页
+        env:
+          NODE_PATH: /tmp/citation-browser/node_modules
+        run: node scripts/capture_google_docs.cjs
+      - name: 保存截图文件供审阅
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import base64, json, os, subprocess
+          from pathlib import Path
+          folder = Path('outputs/google-captures')
+          items = json.loads((folder/'provenance.json').read_text())
+          for item in items:
+              payload = json.dumps({'encoding':'base64','content':base64.b64encode((folder/item['filename']).read_bytes()).decode()})
+              result = subprocess.check_output(['gh','api','--method','POST',f"repos/{os.environ['GITHUB_REPOSITORY']}/git/blobs",'--input','-'],input=payload,text=True)
+              item['blob_sha'] = json.loads(result)['sha']
+          (folder/'provenance.json').write_text(json.dumps(items,ensure_ascii=False,indent=2)+'\n')
+          print('CAPTURE_RESULT=' + json.dumps(items,ensure_ascii=False))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: google-doc-captures-${{ github.run_id }}
+          path: outputs/google-captures/
+          if-no-files-found: ignore
+          retention-days: 30
