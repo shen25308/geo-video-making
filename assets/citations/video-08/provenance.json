@@ -1,0 +1,46 @@
+[
+  {
+    "id": "ai-requirements",
+    "url": "https://developers.google.com/search/docs/appearance/ai-features?hl=zh-CN",
+    "heading": "出现在 AI 功能中的技术要求",
+    "paragraphs": 2,
+    "filename": "ai-requirements.png",
+    "actual_url": "https://developers.google.com/search/docs/appearance/ai-features?hl=zh-CN",
+    "title": "AI 功能和您的网站 | Google 搜索中心  |  Documentation  |  Google for Developers",
+    "captured_at": "2026-10-16T12:23:35.403Z",
+    "http_status": 200,
+    "css_clip": {
+      "x": 8,
+      "y": 1808.59375,
+      "width": 684,
+      "height": 340
+    },
+    "page_text": "出现在 AI 功能中的技术要求\n\n网页必须已编入索引、符合在 Google 搜索中显示摘要的条件，并遵循搜索技术要求，才能在 AI 概览或 AI 模式中显示为辅助链接。无其他技术要求。\n\n虽然 AI 概览和 AI 模式不需要进行特定优化，但所有现有的 SEO 基础知识仍然很有用，例如：",
+    "sha256": "46784361c63c1e0591123fcb4236e1ef618f17a3b0806f942b571597370080b1",
+    "bytes": 148417,
+    "capture": "Chrome page.screenshot; actual webpage pixels, no content or CSS edits",
+    "blob_sha": "b7a8c05d4412e04279e2c6d6d2c3b00079700a61"
+  },
+  {
+    "id": "url-inspection",
+    "url": "https://support.google.com/webmasters/answer/9012289?hl=zh-Hans",
+    "heading": "网址检查工具",
+    "paragraphs": 2,
+    "filename": "url-inspection.png",
+    "actual_url": "https://support.google.com/webmasters/answer/9012289?hl=zh-Hans",
+    "title": "网址检查工具 - Search Console 帮助",
+    "captured_at": "2026-10-16T12:23:40.040Z",
+    "http_status": 200,
+    "css_clip": {
+      "x": 24,
+      "y": 198,
+      "width": 652,
+      "height": 421.078125
+    },
+    "page_text": "网址检查工具\n\n网址检查工具可提供与特定网页被 Google 编入索引的版本有关的信息，还可让您测试某个网址是否可编入索引。相关信息包括有关结构化数据、视频、关联的 AMP 以及索引编制/是否可编入索引的详细信息。\n\n打开网址检查工具",
+    "sha256": "72727cb99322d502f74caadcf173c7c77c3c646d7d4b08962c2ba3c4b5970152",
+    "bytes": 155040,
+    "capture": "Chrome page.screenshot; actual webpage pixels, no content or CSS edits",
+    "blob_sha": "3bbe70264d63668ec32839170343d2f3458f4950"
+  }
+]
