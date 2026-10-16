@@ -10,7 +10,7 @@ import make_four_videos as pipeline
 
 
 class FourVideoContract(unittest.TestCase):
-    def run_pipeline(self, fail_on=None):
+    def run_pipeline(self, fail_on=None, start_number=8):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         root = Path(temporary.name)
@@ -48,27 +48,28 @@ class FourVideoContract(unittest.TestCase):
                 stack.enter_context(mocked)
             if fail_on:
                 with self.assertRaisesRegex(RuntimeError, "injected"):
-                    pipeline.build_four([source], output)
+                    pipeline.build_four([source], output, start_number=start_number)
             else:
-                pipeline.build_four([source], output)
+                pipeline.build_four([source], output, start_number=start_number)
         return root, output, master, cues, renders
 
     def test_exact_four_outputs_shared_master_and_synchronized_speeds(self):
         root, output, master, cues, renders = self.run_pipeline()
-        self.assertEqual(sorted(p.name for p in output.iterdir()), sorted(pipeline.EXPECTED_FILES))
+        self.assertEqual({p.name for p in output.iterdir()}, {"8.1.mp4", "8.2.mp4", "8.3.mp4", "8.4.mp4"})
+        self.assertEqual([r[2] for r in renders], ["8.1.mp4", "8.2.mp4", "8.3.mp4", "8.4.mp4"])
         self.assertEqual([r[3]["speed"] for r in renders], [1., .88, .93, .96])
         self.assertEqual([r[3]["mirror"] for r in renders], [False, True, True, True])
         self.assertEqual(renders[0][0], master)
         self.assertTrue(all(r[1] == cues for r in renders))
         from captions import read_srt
-        for variant in pipeline.VARIANTS:
-            rendered_cues = read_srt(root / ".delivery.work" / f"{Path(variant.filename).stem}.srt")
+        for number, variant in enumerate(pipeline.VARIANTS, 1):
+            rendered_cues = read_srt(root / ".delivery.work" / f"8.{number}.srt")
             self.assertAlmostEqual(rendered_cues[0]["start"], cues[0]["start"] / variant.speed, delta=.001)
             self.assertAlmostEqual(rendered_cues[0]["end"], cues[0]["end"] / variant.speed, delta=.001)
 
     def test_failed_fourth_render_never_exposes_partial_delivery(self):
         import json
-        root, output, _, _, _ = self.run_pipeline(fail_on=pipeline.EXPECTED_FILES[-1])
+        root, output, _, _, _ = self.run_pipeline(fail_on="8.4.mp4")
         self.assertFalse(output.exists())
         report = json.loads((root / ".delivery.work/report.json").read_text())
         self.assertEqual(report["status"], "failed")
@@ -77,7 +78,21 @@ class FourVideoContract(unittest.TestCase):
         _, output, master, _, _ = self.run_pipeline()
         master.with_suffix(".srt").write_text("captions")
         with self.assertRaises(FileExistsError):
-            pipeline.build_four([master], output)
+            pipeline.build_four([master], output, start_number=8)
+
+    def test_numbering_needs_explicit_input_before_work_starts(self):
+        with patch.object(pipeline, "build_four") as build:
+            with self.assertRaises(SystemExit):
+                pipeline.main(["input.mp4", "--output-dir", "outputs/new"])
+            build.assert_not_called()
+        for value in (None, True, 0, -1, 8.5, "", "8.5", "../8", "08"):
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                pipeline.build_four([], Path("unused"), start_number=value)
+
+    def test_three_digit_batch_keeps_same_prefix_for_every_variant(self):
+        _, output, _, _, renders = self.run_pipeline(start_number=100)
+        self.assertEqual([r[2] for r in renders], ["100.1.mp4", "100.2.mp4", "100.3.mp4", "100.4.mp4"])
+        self.assertEqual({p.name for p in output.iterdir()}, {"100.1.mp4", "100.2.mp4", "100.3.mp4", "100.4.mp4"})
 
 
 if __name__ == "__main__":

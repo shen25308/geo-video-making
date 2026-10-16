@@ -26,15 +26,24 @@ as cloud startup commands.
 - Accept ordered source paths, each with a same-stem source-timeline `.srt`
   sidecar. Stitch once before rendering variants. Remove only confirmed long
   silence while protecting speech boundaries and keeping subtitles synchronized.
-- Produce exactly four complete videos from the shared stitched master:
-  - `01-original.mp4`: original background and audio, 1.00 speed, no mirror;
+- Starting with the next batch, require a user-supplied positive integer batch number `N` as
+  `--start-number` for both `make_four_videos.py` and `scripts/publish_release.py`.
+  This number names the ZIP batch. Never guess it, supply a default, or persist
+  and automatically advance a previous batch's number. Documentation's example `8` is illustrative,
+  not an assigned number. Preserve already-completed videos and ZIPs with their
+  existing names; do not rename or rerender them for this prospective change.
+- Produce exactly four complete videos from the shared stitched master, using
+  the batch number and dotted version suffixes in this fixed order:
+  - `N.1.mp4`: original background and audio, 1.00 speed, no mirror;
     black text on white caption boxes just below the mouth, using face estimates.
-  - `02-office-comic-088.mp4`: existing office background and comic style,
+  - `N.2.mp4`: existing office background and comic style,
     0.88 speed, mirrored footage, original voice with pitch preserved.
-  - `03-study-bubble-093.mp4`: existing study background and bubble style,
+  - `N.3.mp4`: existing study background and bubble style,
     0.93 speed, mirrored footage, original voice with pitch preserved.
-  - `04-plants-electric-096.mp4`: existing plants background and electric style,
+  - `N.4.mp4`: existing plants background and electric style,
     0.96 speed, mirrored footage, original voice with pitch preserved.
+  For example, N=8 means `8.zip` containing only `8.1.mp4`, `8.2.mp4`,
+  `8.3.mp4`, `8.4.mp4`, with no style suffixes or leading zero padding.
 - Mirroring applies to footage, never subtitle text. Update captions for both
   the shared edit and each variant's speed. Preserve original voice.
 - Use a fresh output directory for each render. Keep all intermediate media,
@@ -51,17 +60,22 @@ as cloud startup commands.
 ## Delivery
 
 - Use `scripts/publish_release.py` to package and publish the fixed result.
-  Each production Release must have exactly one uploaded asset: `videos.zip`.
-  Its root must contain exactly the four named MP4 files above, with no folders,
+  Each production Release must have exactly one uploaded asset: `N.zip`.
+  Its root must contain exactly the four dotted-version MP4 files above,
+  matching the supplied batch number, with no folders,
   subtitles, reports, manifests, previews or other files.
-- `cloud-video.yml` is manual-only, accepts only ordered `sources`, defaults to
-  video-06 followed by video-07, and makes full videos automatically. Deliver
-  through GitHub Releases, not Actions Artifacts.
+- `cloud-video.yml` is manual-only and accepts ordered `sources` plus required
+  string input `start_number`. The sources default to video-06 followed by
+  video-07; `start_number` has no default and must be a positive integer batch
+  number supplied by the user. It makes full videos automatically. Deliver through
+  GitHub Releases, not Actions Artifacts.
 - GitHub automatically provides Source code download links on Releases; these
   are not uploaded deliverables and cannot be removed by changing the ZIP.
   Do not promise that the GitHub page itself shows only one download link.
 - `scripts/download_results.py` retrieves the finished Release ZIP into
-  `downloads/`. A remote filesystem path alone does not deliver a file to a Mac.
+  `downloads/` and retains compatibility with legacy `videos.zip` and filenames
+  in previously completed releases. A remote filesystem path alone does not
+  deliver a file to a Mac.
 - A repository connection is not proof of authenticated `gh` access. If upload
   is blocked, report that limitation accurately and preserve completed work.
   Do not claim an Actions run, Release or upload exists without confirming it.

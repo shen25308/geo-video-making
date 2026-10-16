@@ -9,6 +9,10 @@ on:
         type: string
         required: true
         default: examples/video-06/source.mp4 examples/video-07/source.mp4
+      start_number:
+        description: 用户指定的批次编号，例如 8 会生成 8.zip，内含 8.1.mp4 至 8.4.mp4
+        type: string
+        required: true
 
 permissions:
   contents: write
@@ -19,6 +23,7 @@ jobs:
     timeout-minutes: 360
     env:
       SOURCE_PATHS: ${{ inputs.sources }}
+      START_NUMBER: ${{ inputs.start_number }}
       OMP_NUM_THREADS: '4'
     steps:
       - uses: actions/checkout@v4
@@ -32,6 +37,8 @@ jobs:
           python - <<'PY'
           import json, os
           from pathlib import Path
+          from scripts.video_names import parse_start_number
+          parse_start_number(os.environ['START_NUMBER'])
           root = Path.cwd().resolve()
           sources = os.environ['SOURCE_PATHS'].split()
           if not sources:
@@ -55,7 +62,8 @@ jobs:
           from pathlib import Path
           sources = json.loads((Path(os.environ['RUNNER_TEMP']) / 'geo-video-sources.json').read_text())
           subprocess.run(['.venv/bin/python', 'make_four_videos.py', *sources,
-                          '--output-dir', 'outputs/result'], check=True)
+                          '--output-dir', 'outputs/result',
+                          '--start-number', os.environ['START_NUMBER']], check=True)
           PY
       - name: 校验四个 MP4，打包唯一 ZIP 并发布 Release
         env:
@@ -66,5 +74,6 @@ jobs:
           RELEASE_COMMIT: ${{ github.sha }}
         run: |
           .venv/bin/python scripts/publish_release.py outputs/result \
+            --start-number "$START_NUMBER" \
             --repo "$RELEASE_REPO" --run-id "$RELEASE_RUN_ID" \
             --run-attempt "$RELEASE_ATTEMPT" --target "$RELEASE_COMMIT"
