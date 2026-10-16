@@ -27,6 +27,12 @@ except ModuleNotFoundError:
 REPOSITORY = "shen25308/geo-video-making"
 MANIFEST_PATH = Path("deliveries/group-16.json")
 ARCHIVE_NAMES = {"video": "16.zip", "graphics": "16-小红书四账号.zip"}
+GRAPHIC_ASSET_NAME = "16-xiaohongshu-four-accounts.zip"
+GRAPHIC_ASSET_LABEL = "第16组 · 小红书四账号图文"
+# This exact unpublished asset was renamed by GitHub during its first upload.
+# Recovery may change its name/label only after downloading and verifying bytes.
+LEGACY_GRAPHIC_DRAFT_ID = 415211936
+LEGACY_GRAPHIC_ASSET_ID = 648083495
 MAX_ARCHIVE_BYTES = 2 * 1024 ** 3 - 1
 MAX_PART_BYTES = 16 * 1024 ** 2
 GRAPHIC_EXTENSIONS = {".png", ".jpg", ".jpeg", ".webp", ".md", ".txt", ".json", ".csv", ".html", ".pdf", ".srt"}
@@ -183,28 +189,77 @@ def read_release(tag):
     raise ValueError(f"Release is not visible in this repository: {tag}")
 
 
-def remote_hash_matches(release, package):
-    assets = release.get("assets", [])
-    if len(assets) != 1:
-        return False
-    asset = assets[0]
-    if (asset.get("name") != package["name"] or asset.get("size") != package["bytes"]
+def release_asset_name(package):
+    return GRAPHIC_ASSET_NAME if package["name"] == ARCHIVE_NAMES["graphics"] else package["name"]
+
+
+def asset_content_matches(asset, package):
+    if (type(asset.get("id")) is not int or asset["id"] <= 0 or asset.get("size") != package["bytes"]
             or asset.get("state") != "uploaded"):
         return False
+    if asset.get("digest") and asset["digest"] != f"sha256:{package['sha256']}":
+        return False
     with tempfile.TemporaryDirectory(prefix="group16-verify-") as temporary:
-        subprocess.run(["gh", "release", "download", release["tag_name"], "--repo", REPOSITORY,
-                        "--pattern", package["name"], "--dir", temporary], check=True)
-        downloaded = Path(temporary) / package["name"]
-        return downloaded.is_file() and digest(downloaded) == package["sha256"]
+        downloaded = Path(temporary) / "asset.zip"
+        with downloaded.open("xb") as output:
+            subprocess.run(["gh", "api", f"repos/{REPOSITORY}/releases/assets/{asset['id']}",
+                            "--header", "Accept: application/octet-stream"], stdout=output, check=True)
+        return downloaded.stat().st_size == package["bytes"] and digest(downloaded) == package["sha256"]
+
+
+def remote_hash_matches(release, package):
+    assets = release.get("assets", [])
+    return (len(assets) == 1 and assets[0].get("name") == release_asset_name(package)
+            and asset_content_matches(assets[0], package))
+
+
+def recover_sanitized_graphic_name(release, package):
+    """Repair only the known unfinished group-16 asset, never published work."""
+    assets = release.get("assets", [])
+    if (package["name"] != ARCHIVE_NAMES["graphics"] or len(assets) != 1
+            or assets[0].get("name") != "16-.zip"):
+        return release
+    asset = assets[0]
+    if (release.get("draft") is not True or release.get("id") != LEGACY_GRAPHIC_DRAFT_ID
+            or asset.get("id") != LEGACY_GRAPHIC_ASSET_ID
+            or release.get("tag_name") != f"group-16-graphics-{package['sha256']}"
+            or asset.get("digest") != f"sha256:{package['sha256']}"
+            or not asset_content_matches(asset, package)):
+        raise ValueError("Sanitized asset is not the exact verified unfinished group-16 upload")
+    # Re-read immediately before mutating metadata; another actor might have
+    # published the draft during the download. Asset bytes are never replaced.
+    current = read_release(release["tag_name"])
+    current_assets = current.get("assets", [])
+    identity = ("id", "name", "size", "state", "digest")
+    if (current.get("draft") is not True or current.get("id") != release["id"] or len(current_assets) != 1
+            or any(current_assets[0].get(key) != asset.get(key) for key in identity)):
+        raise ValueError("Draft changed during asset verification; preserved without renaming")
+    subprocess.run(["gh", "api", "--method", "PATCH",
+                    f"repos/{REPOSITORY}/releases/assets/{asset['id']}",
+                    "--raw-field", f"name={GRAPHIC_ASSET_NAME}",
+                    "--raw-field", f"label={GRAPHIC_ASSET_LABEL}", "--silent"], check=True)
+    return read_release(release["tag_name"])
 
 
 def finish_draft(release, archive, package):
     if not release.get("draft"):
         raise ValueError("Refusing to change an already-published Release")
     tag = release["tag_name"]
+    print(json.dumps({"draft_release_id": release.get("id"), "tag": tag,
+                      "assets": [{key: asset.get(key) for key in ("id", "name", "size", "state", "digest")}
+                                 for asset in release.get("assets", [])]}, ensure_ascii=False), flush=True)
     if not release.get("assets"):
-        subprocess.run(["gh", "release", "upload", tag, str(archive), "--repo", REPOSITORY], check=True)
+        upload = archive
+        if package["name"] == ARCHIVE_NAMES["graphics"]:
+            upload = archive.parent / GRAPHIC_ASSET_NAME
+            with archive.open("rb") as source, upload.open("xb") as destination:
+                shutil.copyfileobj(source, destination, length=1024 * 1024)
+        operand = str(upload)
+        if package["name"] == ARCHIVE_NAMES["graphics"]:
+            operand += "#" + GRAPHIC_ASSET_LABEL
+        subprocess.run(["gh", "release", "upload", tag, operand, "--repo", REPOSITORY], check=True)
         release = read_release(tag)
+    release = recover_sanitized_graphic_name(release, package)
     if not remote_hash_matches(release, package):
         raise ValueError(f"Existing draft attachment differs; preserved without overwriting: {tag}")
     subprocess.run(["gh", "release", "edit", tag, "--repo", REPOSITORY, "--draft=false"], check=True)
@@ -281,6 +336,7 @@ def run_delivery(manifest_path, run_id, attempt, target, receipt_path):
                                   run_id, attempt, target)
         graphics_url = publish_graphics(graphics, manifest["graphics"], releases, target, video_url)
         receipt = {"batch": 16, "video_release": video_url, "graphics_release": graphics_url,
+                   "graphics_asset_name": GRAPHIC_ASSET_NAME,
                    "video_sha256": manifest["video"]["sha256"],
                    "graphics_sha256": manifest["graphics"]["sha256"],
                    "downloaded_assets_verified": True, "raw_sources_included": False}
