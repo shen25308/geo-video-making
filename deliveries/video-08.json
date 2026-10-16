@@ -1,0 +1,96 @@
+{
+  "repository": "shen25308/geo-video-making",
+  "batch": "video-08",
+  "bytes": 53222221,
+  "sha256": "c20621e639d8e7ba3ea669f679cac8b66e14cc473c01c4f5f21a55255e53c193",
+  "parts": [
+    {
+      "blob_sha": "cf754773eccca84bf5dbdc410e77311bcc2231f8",
+      "bytes": 4194304,
+      "sha256": "d5552b2f2b639ff62b564039f933ca2913f880aa9753d343a175acdfa99ec5bb"
+    },
+    {
+      "blob_sha": "b9c2074fa5d863feaae240191512050cdc4d0268",
+      "bytes": 4194304,
+      "sha256": "f934761cdb2ca5eb6b9c59d8606eba575bd6b03221f91ce990e851de1dd66eea"
+    },
+    {
+      "blob_sha": "32d9cb7753409cc0ca8a9d100590914ef79ea414",
+      "bytes": 4194304,
+      "sha256": "8d328ef4ad4aa33e2e6366a3ab99471ffabae9574243a4bb131a5db9854c5827"
+    },
+    {
+      "blob_sha": "0b64eeb761ac1ec436032be352e8f3f4df451e81",
+      "bytes": 4194304,
+      "sha256": "435ba9865f66fd6590f422a6a6a11c811a9f83363f86e540608ddf14e550d8b0"
+    },
+    {
+      "blob_sha": "9ad1febb13e412271d1f46089f1c6194dfbee5fd",
+      "bytes": 4194304,
+      "sha256": "c2234b204f9611ca7a5366b26bb7656a265f556bc7ee61489af38e9b70a08780"
+    },
+    {
+      "blob_sha": "0698bbf6286ea1dd2e69b04eb30ff1493416dffe",
+      "bytes": 4194304,
+      "sha256": "e357a157d50a28aa482e489e4ddc9b7ffc353e2c95540fccfae5ca9f448ebb59"
+    },
+    {
+      "blob_sha": "184cd23e1ebb10586e89ff04f0a3172b90affa4b",
+      "bytes": 4194304,
+      "sha256": "aa0f8dd6cbc361704d54a7f260dfa33038dd17cda4fe72a86e09611b7bb578c0"
+    },
+    {
+      "blob_sha": "be751dad8eb9ff26f14bbed8abe80530e7ff274c",
+      "bytes": 4194304,
+      "sha256": "23700a8246ee015b85f0b659a59a9c4abccb3171f159ea9eab8fbd1748966705"
+    },
+    {
+      "blob_sha": "92088a963c8c227f0ff6fd6687f9e3107d225f4d",
+      "bytes": 4194304,
+      "sha256": "526cf02986ee6c89ae8e855fe5674c3107ea330ab7844de15155852f660af3f2"
+    },
+    {
+      "blob_sha": "95b7f58f837d3879bb940687c8daeab309849ae0",
+      "bytes": 4194304,
+      "sha256": "6cdf24fd62c66bb508bfa0710a7701700eced9c1e7722d03599f475c3e6611e9"
+    },
+    {
+      "blob_sha": "5a693f9bc34f77ba9d24251cff0dedf65ceef0ff",
+      "bytes": 4194304,
+      "sha256": "b0e29910bb2708cbea521e11bdc142df66ed6d52ddd8b70c37d041fa464ce952"
+    },
+    {
+      "blob_sha": "530f5754cf64181a90a9114c5e4954892ebe4eb5",
+      "bytes": 4194304,
+      "sha256": "8d32c1da6e31809e1825a0aaecd10e6bbd2e40376be13091f3cd960433f0db94"
+    },
+    {
+      "blob_sha": "9abeee09df406965f723e52d264f764d38a84c0f",
+      "bytes": 2890573,
+      "sha256": "8338d399c175727826d53fb3d8d6222e8b2dd68cb32f306e9772647c0fdd2b25"
+    }
+  ],
+  "raw_sources_included": false,
+  "versions": [
+    {
+      "id": "01-original",
+      "speed": 1,
+      "duration": 30.1
+    },
+    {
+      "id": "02-office",
+      "speed": 0.97,
+      "duration": 31.014327
+    },
+    {
+      "id": "03-study",
+      "speed": 0.93,
+      "duration": 32.346269
+    },
+    {
+      "id": "04-plants",
+      "speed": 0.88,
+      "duration": 34.182965
+    }
+  ]
+}

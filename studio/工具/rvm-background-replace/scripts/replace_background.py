@@ -3,11 +3,15 @@
 import argparse
 import hashlib
 import json
+import signal
 import shutil
 import subprocess as sp
 import sys
 import time
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from process_control import run_logged, stop_process
 
 MODEL_SHA = '88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828'
 
@@ -20,13 +24,25 @@ def digest(path):
     return h.hexdigest()
 
 
-def run(args):
-    sp.run([str(x) for x in args], check=True)
+def progress_lines(label):
+    stamp = None
+
+    def report(line):
+        nonlocal stamp
+        if line.startswith('out_time='):
+            stamp = line.partition('=')[2]
+        elif line.startswith('progress=') and stamp is not None:
+            print(f'进度：{label} {stamp}', flush=True)
+            stamp = None
+    return report
 
 
 def probe(path):
-    return json.loads(sp.check_output(['ffprobe', '-v', 'error', '-show_streams',
-                                     '-show_format', '-of', 'json', str(path)]))
+    try:
+        return json.loads(sp.check_output(['ffprobe', '-v', 'error', '-show_streams',
+                                         '-show_format', '-of', 'json', str(path)], timeout=30))
+    except sp.TimeoutExpired as exc:
+        raise RuntimeError('Video inspection did not finish within 30 seconds') from exc
 
 
 def main():
@@ -99,12 +115,14 @@ def main():
         reader = writer = None
         frames = 0
         try:
-            reader = sp.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-i', str(a.input),
+            reader = sp.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-threads', '2',
+                               '-filter_threads', '2', '-i', str(a.input),
                                '-t', str(duration), '-vf', f'fps=30,scale={iw}:{ih}',
-                               '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=sp.PIPE)
+                               '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-threads', '2', '-'], stdout=sp.PIPE)
             writer = sp.Popen(['ffmpeg', '-nostdin', '-v', 'error', '-f', 'rawvideo',
                                '-pix_fmt', 'gray', '-s', f'{iw}x{ih}', '-r', '30', '-i', '-',
-                               '-c:v', 'ffv1', '-n', str(mask)], stdin=sp.PIPE)
+                               '-c:v', 'ffv1', '-threads', '2', '-filter_threads', '2',
+                               '-n', str(mask)], stdin=sp.PIPE)
             while True:
                 b = reader.stdout.read(iw * ih * 3)
                 if not b:
@@ -119,37 +137,51 @@ def main():
                 if frames % 60 == 0:
                     print(f'{frames} frames', flush=True)
             writer.stdin.close()
-            if writer.wait() or reader.wait() or not frames:
+            try:
+                writer_status = writer.wait(timeout=30)
+                reader_status = reader.wait(timeout=30)
+            except sp.TimeoutExpired as exc:
+                raise RuntimeError('Decode/mask encoder did not finish within 30 seconds') from exc
+            if writer_status or reader_status or not frames:
                 raise RuntimeError('Decode/mask encoding failed or empty input')
         finally:
             for proc in (reader, writer):
-                if proc is not None and proc.poll() is None:
-                    proc.terminate()
-                    proc.wait()
+                stop_process(proc)
         mask_seconds = time.perf_counter() - tick
         cached = dict(config=config, frames=frames, alpha_sha256=digest(mask),
                       original_mask_seconds=mask_seconds)
         manifest.write_text(json.dumps(cached, indent=2))
     # Both foreground and mask use exactly the same 30fps timeline.
+    print('阶段：背景合成', flush=True)
     tick = time.perf_counter()
     graph = (f'[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},'
              'setsar=1,format=gbrp,settb=1/30,setpts=N[bg];'
              '[1:v]fps=30,format=gbrp,settb=1/30,setpts=N[fg];'
              f'[2:v]scale={w}:{h}:flags=lanczos,format=gbrp,settb=1/30,setpts=N[mask];'
              '[bg][fg][mask]maskedmerge,format=yuv420p[out]')
-    run(['ffmpeg', '-nostdin', '-v', 'error', '-loop', '1', '-framerate', '30',
-         '-i', a.background, '-i', a.input, '-i', mask, '-filter_complex', graph,
+    run_logged(['ffmpeg', '-nostdin', '-v', 'error', '-nostats',
+         '-progress', 'pipe:1', '-stats_period', '5', '-filter_complex_threads', '2',
+         '-loop', '1', '-framerate', '30', '-threads', '2',
+         '-i', str(a.background), '-threads', '2', '-i', str(a.input),
+         '-threads', '2', '-i', str(mask), '-filter_complex', graph,
          '-map', '[out]', '-map', '1:a?', '-t', str(duration), '-frames:v', str(cached['frames']),
-         '-c:v', 'libx264', '-crf', '18', '-preset', 'fast', '-c:a', 'copy',
-         '-map_metadata', '-1', '-movflags', '+faststart', '-n', a.output])
+         '-c:v', 'libx264', '-threads', '2', '-crf', '18', '-preset', 'fast', '-c:a', 'copy',
+         '-map_metadata', '-1', '-movflags', '+faststart', '-n', str(a.output)],
+         '背景合成', a.output.with_suffix('.composite.log'),
+         timeout=max(300, duration * 60), on_line=progress_lines('背景合成'),
+         start_new_session=False)
     composite_seconds = time.perf_counter() - tick
     total = time.perf_counter() - processing
+    print('阶段：检查换背景视频', flush=True)
     tick = time.perf_counter()
-    result = sp.run(['ffmpeg', '-nostdin', '-v', 'error', '-xerror', '-i', str(a.output),
+    run_logged(['ffmpeg', '-nostdin', '-v', 'error', '-nostats',
+                     '-progress', 'pipe:1', '-stats_period', '5', '-threads', '2',
+                     '-filter_threads', '2', '-xerror', '-i', str(a.output),
                      '-map', '0:v:0', '-an', '-vsync', '0', '-enc_time_base', '-1',
-                     '-f', 'null', '-'], capture_output=True, text=True)
-    if result.returncode or result.stderr.strip():
-        raise RuntimeError(f'Decode check failed: {result.stderr}')
+                     '-threads', '2', '-f', 'null', '-'],
+                     '换背景解码检查', a.output.with_suffix('.validation.log'),
+                     timeout=max(300, duration * 20), on_line=progress_lines('换背景检查'),
+                     start_new_session=False)
     metadata = probe(a.output)
     ov = next(s for s in metadata['streams'] if s.get('codec_type') == 'video')
     if int(ov.get('nb_frames', -1)) != cached['frames']:
@@ -172,6 +204,10 @@ def main():
 
 
 if __name__ == '__main__':
+    def interrupted(signum, _frame):
+        raise SystemExit(128 + signum)
+
+    signal.signal(signal.SIGTERM, interrupted)
     try:
         main()
     except (OSError, ValueError, KeyError, RuntimeError, sp.CalledProcessError, ImportError) as e:

@@ -1,0 +1,14 @@
+{
+  "name": "四版标准",
+  "mirror": false,
+  "variants": [
+    {"id": "01-original", "label": "原版", "background": "none", "style": "plain", "speed": 1.0,
+     "subtitle": {"center_y": 0.60, "font_size": 40, "max_width": 0.91, "radius": 12, "padding_x": 16, "padding_y": 10}},
+    {"id": "02-office", "label": "办公室", "background": "office", "style": "comic", "speed": 0.97,
+     "subtitle": {"center_y": 0.60, "font_size": 46, "max_width": 0.93, "stroke_width": 3.5, "outer_stroke_width": 2.0}},
+    {"id": "03-study", "label": "书房", "background": "study", "style": "bubble", "speed": 0.93,
+     "subtitle": {"center_y": 0.60, "font_size": 44, "max_width": 0.92, "padding_x": 16, "padding_y": 10}},
+    {"id": "04-plants", "label": "绿植", "background": "plants", "style": "electric", "speed": 0.88,
+     "subtitle": {"center_y": 0.60, "font_size": 46, "max_width": 0.93, "stroke_width": 3.5, "outer_stroke_width": 2.0}}
+  ]
+}

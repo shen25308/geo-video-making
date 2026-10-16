@@ -1,0 +1,47 @@
+name: 四版成片交付
+run-name: 四版成片 · 校验与下载
+on:
+  pull_request:
+    paths:
+      - deliveries/**
+      - .github/workflows/four-video-delivery.yml
+      - scripts/fetch_delivery.py
+  workflow_dispatch:
+    inputs:
+      manifest:
+        description: 已上传成片的交付清单
+        type: string
+        default: deliveries/video-08.json
+permissions:
+  contents: read
+jobs:
+  deliver:
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DELIVERY_MANIFEST: ${{ inputs.manifest || 'deliveries/video-08.json' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: 下载并校验四版成片
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_delivery.py "$DELIVERY_MANIFEST" --output-dir outputs/delivery
+      - name: 检查全部视频和音轨
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          for file in outputs/delivery/*/video.mp4; do
+            ffmpeg -v error -nostdin -xerror -threads 2 -i "$file" -map 0:v:0 -map 0:a:0 -f null -
+          done
+      - name: 保存四版完整视频和字幕
+        uses: actions/upload-artifact@v4
+        with:
+          name: four-videos-${{ github.run_id }}
+          path: outputs/delivery/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

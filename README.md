@@ -4,6 +4,35 @@
 
 已有能力：中文语音识别、人工校对字幕、人物抠像换静态背景、漫画字幕、镜像、保持音调的变速、MP4 导出。输入是现有视频；文生视频、换声音和数字人口型生成需要另外接入模型或服务。
 
+## 以后只需说「按四版标准做并上传 GitHub」
+
+上传素材后使用这句短指令即可；规则保存在 `AGENTS.md` 和 `profiles/four-versions.json`。
+AI 先识别并校对字幕、检查片段顺序、剪除明确空白、检查 8 秒预览，再在已有授权范围内导出全片。
+若存在需要核对的补句顺序，只确认这一项，不必重写风格要求。
+
+| 版本 | 背景 | 字幕 | 速度 |
+|---|---|---|---|
+| 1 | 原背景 | 白底黑字，嘴巴下方 | 1.00 |
+| 2 | 现代办公室 | 黄字漫画 | 0.97 |
+| 3 | 暖色书房 | 奶油色气泡 | 0.93 |
+| 4 | 绿植空间 | 青色字幕 | 0.88 |
+
+四版均保留本人原声、不镜像。引用内容须核对官方来源，按需加入配图或标明出处的说明卡。
+原始素材默认只留在制作环境；GitHub 上传成片和工作流代码。
+
+```bash
+.venv/bin/python scripts/video_job.py start --entry four inputs/my-batch/edit.json \
+  --mode preview --output-dir outputs/my-batch-preview
+.venv/bin/python scripts/video_job.py status outputs/my-batch-preview
+# 检查预览后，用户已有全片授权时直接继续
+.venv/bin/python scripts/video_job.py start --entry four inputs/my-batch/edit.json \
+  --mode full --approve-preview --output-dir outputs/my-batch-full
+```
+
+拼接清单格式见 [四版工作流](docs/四版工作流.md)。`make_four.py` 依次完成规范化、拼接、
+字幕对齐、四版渲染、完整解码校验和 ZIP 打包。断线后查询同一输出目录，避免重复开任务。
+GitHub 的 **四版成片交付** 工作流验证已上传成片并提供一个包含四个 MP4 的下载包，保留 30 天。
+
 ## 在云端 AI 中使用
 
 1. 在 Codex 中选择 **Work in → Cloud → Create environment**，关联本仓库 `shen25308/geo-video-making`。
@@ -44,6 +73,19 @@ bash scripts/setup_cloud.sh --with-asr
 .venv/bin/python scripts/package_result.py outputs/video05-full
 ```
 
+云端长任务建议使用后台入口，避免制作依赖当前终端或聊天连接：
+
+```bash
+.venv/bin/python scripts/video_job.py start examples/video-05/source.mp4 \
+  --srt examples/video-05/source.srt --background office --style comic \
+  --speed 0.93 --mode preview --output-dir outputs/video05-background-preview
+.venv/bin/python scripts/video_job.py status outputs/video05-background-preview
+```
+
+启动命令立即返回；只有查询结果为 `completed` 才代表制作完成。重连后查询同一目录即可，
+不要重复启动。`report.json` 持续记录阶段与状态，`run.log` 和 `.work/*.log` 保存制作日志。
+此方式可在连接关闭后继续运行，但不能跨云端机器关闭或回收恢复。详细状态与排查方法见云端操作指南。
+
 省略 `--srt` 会用 faster-whisper small 识别完整原片。已有校对字幕时可以只运行 `bash scripts/setup_cloud.sh`，不安装语音识别环境。只识别字幕用 `--mode subtitles`，校对生成的 `source.srt` 后再次传给 `--srt`。
 
 选项：`--background office|study|plants|none` 或自定义图片路径；`--style comic|bubble|electric|plain`；`--no-mirror` 取消镜像；`--style-json` 指定字体、字号、关键词颜色等样式。Linux 使用 Noto 中文字体，与 Mac 字体的字形略有差异。
@@ -76,7 +118,8 @@ bash scripts/setup_cloud.sh --with-asr
 - 换背景使用 RVM MobileNetV3 ONNX CPU，静态图片背景，输出统一 30 fps。输入需为已转正、偶数尺寸、方形像素的 SDR 视频，AAC 音轨或无声音。
 - 复杂遮挡、头发和快速手势需要预览检查。不会重新生成输入人物或声音。
 - 默认使用 CPU，不假定云端环境有 NVIDIA GPU。当前项目不包含文生视频或数字人口型生成环境。
-- GitHub Actions 会消耗账号的运行额度及临时产物存储，具体以账号设置为准。仅手动触发，推送不会自动制作视频。
+- GitHub Actions 会消耗账号的运行额度及临时产物存储。旧单片工作流可手动触发，
+  `codex/video-06-07` 分支的指定路径推送还会触发历史六版任务；新的交付清单 PR 会触发四版成片校验与打包。
 - 模型首次运行需联网下载，安装脚本已提供预下载入口；权重不进 Git。
 
 依赖来源与许可见 [第三方说明](THIRD_PARTY.md)。
