@@ -1,0 +1,545 @@
+{
+  "schema_version": 1,
+  "repository": "shen25308/geo-video-making",
+  "batch": "prompt-tracking-four-20261016",
+  "archive_name": "prompt-tracking-four-20261016.zip",
+  "archive_root": "delivery",
+  "bytes": 63679083,
+  "sha256": "54368337034cb34755d96de87da27858dc1fe23a584d5c8b11400df0376008d1",
+  "raw_sources_included": false,
+  "parts": [
+    {
+      "bytes": 4194304,
+      "sha256": "847edde6a17ebeaf057d2535ea8e1705500766fe6405d7dc320b11fad876b91c",
+      "blob_sha": "4ee8b19ba133599cdb640655d0fdc10289b13a45"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "e8c639d0309c4bd71b33f463beffe34950b6d937f18af9e4786ab5287b619f84",
+      "blob_sha": "8a66dd67b58b5e2554d41ea6b6e6a628f8796691"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "d2a13a44c2dd70fb8f7c9db0dadb1deeba0480b3aeaacb0e43413177ecb740ec",
+      "blob_sha": "9d19742e3660344755709ba4b0e7b3173edff413"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "12f1de6f8423127a9b46ceae61cc6192d071ccf498061485ba9c4d116471dbd2",
+      "blob_sha": "7345078d040b8463d32e6a88afbf8e02e0970b16"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "fd03a52bb870f5eb3e0c1b17f883299167c8c6df8ff53076afec27bc16b89ca4",
+      "blob_sha": "affbc8457e6ac0a63ca9c7717882c6d71f7f5a5f"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "4c6776cfac59dca3b9ac571ccf2f16c7ae9766699e72381b1c7393c304b69064",
+      "blob_sha": "fe10b4ed93d472d463af0b4bbc5cfd4ec904326a"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "71b397920159b8f321bdaef87f7dea842fd5ae02887b91fa762792d45fc98ee5",
+      "blob_sha": "27f77906edaf0cedcc9677575bb535143b7f61da"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "fad4104f776b8a78c2fc6b3a956c05add3d4edb9a20fc08b55e77d67df0005ef",
+      "blob_sha": "4a906152e260c6871755c8f58fd1912ea0948c12"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "f46e30e9ac8536f52e717bb00a033a7f63e29d2b22f6af8740c9c1abe895c31e",
+      "blob_sha": "0d6ff4fe2126e8842a5bcb9137f97c6d7179386c"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "5b68bcf8084ca36e044a86314e39137867146475dde9ef92de89ce530d6e2e80",
+      "blob_sha": "8135e76280b46aa49bad50dffc8225cbbc663812"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "069fa9a5e3e81e10a95006984e5bd77d49f64519ae6a68c8be13b0a301213c79",
+      "blob_sha": "87cddda2e7e50533e863dabd2c56ce29ad824dc8"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "6e01eef66f0bd4eae54a5735f6f5a1038b8990721a7080a351bc3d09b5078eed",
+      "blob_sha": "8cdd173a212e61826cbd864c677e2e280ddb45c1"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "08d9192cc6c0692ee5921bc45cec9d5ac218de6926ce6f71a4ce6eb288c838a9",
+      "blob_sha": "9dee4990b833a0e8dd2aa51e6e9c4cea15ddce8b"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "e2b4f6baca8bd636c334463cf56c023acd786ce4b81b0a9e62e71f6b25000d80",
+      "blob_sha": "7e309b0cfba6dd3de1af2c7e68d978b2d9d318ea"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "a528beafe574ad3286e4634e2d4c4a77f9309503659e6d9daeaa4d7b3df43cec",
+      "blob_sha": "5ef079e6e88cb52c08348bb51beec4efdefca070"
+    },
+    {
+      "bytes": 764523,
+      "sha256": "9829e227c17d9291c61699729528f6cba777fa1384450e45855b6135f798f155",
+      "blob_sha": "bfce8a99a44fda6bd076a58b794b1ae1490ffa25"
+    }
+  ],
+  "files": [
+    {
+      "path": "01-original.mp4",
+      "bytes": 15183604,
+      "sha256": "31880949df5459e71bdb58a3d5c133a1e6b1c96790526ddbe60647830c31e21d"
+    },
+    {
+      "path": "01-original.srt",
+      "bytes": 2259,
+      "sha256": "37bec7195b09b404220fa6cbcaa39ab158c5d8285792472d57ab6dd07ae334f2"
+    },
+    {
+      "path": "02-office-1.06x.mp4",
+      "bytes": 14912385,
+      "sha256": "88b3107941fb55b565b66e9e5d3c4aa0c0314a2dffbc260134b94bf1cb8930d0"
+    },
+    {
+      "path": "02-office-1.06x.srt",
+      "bytes": 2259,
+      "sha256": "b4c1e17974122727e7d2837288446a9a20b0e47f12825b00a5b08009a2f0dd4a"
+    },
+    {
+      "path": "03-study-0.94x.mp4",
+      "bytes": 15269866,
+      "sha256": "9c84302a47c682979f898915664f246b38764c933fb861e87755ca2096b455f3"
+    },
+    {
+      "path": "03-study-0.94x.srt",
+      "bytes": 2259,
+      "sha256": "fe9d426a058aa3105759223d834e5b5cbe0af766b5d61d251934befacfd5884f"
+    },
+    {
+      "path": "04-plants-1.12x.mp4",
+      "bytes": 14742588,
+      "sha256": "0a1400009d5b924c53f289446484dadb46149a57107cc4bf77097147f75d3789"
+    },
+    {
+      "path": "04-plants-1.12x.srt",
+      "bytes": 2259,
+      "sha256": "121d7205be0ffa498e94339ab14809781dc78125f3ef82164b5d6b7777740db2"
+    },
+    {
+      "path": "README.txt",
+      "bytes": 1738,
+      "sha256": "2f4aa08f15613363c842313f9cdb681fa29df6b9ed07727238e388f00d8690c1"
+    },
+    {
+      "path": "edit_plan.json",
+      "bytes": 14952,
+      "sha256": "66f2661fd8bd24224b0b4d70bece9175acf93c83adfcb697e009346f261c238d"
+    },
+    {
+      "path": "graphics/README.md",
+      "bytes": 2144,
+      "sha256": "a16b21b8256b447cbb15fd8d0cfd5abcdad72e6beb2b9bacd69b5438067dc8ed"
+    },
+    {
+      "path": "graphics/index.html",
+      "bytes": 13112,
+      "sha256": "5d2a7a5b242747ce674d9df35ea400da87b0f29578dc46adff42b4ec5018ba3d"
+    },
+    {
+      "path": "graphics/manifest.json",
+      "bytes": 13225,
+      "sha256": "915c9f94c495213a49568d65487436756d06520129dfa306b42c1dac9a728c45"
+    },
+    {
+      "path": "graphics/report.json",
+      "bytes": 1634,
+      "sha256": "04cb51eca79d5881be264f59e2912cba37cef76419bc0725c236e838c2bc2ec7"
+    },
+    {
+      "path": "graphics/research/exact_quotes.json",
+      "bytes": 3336,
+      "sha256": "384b732ddef4dd878f81f5757e1087224a9ce538949da839b546c762e237d8c4"
+    },
+    {
+      "path": "graphics/research/verified_sources.json",
+      "bytes": 6511,
+      "sha256": "8ea291eb95d4f87952810b6613b1cbdd268349caa6d512fc8101557d2758f7b3"
+    },
+    {
+      "path": "graphics/research/事实表.md",
+      "bytes": 5762,
+      "sha256": "6966879c6e235301e1da8467dbc8a82b7197be12b3c3be7898169cd73818052f"
+    },
+    {
+      "path": "graphics/video-12/A/01.png",
+      "bytes": 175920,
+      "sha256": "2c51ac1ea2eeb8e55bfd89e068096b4dac0462e010b43200ef00202010b50743"
+    },
+    {
+      "path": "graphics/video-12/A/02.png",
+      "bytes": 163328,
+      "sha256": "be182149b88a53d25f9e36dac2d2e845c0025a791d62f304195cf834ec75703a"
+    },
+    {
+      "path": "graphics/video-12/A/03.png",
+      "bytes": 161044,
+      "sha256": "afbc78693e744b2ac2afba33146d3ebd2111eec9d5ed1fed7a77afbb82733a1b"
+    },
+    {
+      "path": "graphics/video-12/A/04.png",
+      "bytes": 183228,
+      "sha256": "7c4d87e875fa9a5c03a52d9f1057685d2d3e8ab3410ee78fa6d5e6bfab7e54e2"
+    },
+    {
+      "path": "graphics/video-12/A/完整文案.md",
+      "bytes": 4981,
+      "sha256": "36487a3bff48da2ac459f5bf5ada1dd0a012639212977847e7a723a9f05d86ff"
+    },
+    {
+      "path": "graphics/video-12/A/来源.md",
+      "bytes": 1838,
+      "sha256": "bc7adf964d94314c8acba7c9600cfbda1e12eda292cbf575da8c308d5d7a9dd4"
+    },
+    {
+      "path": "graphics/video-12/A/标题.txt",
+      "bytes": 31,
+      "sha256": "ab60e080d37d88c8e375a131867be938361fe74a5cb6ba0f0394923bec343b81"
+    },
+    {
+      "path": "graphics/video-12/A/正文.txt",
+      "bytes": 1296,
+      "sha256": "1277a9793935fde9f42dd14f1dd4ce47b396f5995d207a0691dc0ca6de23306e"
+    },
+    {
+      "path": "graphics/video-12/A/置顶评论.txt",
+      "bytes": 783,
+      "sha256": "b780272cd7d6400e92b8044b5e1c9e7ac00ed0e5e0a7a1e3e0d85cfe1a0f222d"
+    },
+    {
+      "path": "graphics/video-12/B/01.png",
+      "bytes": 181404,
+      "sha256": "57b48677e763bd8c06c15c85b0486c9034f576955b157e07359c1a6421a6b72b"
+    },
+    {
+      "path": "graphics/video-12/B/02.png",
+      "bytes": 182152,
+      "sha256": "2c637697718723ecb992a260771dbe0bfc38b277edbe4e9352485f4dd6827baf"
+    },
+    {
+      "path": "graphics/video-12/B/03.png",
+      "bytes": 155246,
+      "sha256": "00c5731e8150c742f81f3d661872bd1de72d0104375b1cdabef8274ef4cbc37e"
+    },
+    {
+      "path": "graphics/video-12/B/04.png",
+      "bytes": 192053,
+      "sha256": "8bd58cf8f0a6065791d4e14f603e8cac307df2aa5b4cd9dba5a68eed9400b98c"
+    },
+    {
+      "path": "graphics/video-12/B/完整文案.md",
+      "bytes": 5042,
+      "sha256": "8c501af11074b64bc36b51e4d51d4d310be97f654f4ad0f86725cc9c10720d72"
+    },
+    {
+      "path": "graphics/video-12/B/来源.md",
+      "bytes": 1843,
+      "sha256": "3b9f28aee30448358456c878a17709c68a14624a77ea926cc1a400687b002bc5"
+    },
+    {
+      "path": "graphics/video-12/B/标题.txt",
+      "bytes": 31,
+      "sha256": "65565d5d71e9914cf56f17d2bffd857561df4fc04c43b0a6f66bb36310782f30"
+    },
+    {
+      "path": "graphics/video-12/B/正文.txt",
+      "bytes": 1452,
+      "sha256": "72fdd2919ac09870c46480f4b584f6baa0976843a7e9c1855b3d3e9b66fa6f56"
+    },
+    {
+      "path": "graphics/video-12/B/置顶评论.txt",
+      "bytes": 783,
+      "sha256": "b780272cd7d6400e92b8044b5e1c9e7ac00ed0e5e0a7a1e3e0d85cfe1a0f222d"
+    },
+    {
+      "path": "graphics/video-12/C/01.png",
+      "bytes": 172062,
+      "sha256": "e46a284488a1a6b78e6544de754fa2ffeeaeb321f5bca62164ffd9e4925b0cd9"
+    },
+    {
+      "path": "graphics/video-12/C/02.png",
+      "bytes": 171681,
+      "sha256": "00364d6875c765943e34242b6989c20dcf81f402a491595ebc777e7a5b32b4b1"
+    },
+    {
+      "path": "graphics/video-12/C/03.png",
+      "bytes": 175901,
+      "sha256": "2b9e4a9b60aa299fbc64362068613edb90e90babf1e005bea695a06693c128bc"
+    },
+    {
+      "path": "graphics/video-12/C/04.png",
+      "bytes": 186709,
+      "sha256": "b13cb47303969bf1748fe40a38b8a7f4e8d7ad50b77de50eee00c78f1c7c70dd"
+    },
+    {
+      "path": "graphics/video-12/C/完整文案.md",
+      "bytes": 5268,
+      "sha256": "f6ab2dcef17e641820e7e660f6c558c5e626dc14a587cdd79f5ec33c4e83c334"
+    },
+    {
+      "path": "graphics/video-12/C/来源.md",
+      "bytes": 1863,
+      "sha256": "3c1739dfb07cadea14ff2e7125673d8dd2923852294420805c2f08e678a88eae"
+    },
+    {
+      "path": "graphics/video-12/C/标题.txt",
+      "bytes": 31,
+      "sha256": "6d6ff5d342552aa0eaa2da73632cfa95c9efaa852d302fb751c71aadc8199c45"
+    },
+    {
+      "path": "graphics/video-12/C/正文.txt",
+      "bytes": 1493,
+      "sha256": "1d5627ca1613f213259b95bcf17a3b4784484241a83e25927671b80f902f35bd"
+    },
+    {
+      "path": "graphics/video-12/C/置顶评论.txt",
+      "bytes": 783,
+      "sha256": "b780272cd7d6400e92b8044b5e1c9e7ac00ed0e5e0a7a1e3e0d85cfe1a0f222d"
+    },
+    {
+      "path": "graphics/video-12/D/01.png",
+      "bytes": 172569,
+      "sha256": "74432065b4b61afe3a23824430a9c96c6fd534b802ceb7771fdfd0695e4f30a7"
+    },
+    {
+      "path": "graphics/video-12/D/02.png",
+      "bytes": 178249,
+      "sha256": "c3f7af01cbe4d2d3b71ea4ed5e43c16907a327382f48e9dc406123ea53503dd8"
+    },
+    {
+      "path": "graphics/video-12/D/03.png",
+      "bytes": 152083,
+      "sha256": "d99b436c4a811b109cb94ac3e8a28218bdac96590035d3356ebe7cfaa0ae20e2"
+    },
+    {
+      "path": "graphics/video-12/D/04.png",
+      "bytes": 184434,
+      "sha256": "26be3d4f21b3598725490a0a435b57079aceb470764448a0ebcecf1e32c1f5ee"
+    },
+    {
+      "path": "graphics/video-12/D/完整文案.md",
+      "bytes": 5196,
+      "sha256": "0f7578b7216cc907ee28c9afbc24ce03cb81ccfba0d689e42795c168f5f4baa0"
+    },
+    {
+      "path": "graphics/video-12/D/来源.md",
+      "bytes": 1823,
+      "sha256": "18d5fe4827ce32c4393a12206c9ed9017881e1a0e3a1461ccf86a166358f84a9"
+    },
+    {
+      "path": "graphics/video-12/D/标题.txt",
+      "bytes": 26,
+      "sha256": "1d74222825e030dd073eb59c32d479ca8a49d7be32093db63791c2c2f587ee83"
+    },
+    {
+      "path": "graphics/video-12/D/正文.txt",
+      "bytes": 1510,
+      "sha256": "caac496c623121db62beb4f394ab87b962d38c4d4f784e43237012568af4c8fd"
+    },
+    {
+      "path": "graphics/video-12/D/置顶评论.txt",
+      "bytes": 783,
+      "sha256": "b780272cd7d6400e92b8044b5e1c9e7ac00ed0e5e0a7a1e3e0d85cfe1a0f222d"
+    },
+    {
+      "path": "graphics/发布清单.csv",
+      "bytes": 1282,
+      "sha256": "a25337c4fe389272d087aee714d5dd019b3f215fab17deb141a54192fb28b736"
+    },
+    {
+      "path": "graphics/来源/SOURCE_MAP.md",
+      "bytes": 1640,
+      "sha256": "a081db2d0ae38b2c1d340a38f39dd76a08ed6a8ea8d92a15bc87d550f139ae23"
+    },
+    {
+      "path": "graphics/来源/video-12.json",
+      "bytes": 30326,
+      "sha256": "a8cf49e9f4c0ebf59b74e5dc58380d539eed18a25435da3fcb22f1df82e14063"
+    },
+    {
+      "path": "graphics/来源/video-12.srt",
+      "bytes": 2259,
+      "sha256": "37bec7195b09b404220fa6cbcaa39ab158c5d8285792472d57ab6dd07ae334f2"
+    },
+    {
+      "path": "graphics/来源与改写说明.md",
+      "bytes": 5203,
+      "sha256": "deee8da1c5794ec8d03c1dd456032540ea347580c89ff37ef84a367a847db69f"
+    },
+    {
+      "path": "graphics/素材清单.json",
+      "bytes": 3773,
+      "sha256": "dc5b9e05e9e6bf1f4625917e13498ad74f4f2b19d68efbbc8fbbdc401520bb79"
+    },
+    {
+      "path": "graphics/质量检查.json",
+      "bytes": 5385,
+      "sha256": "6aafa98f5df961c3d446c9f0f465afd012545973237c5f7cf5046b7b25edb6d4"
+    },
+    {
+      "path": "graphics/质量检查.md",
+      "bytes": 1304,
+      "sha256": "760ae28a80d478ba47f1bd0552ebc7d02fc104668637a62d744add49aaa3c4a9"
+    },
+    {
+      "path": "graphics/预览/video-12-总览.jpg",
+      "bytes": 544528,
+      "sha256": "4a5ff2d8a8d1f3542ad3a36fdd37e52a27133371633616863f0caefd0840a144"
+    },
+    {
+      "path": "previews/final-qc-all.jpg",
+      "bytes": 302379,
+      "sha256": "dc1e47f61715bb60949a1d894e980e3ac11b3b449dc8614491788c4b48554e98"
+    },
+    {
+      "path": "previews/four-styles-preview.jpg",
+      "bytes": 72066,
+      "sha256": "5268fb287a1a3fc3d4ae2918cd87240703453eb748fe97d756cf82b887586aeb"
+    },
+    {
+      "path": "report.json",
+      "bytes": 5698,
+      "sha256": "c5a85eb337002d795e5ac11780f38b91807f0e7ae6f26b2958da720ee0c55089"
+    },
+    {
+      "path": "research/cards/01-research-sample.png",
+      "bytes": 47544,
+      "sha256": "c61246e410037d0b1a8b30f119437fc5cd15ecc78d5852753854ef9991f72a18"
+    },
+    {
+      "path": "research/cards/02-monthly-comparison.png",
+      "bytes": 51082,
+      "sha256": "e28d22c69aa672f9251d662107c554fca711b920c99f7ad437cca948c30a5e71"
+    },
+    {
+      "path": "research/cards/03-daily-noise.png",
+      "bytes": 54092,
+      "sha256": "393066a5dcc456aafa5e6ca4a1ad4bbecd29fee2c42f0a31cf59fdfa277c6bd0"
+    },
+    {
+      "path": "research/exact_quotes.json",
+      "bytes": 3336,
+      "sha256": "384b732ddef4dd878f81f5757e1087224a9ce538949da839b546c762e237d8c4"
+    },
+    {
+      "path": "research/verified_sources.json",
+      "bytes": 6511,
+      "sha256": "8ea291eb95d4f87952810b6613b1cbdd268349caa6d512fc8101557d2758f7b3"
+    },
+    {
+      "path": "source.srt",
+      "bytes": 2259,
+      "sha256": "37bec7195b09b404220fa6cbcaa39ab158c5d8285792472d57ab6dd07ae334f2"
+    },
+    {
+      "path": "subtitle_review.json",
+      "bytes": 1621,
+      "sha256": "33a7986ed9a006b198e950f10f7477f077327df01a5aebcedb3b148cbe206d6e"
+    },
+    {
+      "path": "technical-checks.json",
+      "bytes": 2385,
+      "sha256": "0677d649625822c0952c5902c4c3e8b16d4f7644637ea144c38a88d0a9fb77d9"
+    }
+  ],
+  "videos": [
+    {
+      "path": "01-original.mp4",
+      "subtitle": "01-original.srt",
+      "speed": 1.0
+    },
+    {
+      "path": "02-office-1.06x.mp4",
+      "subtitle": "02-office-1.06x.srt",
+      "speed": 1.06
+    },
+    {
+      "path": "03-study-0.94x.mp4",
+      "subtitle": "03-study-0.94x.srt",
+      "speed": 0.94
+    },
+    {
+      "path": "04-plants-1.12x.mp4",
+      "subtitle": "04-plants-1.12x.srt",
+      "speed": 1.12
+    }
+  ],
+  "graphic_sets": [
+    {
+      "id": "A",
+      "images": [
+        "graphics/video-12/A/01.png",
+        "graphics/video-12/A/02.png",
+        "graphics/video-12/A/03.png",
+        "graphics/video-12/A/04.png"
+      ],
+      "copy": {
+        "title": "graphics/video-12/A/标题.txt",
+        "body": "graphics/video-12/A/正文.txt",
+        "pinned_comment": "graphics/video-12/A/置顶评论.txt",
+        "sources": "graphics/video-12/A/来源.md"
+      }
+    },
+    {
+      "id": "B",
+      "images": [
+        "graphics/video-12/B/01.png",
+        "graphics/video-12/B/02.png",
+        "graphics/video-12/B/03.png",
+        "graphics/video-12/B/04.png"
+      ],
+      "copy": {
+        "title": "graphics/video-12/B/标题.txt",
+        "body": "graphics/video-12/B/正文.txt",
+        "pinned_comment": "graphics/video-12/B/置顶评论.txt",
+        "sources": "graphics/video-12/B/来源.md"
+      }
+    },
+    {
+      "id": "C",
+      "images": [
+        "graphics/video-12/C/01.png",
+        "graphics/video-12/C/02.png",
+        "graphics/video-12/C/03.png",
+        "graphics/video-12/C/04.png"
+      ],
+      "copy": {
+        "title": "graphics/video-12/C/标题.txt",
+        "body": "graphics/video-12/C/正文.txt",
+        "pinned_comment": "graphics/video-12/C/置顶评论.txt",
+        "sources": "graphics/video-12/C/来源.md"
+      }
+    },
+    {
+      "id": "D",
+      "images": [
+        "graphics/video-12/D/01.png",
+        "graphics/video-12/D/02.png",
+        "graphics/video-12/D/03.png",
+        "graphics/video-12/D/04.png"
+      ],
+      "copy": {
+        "title": "graphics/video-12/D/标题.txt",
+        "body": "graphics/video-12/D/正文.txt",
+        "pinned_comment": "graphics/video-12/D/置顶评论.txt",
+        "sources": "graphics/video-12/D/来源.md"
+      }
+    }
+  ],
+  "summary_report": "report.json",
+  "release_notes": "本次将用户上传的 8 段口播拼接为一个完整主题，交付四个视频版本和四套小红书图文。\n\n| 版本 | 倍速 | 背景 | 字幕 |\n|---|---:|---|---|\n| 01 原版 | 1.00 | 原背景 | 白底黑字，嘴巴下方 |\n| 02 办公室 | 1.06 | 现代办公室 | 黄色漫画 |\n| 03 书房 | 0.94 | 暖色书房 | 奶油气泡 |\n| 04 绿植 | 1.12 | 绿植空间 | 青色描边 |\n\n四版时长分别约 49.1 / 46.3 / 52.3 / 43.9 秒。补入 3 张有出处的资料卡，并注明研究数字使用“百分点”口径。\n\n直接下载四个 MP4，或下载 `prompt-tracking-four-20261016.zip` 获取完整交付。ZIP 内含对应 SRT、剪辑及技术报告、引用资料图与来源、四套 1080×1440 图文（共16张发布图），以及各套标题、正文、置顶评论和来源说明。\n\n解压后打开 `delivery/graphics/index.html` 浏览图文；每套位于 `delivery/graphics/video-12/A` 至 `D`。图文围绕同一主题采用不同切入和编排，不承诺平台流量或查重结果，也不会自动发布到小红书。\n\n全部文件已核对 SHA-256，四个 MP4 完整解码，16张发布图核对尺寸。技术检查与视觉审阅分开记录，具体范围见包内报告。研究资料和观点的适用范围见 `research/` 与图文来源文件。\n\n本仓库为私有仓库，下载需相应读取权限。Release 附件保留至仓库维护者删除；备用 Actions Artifact 保留30天。\n"
+}

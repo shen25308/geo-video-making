@@ -10,3 +10,5 @@
 - [FFmpeg](https://ffmpeg.org/legal.html)：许可证取决于构建配置；本项目调用系统 FFmpeg，不分发其二进制文件。
 
 `studio/requirements*.lock.txt` 是原 Mac 环境记录。Linux 使用根目录依赖文件，不复制或重新分发 Mac 系统字体。
+
+- 图文轻量渲染器与 `video-to-graphic-posts` 工作流从本仓库历史图文分支引入；原始 `cy-carousel` Skill 的固定来源为 [9957ca4](https://github.com/shen25308/geo-video-making/blob/9957ca4851f8454bb128333d8bc913f81e66f788/third_party/cy-carousel-skill/SKILL.md)。本次保留原始 Skill 文字，采用其事实回溯与素材约束；16张信息卡为程序绘制的原创排版，无第三方摄影素材。

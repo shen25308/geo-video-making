@@ -1,0 +1,85 @@
+name: Prompt tracking 四版视频与图文交付
+run-name: Prompt tracking · 4 个视频 / 4 套图文 / 16 张发布图
+
+on:
+  push:
+    branches: [codex/prompt-tracking-four-20261016]
+    paths:
+      - deliveries/prompt-tracking-four-20261016.json
+      - scripts/fetch_prompt_tracking_delivery.py
+      - .github/workflows/prompt-tracking-delivery.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: prompt-tracking-four-20261016
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/prompt-tracking-four-20261016'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install media verification dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install 'Pillow>=10.4,<13'
+      - name: Recover exact reviewed files, check every hash, decode videos and images
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python scripts/fetch_prompt_tracking_delivery.py
+      - name: Save verified downloads for 30 days
+        uses: actions/upload-artifact@v4
+        with:
+          name: prompt-tracking-four-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            outputs/prompt-tracking-four-20261016-verified/release-assets/
+            outputs/prompt-tracking-four-20261016-verified/release-notes.md
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: Download this run's verified delivery
+        uses: actions/download-artifact@v4
+        with:
+          name: prompt-tracking-four-${{ github.run_id }}-${{ github.run_attempt }}
+          path: verified
+      - name: Publish four MP4s and the complete image, copy and source bundle
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: prompt-tracking-four-20261016
+          RELEASE_TARGET: ${{ github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s verified/release-notes.md
+          test -s verified/release-assets/prompt-tracking-four-20261016.zip
+          cd verified/release-assets
+          sha256sum --check SHA256SUMS.txt
+          mapfile -d '' videos < <(find . -maxdepth 1 -type f -name '*.mp4' -print0)
+          test "${#videos[@]}" -eq 4
+          gh release create "$RELEASE_TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$RELEASE_TARGET" \
+            --title 'Prompt tracking：四版视频与四套小红书图文' \
+            --notes-file ../release-notes.md \
+            --latest=false \
+            prompt-tracking-four-20261016.zip \
+            "${videos[@]}" delivery-validation.json SHA256SUMS.txt
+          printf '%s\n' '### 已发布下载包' >> "$GITHUB_STEP_SUMMARY"
+          printf '[四个视频与完整图文包](https://github.com/%s/releases/tag/%s)\n' "$GITHUB_REPOSITORY" "$RELEASE_TAG" >> "$GITHUB_STEP_SUMMARY"
