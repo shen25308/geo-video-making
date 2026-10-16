@@ -7,9 +7,9 @@ const { chromium } = require('playwright-core');
 
 const targets = [
   { id: 'ai-requirements', url: 'https://developers.google.com/search/docs/appearance/ai-features?hl=zh-CN',
-    heading: '出现在 AI 功能中的技术要求', paragraphs: 2 },
+    heading: '出现在 AI 功能中的技术要求', paragraphs: 1, includeNotice: true },
   { id: 'url-inspection', url: 'https://support.google.com/webmasters/answer/9012289?hl=zh-Hans',
-    heading: '网址检查工具', paragraphs: 2 }
+    heading: '网址检查工具', paragraphs: 1 }
 ];
 
 (async () => {
@@ -32,18 +32,25 @@ const targets = [
       const heading = page.getByRole('heading', { name: target.heading, exact: true }).first();
       await heading.waitFor({ state: 'visible', timeout: 15000 });
       await heading.evaluate(el => window.scrollTo(0, Math.max(0, window.scrollY + el.getBoundingClientRect().top - 260)));
-      const region = await heading.evaluate((el, count) => {
+      const region = await heading.evaluate((el, options) => {
         const paragraphs = [...document.querySelectorAll('p')].filter(p =>
-          (el.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) && p.innerText.trim()).slice(0, count);
-        if (paragraphs.length !== count) throw new Error('Expected official paragraphs were not found');
-        const boxes = [el, ...paragraphs].map(x => x.getBoundingClientRect());
+          (el.compareDocumentPosition(p) & Node.DOCUMENT_POSITION_FOLLOWING) && p.innerText.trim()).slice(0, options.paragraphs);
+        if (paragraphs.length !== options.paragraphs) throw new Error('Expected official paragraphs were not found');
+        const elements = [el, ...paragraphs];
+        if (options.includeNotice) {
+          const notice = [...document.querySelectorAll('aside')].find(x =>
+            (el.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING) && x.innerText.includes('并不表示 Google'));
+          if (!notice) throw new Error('Official eligibility disclaimer not found');
+          elements.push(notice);
+        }
+        const boxes = elements.map(x => x.getBoundingClientRect());
         const left = Math.max(0, Math.min(...boxes.map(b => b.left)) - 16);
         const right = Math.min(innerWidth, Math.max(...boxes.map(b => b.right)) + 16);
         const top = Math.max(0, boxes[0].top + scrollY - 12);
         const bottom = Math.max(...boxes.map(b => b.bottom + scrollY)) + 16;
         return { clip: { x: left, y: top, width: right - left, height: bottom - top },
-                 text: [el, ...paragraphs].map(x => x.innerText).join('\n\n') };
-      }, target.paragraphs);
+                 text: elements.map(x => x.innerText).join('\n\n') };
+      }, target);
       if (region.clip.height > 650 || region.clip.width < 400) throw new Error('Unexpected official-page layout: ' + JSON.stringify(region.clip));
       const filename = target.id + '.png';
       const bytes = await page.screenshot({ path: path.join(folder, filename), fullPage: true, clip: region.clip });
