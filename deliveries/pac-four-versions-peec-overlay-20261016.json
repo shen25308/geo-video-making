@@ -1,0 +1,161 @@
+{
+  "repository": "shen25308/geo-video-making",
+  "batch": "peec-actual-image-four-versions-20261016",
+  "bytes": 56153739,
+  "sha256": "6209940a9641792e31d9943db480d2c1657c906487758e18387983fcdbdc9143",
+  "parts": [
+    {
+      "bytes": 4194304,
+      "sha256": "cbea604801e570162af72c2172a401d059b4d6319cc2449b19e9c64ee5446ef2",
+      "blob_sha": "7f488ccbd86affc2a070cb694d69df22140ef005"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "9c810f29bdd7dafc6b056ecb4e18b307febb0bc0f0815a0935b658efde85d09a",
+      "blob_sha": "db27ab82445b5d708f4929f25199eae5f28f68e8"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "3d16b2ed4f0a863f02da170f91a7f25d630b4e0bc5b1af242b3e3a14b25a9edf",
+      "blob_sha": "1657393287bcd3f82bf7b7ca4945326ccaeb549f"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "3c6e875aaae0cabfd0898e11cb573f4b6df1eff33452e9cbde9ca95b731c57ba",
+      "blob_sha": "b61bb9e899218088a00dff54a82c8690eab170fa"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "87fc78a75a42ff72fa7eed3b5d98ff4c5f197825652e0d2b3048fc8fb74b8680",
+      "blob_sha": "7557322ac108bedc5b1c9c870ff7f46044b89c2c"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "395bac7d23b89de96cdb771d7b5605b1094adccc4153c9c12e5647eea8219265",
+      "blob_sha": "9b1e71999f3f2a8ca97f452acd7155a255bfeae1"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "2800e57801d2b3bd12dc18202cf055b73382e62de37906a6cbc38df78fba1fa0",
+      "blob_sha": "f52d6d155565ccd1ce0be8c6f7ed0335ec978079"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "32c2a6692a39038aa2a744794af0d4d9c05aec00164a87514b53546701910bb2",
+      "blob_sha": "e507e25a5a83b869ffeb0fe718f4431b67a85b36"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "3fc2206d1a0d5c4ee44ae2501b9f28e4016b445baf4c965d382d4d9458e754cc",
+      "blob_sha": "6c935faf626596e4518aad69f08ad7afa9a098fa"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "10aef8b772f65afab036b6c477153abfb77b9d6a08b2273d0e4966b4c5dfb76c",
+      "blob_sha": "1544dc536821137b462f990db42e00ba6adb5250"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "9a32a89171ddc80fe4178f06bba004a596f167e6ad827a5b18be4f2282cd5470",
+      "blob_sha": "75917a37983abb7abd349840b670eadeee6b42f3"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "2e0ec22274db73713cc14c6abee655d549bef7f852d3de210cb70fc8d2be9581",
+      "blob_sha": "a14fc7a5c3a947cf1e2051b5fb5fceea6c78cdd9"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "530cef2e9c256b619a1a06395a1c64831ca7b470abd864a7d4dbb158e77371b8",
+      "blob_sha": "278f4438e55193c8204c677483ce12693756a66c"
+    },
+    {
+      "bytes": 1627787,
+      "sha256": "c756c1b9cc7b59296a93fec1929ffda86e7f71358c322aea4dd5b73dfac89322",
+      "blob_sha": "d8fb2bba0f0f2fc97e0c0013bf5bc49258cea3fd"
+    }
+  ],
+  "raw_sources_included": false,
+  "versions": [
+    {
+      "version": "01-original",
+      "speed": 1,
+      "bytes": 14231783,
+      "sha256": "b3d762fad69ebf4d8edb644d6217d4dc86b4f73f4717a015b02b466ab0b8ed3c",
+      "full_decode_passed": true,
+      "resolution": [
+        720,
+        1280
+      ],
+      "fps": 30,
+      "decoded_frames": 1093,
+      "video_duration": 36.433333,
+      "audio_duration": 36.433,
+      "audio_packets_unchanged": true,
+      "citation_interval": [
+        5.103,
+        13.397
+      ]
+    },
+    {
+      "version": "02-office-1.06x",
+      "speed": 1.06,
+      "bytes": 13713381,
+      "sha256": "a2fc94c42890680acb52928b9a0bc7c4b3de1c00ea5e255d69df3fca2340f87e",
+      "full_decode_passed": true,
+      "resolution": [
+        720,
+        1280
+      ],
+      "fps": 30,
+      "decoded_frames": 1031,
+      "video_duration": 34.366667,
+      "audio_duration": 34.351,
+      "audio_packets_unchanged": true,
+      "citation_interval": [
+        4.814150943396226,
+        12.638679245283019
+      ]
+    },
+    {
+      "version": "03-study-0.96x",
+      "speed": 0.96,
+      "bytes": 14554385,
+      "sha256": "80a00114805929ca1e421e788d036bbab51fa8099572d70c833b9a14cfb68490",
+      "full_decode_passed": true,
+      "resolution": [
+        720,
+        1280
+      ],
+      "fps": 30,
+      "decoded_frames": 1139,
+      "video_duration": 37.966667,
+      "audio_duration": 37.966,
+      "audio_packets_unchanged": true,
+      "citation_interval": [
+        5.315625,
+        13.955208333333333
+      ]
+    },
+    {
+      "version": "04-plants-1.12x",
+      "speed": 1.12,
+      "bytes": 13721142,
+      "sha256": "cb6ff9741bddb5161689fe46d01f760b276dbfb36736468d9fa51ded39a202cf",
+      "full_decode_passed": true,
+      "resolution": [
+        720,
+        1280
+      ],
+      "fps": 30,
+      "decoded_frames": 976,
+      "video_duration": 32.533333,
+      "audio_duration": 32.509,
+      "audio_packets_unchanged": true,
+      "citation_interval": [
+        4.5562499999999995,
+        11.961607142857142
+      ]
+    }
+  ]
+}

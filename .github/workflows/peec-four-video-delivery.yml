@@ -1,0 +1,51 @@
+name: Peec 配图四版成片下载
+
+on:
+  push:
+    branches:
+      - codex/peec-citation-overlay-20261016
+    paths:
+      - deliveries/pac-four-versions-peec-overlay-20261016.json
+      - scripts/fetch_pac_delivery.py
+      - .github/workflows/peec-four-video-delivery.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  deliver:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Recover and verify the Peec overlay delivery
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/fetch_pac_delivery.py \
+            --manifest deliveries/pac-four-versions-peec-overlay-20261016.json \
+            --output-dir outputs/pac-peec-delivery \
+            --archive-root four-videos-peec-overlay-20261016
+      - name: Decode all four complete MP4s
+        shell: bash
+        run: |
+          mapfile -d '' videos < <(find outputs/pac-peec-delivery -type f -name '*.mp4' -print0)
+          test "${#videos[@]}" -eq 4
+          for video in "${videos[@]}"; do
+            ffmpeg -v error -nostdin -xerror -i "$video" -map 0:v:0 -map 0:a:0 -f null -
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pac-peec-four-videos-${{ github.run_id }}
+          path: outputs/pac-peec-delivery/four-videos-peec-overlay-20261016/
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 0

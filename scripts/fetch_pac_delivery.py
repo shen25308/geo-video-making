@@ -32,7 +32,14 @@ def check_size_hash(data: bytes, expected: dict, label: str) -> None:
         raise ValueError(f"Size or SHA-256 mismatch: {label}")
 
 
-def safe_members(archive: ZipFile) -> list:
+def archive_root_name(value: str) -> str:
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", value):
+        raise ValueError("Archive root must be a single safe directory name")
+    return value
+
+
+def safe_members(archive: ZipFile, archive_root: str = ARCHIVE_ROOT) -> list:
+    archive_root_name(archive_root)
     members = archive.infolist()
     names = set()
     total = 0
@@ -45,10 +52,10 @@ def safe_members(archive: ZipFile) -> list:
             raise ValueError(f"Unsafe ZIP entry: {member.filename}")
         names.add(member.filename)
         if member.is_dir():
-            if path.parts != (ARCHIVE_ROOT,):
+            if path.parts != (archive_root,):
                 raise ValueError(f"Unexpected ZIP directory: {member.filename}")
             continue
-        if (len(path.parts) != 2 or path.parts[0] != ARCHIVE_ROOT
+        if (len(path.parts) != 2 or path.parts[0] != archive_root
                 or path.suffix not in {".mp4", ".srt", ".json", ".txt"}):
             raise ValueError(f"Unexpected ZIP entry: {member.filename}")
         total += member.file_size
@@ -57,8 +64,8 @@ def safe_members(archive: ZipFile) -> list:
     actual = {PurePosixPath(name).name for name in names if name.endswith(".mp4")}
     if actual != EXPECTED_VIDEOS:
         raise ValueError("ZIP does not contain exactly the four expected MP4s")
-    required = {f"{ARCHIVE_ROOT}/{name}" for name in ("report.json", "technical-checks.json", "source.srt")}
-    required.update(f"{ARCHIVE_ROOT}/{Path(name).stem}.srt" for name in EXPECTED_VIDEOS)
+    required = {f"{archive_root}/{name}" for name in ("report.json", "technical-checks.json", "source.srt")}
+    required.update(f"{archive_root}/{Path(name).stem}.srt" for name in EXPECTED_VIDEOS)
     if not required <= names:
         raise ValueError("ZIP is missing its delivery reports or subtitles")
     return members
@@ -104,6 +111,8 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--manifest", type=Path, default=ROOT / "deliveries/pac-four-versions-20261016.json")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "outputs/pac-delivery")
+    parser.add_argument("--archive-root", type=archive_root_name, default=ARCHIVE_ROOT,
+                        help="Expected single top-level ZIP directory; defaults to the original delivery")
     args = parser.parse_args()
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     repository = os.environ.get("GITHUB_REPOSITORY", "")
@@ -123,7 +132,7 @@ def main() -> None:
     # Publish the output directory only after every byte and archive member passes.
     with tempfile.TemporaryDirectory(prefix="pac-delivery-", dir=output.parent) as temporary:
         staged = Path(temporary)
-        archive_path = staged / f"{ARCHIVE_ROOT}.zip"
+        archive_path = staged / f"{args.archive_root}.zip"
         digest = hashlib.sha256()
         with archive_path.open("xb") as archive_file:
             for index, part in enumerate(manifest["parts"], 1):
@@ -134,7 +143,7 @@ def main() -> None:
         if archive_path.stat().st_size != manifest["bytes"] or digest.hexdigest() != manifest["sha256"]:
             raise ValueError("Combined ZIP size or SHA-256 mismatch")
         with ZipFile(archive_path) as archive:
-            members = safe_members(archive)
+            members = safe_members(archive, args.archive_root)
             for member in members:
                 target = staged.joinpath(*PurePosixPath(member.filename).parts)
                 if member.is_dir():
@@ -143,7 +152,7 @@ def main() -> None:
                 target.parent.mkdir(parents=True, exist_ok=True)
                 with archive.open(member) as source, target.open("xb") as destination:
                     shutil.copyfileobj(source, destination)
-        validate_reports(staged / ARCHIVE_ROOT)
+        validate_reports(staged / args.archive_root)
         staged.rename(output)
     print(f"Recovered and verified all four existing videos: {output}", flush=True)
 
