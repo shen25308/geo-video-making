@@ -1,0 +1,53 @@
+name: 第17组四版视频交付
+run-name: 第17组 · 17.zip · 四个完整视频
+
+on:
+  push:
+    branches: [codex/group-17-delivery-20261016]
+    paths:
+      - deliveries/group-17-video-20261016.json
+      - scripts/fetch_group17_delivery.py
+      - .github/workflows/group-17-video-delivery.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: group-17-video-delivery-20261016
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/group-17-delivery-20261016'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install video verification tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Recover exact files and verify all hashes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python scripts/fetch_group17_delivery.py
+          --manifest deliveries/group-17-video-20261016.json
+          --output-dir outputs/group-17-verified
+      - name: Decode all four videos and publish the sole 17.zip asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/publish_release.py outputs/group-17-verified/files \
+            --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" \
+            --run-attempt "$GITHUB_RUN_ATTEMPT" --target "$GITHUB_SHA" --start-number 17
+          printf '[下载第17组四版视频](https://github.com/%s/releases/tag/geo-video-%s-%s)\n' \
+            "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_STEP_SUMMARY"

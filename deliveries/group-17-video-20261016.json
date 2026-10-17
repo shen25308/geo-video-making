@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "repository": "shen25308/geo-video-making",
+  "batch_number": 17,
+  "kind": "video",
+  "archive_name": "17.zip",
+  "bytes": 44816413,
+  "sha256": "4561f79b9ac696ab03362f483d350bdea28caed838b3f14e36e1026fe9439953",
+  "raw_sources_included": false,
+  "parts": [
+    {
+      "bytes": 4194304,
+      "sha256": "4f76dfb44cf705f49452ad9c42e11ccdf132746b2fd517b29fb24e1aee1a380a",
+      "blob_sha": "5c51be9581494d434124f84df1941864ab556282"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "f21301ccbd9910c96ab624c56d831bca94aa9b71fb13d06b331c93b42cdde33e",
+      "blob_sha": "4bf239e7200ef238529d636aea49d2b50e050ac0"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "d48bf58a5730cf0eed23ee8b067d18091b8f6d82f6ea0c872a4e976ace9ec3c2",
+      "blob_sha": "31912d486c6fd2473fa0f3e5dfc15c6d8ee5a05e"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "6d0a84e529432e46be2caf0aae1e5c353bd1acc1fbb24bcfc3355ccb60471bad",
+      "blob_sha": "b67dc2ae5c6cf779786287fc25ab3f8a2d7cb662"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "c17d46ddd286b167fd3b104ffd765cd13fd363ee66c1470b9cc62987af482501",
+      "blob_sha": "76d00acb3e998453c86ad69a7662761ffd8f3d58"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "e21aead8cdc2f377a55f70a7a982396dbd48ad98744ca7824318a7b70ce0bf44",
+      "blob_sha": "ff619495d923b11c5a2e2d653914ea7123ac3e92"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "595e1b1a382f18db95006ed9123d575509d1bb9e62a225c92f0acd360ead4e14",
+      "blob_sha": "a0d1edc9c622b7c5d740ee46df65fcc8ff814396"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "e81a405feda9e751e03ea62ac054f2860fe233f6a70dda89b15ad6f9fa917f3f",
+      "blob_sha": "7eef0c718fcf967d020e150319848f3ec0f3e9d6"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "9a19e1ed35f30c98fcea2305db594e5100a4a09408aa6370822f836368fcf4df",
+      "blob_sha": "009e18e720aaedd208a006bc6acc683b0a8fe2fe"
+    },
+    {
+      "bytes": 4194304,
+      "sha256": "5499d9f8268791da695bd7991af0dd2e31aefc2c945f64ae288eb9348ccd7d32",
+      "blob_sha": "ac8ce4257bbbcffd08d53c50f9f2761451268cdb"
+    },
+    {
+      "bytes": 2873373,
+      "sha256": "ab287b6a16a8d079b4ba40edac6fc2e8300ce8e5a3428ff354bb0f1a2ca91f2f",
+      "blob_sha": "4c0877a2c40a9d4555c96b76e35d58a4f5e2e17e"
+    }
+  ],
+  "files": [
+    {
+      "path": "17.1.mp4",
+      "bytes": 10591979,
+      "sha256": "d0c212537cdfcbb45541e0d133b9be4221c40c01ae27867a61c467fc62769e5b"
+    },
+    {
+      "path": "17.2.mp4",
+      "bytes": 11380909,
+      "sha256": "95ac2000a8ea5e99ab92d10974a3830f4a2fe13114ec7f5cf51ce6ac61cd59fa"
+    },
+    {
+      "path": "17.3.mp4",
+      "bytes": 11224916,
+      "sha256": "d716afb0763a22e14161cbf81594d41152dddd3f9166e10aac8ba672a206a69e"
+    },
+    {
+      "path": "17.4.mp4",
+      "bytes": 11618139,
+      "sha256": "f193dce9f93bccdafeb5680bec46d5878e4e28b31ea722c2a71ee91f3fc53389"
+    }
+  ]
+}
