@@ -1,0 +1,51 @@
+name: 第19组四账号图文交付
+run-name: 第19组 · 四账号独立文案与16张图片
+
+on:
+  push:
+    branches: [codex/group-19-delivery-20261016]
+    paths:
+      - deliveries/group-19-graphics-20261016.json
+      - scripts/publish_group19_graphics.py
+      - .github/workflows/group-19-graphics-delivery.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: group-19-graphics-delivery-20261016
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/group-19-delivery-20261016'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install image verification tools
+        run: python -m pip install 'Pillow>=10.4,<13'
+      - name: Recover exact graphics and copy files and verify all hashes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: >-
+          python scripts/fetch_group19_delivery.py
+          --manifest deliveries/group-19-graphics-20261016.json
+          --output-dir outputs/group-19-graphics-verified
+      - name: Decode sixteen carousel images and publish the single graphics ZIP
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/publish_group19_graphics.py \
+            --verified-dir outputs/group-19-graphics-verified \
+            --manifest deliveries/group-19-graphics-20261016.json
+          printf '[下载第19组四账号图文](https://github.com/%s/releases/tag/group-19-graphics-%s-%s)\n' \
+            "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
