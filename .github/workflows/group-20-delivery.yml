@@ -1,0 +1,77 @@
+name: 第20组视频和四账号图文交付
+run-name: 第20组 · 20.zip 和四账号图文
+
+on:
+  push:
+    branches: [codex/group-20-delivery-20261016]
+    paths:
+      - deliveries/group-20-video-20261016.json
+      - deliveries/group-20-graphics-20261016.json
+      - scripts/fetch_group20_delivery.py
+      - scripts/publish_group20_graphics.py
+      - .github/workflows/group-20-delivery.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: group-20-delivery-20261016
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/group-20-delivery-20261016'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install video and image verification tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python -m pip install 'Pillow>=10.4,<13'
+      - name: Recover both exact archives and verify all hashes
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/fetch_group20_delivery.py \
+            --manifest deliveries/group-20-video-20261016.json \
+            --output-dir outputs/group-20-video-verified
+          python scripts/fetch_group20_delivery.py \
+            --manifest deliveries/group-20-graphics-20261016.json \
+            --output-dir outputs/group-20-graphics-verified
+      - name: Validate both deliveries before creating Releases
+        run: |
+          python - <<'PY'
+          from scripts.publish_release import validate_deliverables
+          validate_deliverables('outputs/group-20-video-verified/files', 20)
+          PY
+          python scripts/publish_group20_graphics.py \
+            --verified-dir outputs/group-20-graphics-verified \
+            --manifest deliveries/group-20-graphics-20261016.json --verify-only
+      - name: Publish video Release with only 20.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/publish_release.py outputs/group-20-video-verified/files \
+            --repo "$GITHUB_REPOSITORY" --run-id "$GITHUB_RUN_ID" \
+            --run-attempt "$GITHUB_RUN_ATTEMPT" --target "$GITHUB_SHA" --start-number 20
+          printf '[下载第20组四版视频](https://github.com/%s/releases/tag/geo-video-%s-%s)\n' \
+            "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish separate graphics Release with only 20-xiaohongshu.zip
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/publish_group20_graphics.py \
+            --verified-dir outputs/group-20-graphics-verified \
+            --manifest deliveries/group-20-graphics-20261016.json
+          printf '[下载第20组四账号图文](https://github.com/%s/releases/tag/group-20-graphics-%s-%s)\n' \
+            "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_STEP_SUMMARY"
