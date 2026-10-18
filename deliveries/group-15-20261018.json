@@ -1,0 +1,238 @@
+{
+  "schema_version": 1,
+  "repository": "shen25308/geo-video-making",
+  "batch_number": 15,
+  "raw_sources_included": false,
+  "archives": [
+    {
+      "kind": "video",
+      "archive_name": "15.zip",
+      "bytes": 107941083,
+      "sha256": "dbf0f4aaeb8ee6f13a2086e1ef15cff3bc0c314f13e579c1a9258de750431c53",
+      "parts": [
+        {
+          "bytes": 4194304,
+          "sha256": "f2458e88eec8a38774e9a44001d39f8d1a0a989862f4d0390fb116381903e92f",
+          "blob_sha": "b2d3de8925407d57e9334e6810843b1be62516c1"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "b7ac2e2420e93dcf27b9d452925969c4f27e404223af960594fd309189af62b0",
+          "blob_sha": "b19504271241738672ec27c611b69783031ea9c6"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "ebdee3d834f4740d092b112c2ae7ed263af15eaaf0197cf2922b038abd557f6a",
+          "blob_sha": "4bc98d9b60e76ef133df9826a5362aee657ae829"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "b98ce160ec0a8aae2364c65ccc07d1171779091cf0dc9ceaec1f36ed9090a86d",
+          "blob_sha": "14c49723695a050dba4df9dbcc94905059d59135"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "1d9f1f57ce3fe37bfe6f6a5d5e4c78fad667f52f83f3210943fdb0dd1035ae1a",
+          "blob_sha": "3657e67c45db1d6aace12bc90a894adc5f8f0db7"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "998d139fef4b5f7f34e40ac98f52fd66b180bdf9962e018975764520f9660271",
+          "blob_sha": "f64cb3b43f9e738b4b76195d1ef36e10295526d3"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "5ea1fad75e1564a3a4feb64956b4bc5d86605ba26f14a327245f5b05ac60deed",
+          "blob_sha": "2e53a047fd715722be74866deda11b78f9da0443"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "34fbf05a35dc79ff66353992f5b87712b088cae25d94a1286ea021a83d0c9dac",
+          "blob_sha": "b49c4cebc979884b47729f240e67e0497fb98c33"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "d6a8b13985fbb055bce7c3a9789fd77d205c1270b6e4cd2b1880888d0c7bde91",
+          "blob_sha": "c2af3ec6741280d2461d0020168b9ecbafd84e56"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "0fbfda9f5ea7b39bc4e1b03aa3391451fdd3e24e05753f3c47c61730b1bad939",
+          "blob_sha": "9f96b10b9040183c168ef506b46a87ffaf7de148"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "6b93b5ee3f72ae463d47d0606860f150a40ea469a5bf57f2f92b7e2cdd6b02a7",
+          "blob_sha": "eb14f102657ffaa6d2f50722ea06baf0d271ce6c"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "7e0c6c2dfac60da11e20d62be50f49d50f8fe0f7e75b32b5c8ce8b5623678111",
+          "blob_sha": "2f96af7176d8be4d2bd86ae0808b498137308e04"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "53f3214ceb66f1f1aa1a930f2ca38cfd2350567198bf21071961a911eae06e30",
+          "blob_sha": "4c226646c546e69a46a7f6228b48217c7065047d"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "99ae89c9ec1ec42086767d2233f1ccde987db1b7bb5e38484affa24466893eb8",
+          "blob_sha": "49e53f5d406b6f3589872d47087e1b73eaf4fda5"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "5e542192ee777c8a29f49ed3bea8303094ca4544c09e091f3c43bc7d8d5e076b",
+          "blob_sha": "f2ea5ad0e78f7b3db9621bfe69195af6907d4e44"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "4c79cca3831084bcb0edfa99bdee396241f9c8da2c550106e3301af336ae67ad",
+          "blob_sha": "ca3050c18f7ddb659a16fa0b9be6ca40e592ae17"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "0c377a05ae9e9df5b90b959130403ac7b940059bfc05712acc0636f6d2252a2f",
+          "blob_sha": "e872612d9a3f1ed97d7bed04006da50a5b457af2"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "7b97440808e888b7acafbede9f853f5251d0ef78cefdf8e5ed87a19d6ac9c3be",
+          "blob_sha": "5608d935f3e455fc2fd0d1466ade27632e1c4c88"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "76b72ede6578b1be9b1a9db1ab2d6a722b526fe2b481fe7d3ac5b49bdafee8ea",
+          "blob_sha": "0cc96529f6a32e470dfec65399a74a3e3cf2424e"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "b6ddc82c0e3ccae7ba532cf16ccbd6b19c0acf5f1cb9f25abcf5400c4360512a",
+          "blob_sha": "8a46acc3893d7fe23ad8c2cd6f44276dc32d472a"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "e2c4577bce8754447da46a25d2c5c49fca5eb3a6149703e397b36aab0f070aa0",
+          "blob_sha": "5694a730adf553d7692241fbf4c81b2870c4b690"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "93cf1065ede5d4f0c7a2dcd665af54f594ef8ca2dc29194354eeb2981673845a",
+          "blob_sha": "ce74d193c8d509797d4ad8500a7cd8d9d5fbdc92"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "c6e8d5713172cee8bc0787683242122c41e71f9d5abaa59b173a8fd0cff3f5f3",
+          "blob_sha": "9c2ca3d690fabc507fb125e127c2be3caef41906"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "d65fb91f35a09cdc8078922c4526c6f31a8fadd5e386ba43aa8895a093f12449",
+          "blob_sha": "b686827c02fa4fba5e31d49c95e519b72367d06b"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "e10c93f1fb2a78b69099186af7b796cccd081acacda939c5eaa51538d32749e8",
+          "blob_sha": "7873701cf706d05e28ebfef93e96b0c5677ed0a7"
+        },
+        {
+          "bytes": 3083483,
+          "sha256": "2a9862b40735a72b9d6a999b19ee426f97661b7e5bd5ff508214e9da8c2cd7e4",
+          "blob_sha": "f1571c2c611128274843141f66590b2b55854f97"
+        }
+      ],
+      "files": [
+        {
+          "path": "15.1.mp4",
+          "bytes": 28978907,
+          "sha256": "9a4dcbd5c380ba0ff09abd968ccb6dc706350ec5830db5770fe566c88a786429"
+        },
+        {
+          "path": "15.2.mp4",
+          "bytes": 25871830,
+          "sha256": "fb5ad73a50107046bbd3a269fa5b058475af84cd51faa20f57c8ad7016d115f4"
+        },
+        {
+          "path": "15.3.mp4",
+          "bytes": 25808202,
+          "sha256": "4f122c0ee12ec01f203f7b4a82f8646849486e448bc054d72e6326e86e46d16c"
+        },
+        {
+          "path": "15.4.mp4",
+          "bytes": 27332653,
+          "sha256": "31e4b7941fc2b7686a561431ffe2b03277bc81a28db28dda9d3a74d3e980a221"
+        }
+      ]
+    },
+    {
+      "kind": "graphics",
+      "archive_name": "15-xiaohongshu.zip",
+      "bytes": 6098457,
+      "sha256": "a5d76886cab35664938543232cdbccf5829160364bcbc9449055f634498573f4",
+      "parts": [
+        {
+          "bytes": 3686400,
+          "sha256": "e7fb5609d4ed58e8f4c89186473ecf4ee223968d68e4c952865969caac4b720d",
+          "blob_sha": "c0d4e84c64360835a931e1090a2a419b6859966d"
+        },
+        {
+          "bytes": 2412057,
+          "sha256": "c9f27cc4ff1d1c304faf32a106e88892336e17a67ecc32ff6c46320a48b34992",
+          "blob_sha": "f377706148ea9b6720b45f0264afd2b2cddca759"
+        }
+      ],
+      "files": [
+        {
+          "path": "四账号图文预览.html",
+          "bytes": 19360,
+          "sha256": "d2fe26e2a43f6c56badd216092d6c8ade4faea98aedee9696d45c26202cfb0f7"
+        },
+        {
+          "path": "四账号发布文案.txt",
+          "bytes": 5336,
+          "sha256": "aec8005b566ea199bdb4b180cc7adcc002a0109ab3a3ba1a7b473cf78c091c43"
+        },
+        {
+          "path": "01-geo-explainer/cover.png",
+          "bytes": 1499753,
+          "sha256": "ea6dfba1f63694f81df242eee88f02e9b7c3f6b8382b50e5990a637e3fc6ad80"
+        },
+        {
+          "path": "01-geo-explainer/发布文案.txt",
+          "bytes": 1204,
+          "sha256": "2cd713a31d9d86c4fad7a4ce1b05a9753bd5d390407d6cfacab440ee0fe2e7b2"
+        },
+        {
+          "path": "02-brand-operator/cover.png",
+          "bytes": 1505119,
+          "sha256": "5a8d1be725110109e973eb9b0861a761a7dce7f42f102c30e0bc918e05ccf680"
+        },
+        {
+          "path": "02-brand-operator/发布文案.txt",
+          "bytes": 1301,
+          "sha256": "33e2a3540c61051fe48b7372849775e5406ce1fe1bf3a6f45a9461e2d15564e7"
+        },
+        {
+          "path": "03-ai-test/cover.png",
+          "bytes": 1557363,
+          "sha256": "de80e45a508ee7a4ac80f547022c349fb0f15efffd58d79743eace855cd1ab2e"
+        },
+        {
+          "path": "03-ai-test/发布文案.txt",
+          "bytes": 1202,
+          "sha256": "8c6121c72577f54395356a7e23483e3bbaaf1dd3bd8cb24b3c69cece6765e0f5"
+        },
+        {
+          "path": "04-marketing-observer/cover.png",
+          "bytes": 2131552,
+          "sha256": "651d450787f5229b95c6ccbe19c59705ad1af5e15f4051c6879535241501ac3a"
+        },
+        {
+          "path": "04-marketing-observer/发布文案.txt",
+          "bytes": 1314,
+          "sha256": "42857d68e7ae42ce536725b99678c820720364deea9320497dfee5a4a8aa2371"
+        }
+      ]
+    }
+  ]
+}
