@@ -1,0 +1,42 @@
+name: 第15–20组紧剪与真实引用图修订交付
+run-name: 20支紧剪视频 · 人物镜像与原文截图 · 私有Release
+
+on:
+  push:
+    branches: [codex/tight-citations-20261020]
+    paths:
+      - deliveries/tight-citations-20261020.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tight-citations-20261020
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/tight-citations-20261020'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install video verification tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Restore, verify all files, decode twenty videos, then publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/deliver_tight_citations.py \
+            --manifest deliveries/tight-citations-20261020.json \
+            --output-dir outputs/tight-citations-verified
+          printf '%s\n' '[下载20支紧剪视频及引用资料](https://github.com/shen25308/geo-video-making/releases/tag/tight-citations-20261020)' >> "$GITHUB_STEP_SUMMARY"

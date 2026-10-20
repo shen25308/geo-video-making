@@ -12,7 +12,7 @@ folder = a.folder.resolve()
 report = json.loads((folder / "report.json").read_text(encoding="utf-8"))
 if report.get("status") != "completed":
     p.error("制作尚未成功，不能打包为成品")
-target = folder.with_suffix(".zip")
+target = folder.with_name(folder.name + ".zip")
 with ZipFile(target, "x", compression=ZIP_DEFLATED, compresslevel=1) as archive:
     for file in sorted(folder.iterdir()):
         if file.is_file() and file.suffix in {".mp4", ".srt", ".json", ".txt"}:

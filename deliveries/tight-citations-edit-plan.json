@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "timebase": "seconds in each existing X.1.mp4; do not apply directly to speed variants",
+  "residual_pause_seconds": 0.12,
+  "validation_status": "candidate edits supported by decoded audio silence detection, stored captions, and local ASR; not manually listened at joins",
+  "groups": [
+    {
+      "group": 15,
+      "source": "/workspace/video-review-15-20/15.1.mp4",
+      "original_duration": 29.966,
+      "keep_intervals": [
+        [
+          1.95,
+          15.46
+        ],
+        [
+          20.84,
+          27.911167
+        ],
+        [
+          28.039312,
+          29.9
+        ]
+      ],
+      "delete_intervals": [
+        {
+          "start": 0,
+          "end": 1.95,
+          "reason": "删除泛开场；从当AI不清楚一个公司的具体资料切入",
+          "type": "semantic"
+        },
+        {
+          "start": 15.46,
+          "end": 20.84,
+          "reason": "整句删除Terra模型/8%/Name Hijack；连接负面描述→可以做一个小实验",
+          "type": "semantic"
+        },
+        {
+          "start": 27.911167,
+          "end": 28.039312,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            27.851167,
+            28.099312
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 29.9,
+          "end": 29.966,
+          "reason": "尾部余量",
+          "type": "semantic"
+        }
+      ],
+      "estimated_output_duration_before_any_speed_change": 22.442,
+      "reduction_percent": 25.1,
+      "join_audio_review_required": true,
+      "preserved_qualifier": "当AI不清楚一个公司的具体资料是什么的时候",
+      "extra_note": "完整删除统计/名称段避免残句，不在原声中残留Name Hijack；负面语义图仍对应保留内容。"
+    },
+    {
+      "group": 16,
+      "source": "/workspace/video-review-15-20/16.1.mp4",
+      "original_duration": 27.5,
+      "keep_intervals": [
+        [
+          1.06,
+          3.190521
+        ],
+        [
+          3.518646,
+          6.620937
+        ],
+        [
+          7.143,
+          13.245792
+        ],
+        [
+          14.064458,
+          17.754562
+        ],
+        [
+          18.024167,
+          22.660875
+        ],
+        [
+          22.830708,
+          24.74
+        ]
+      ],
+      "delete_intervals": [
+        {
+          "start": 0,
+          "end": 1.06,
+          "reason": "删除很多人都不知道；保留其实ChatGPT及后续说明",
+          "type": "semantic"
+        },
+        {
+          "start": 3.190521,
+          "end": 3.518646,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            3.130521,
+            3.578646
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 6.620937,
+          "end": 7.143,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            6.560937,
+            7.203
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 13.245792,
+          "end": 14.064458,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            13.185792,
+            14.124458
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 17.754562,
+          "end": 18.024167,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            17.694562,
+            18.084167
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 22.660875,
+          "end": 22.830708,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            22.600875,
+            22.890708
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 24.74,
+          "end": 27.5,
+          "reason": "删结尾快去你的robots.txt里面试试",
+          "type": "semantic"
+        }
+      ],
+      "estimated_output_duration_before_any_speed_change": 21.572,
+      "reduction_percent": 21.6,
+      "join_audio_review_required": true,
+      "transcript_reference": "transcript16.srt is raw ASR only; English names have recognition errors; do not use to replace burned subtitles",
+      "content_note": "未做句内剪词。“在用户问问题的时候”仍保留在口播，若要事实修订应另听审10.46–11.56秒，不直接按ASR切。"
+    },
+    {
+      "group": 17,
+      "source": "/workspace/video-review-15-20/17.1.mp4",
+      "original_duration": 34.0,
+      "keep_intervals": [
+        [
+          3.145,
+          7.465958
+        ],
+        [
+          7.799708,
+          12.957708
+        ],
+        [
+          13.399187,
+          20.326292
+        ],
+        [
+          20.754187,
+          26.78
+        ],
+        [
+          28.79,
+          32.6
+        ]
+      ],
+      "delete_intervals": [
+        {
+          "start": 0,
+          "end": 3.145,
+          "reason": "删今天教你一个10秒就能发现的网站技术问题；从首先打开你的官网开始",
+          "type": "semantic"
+        },
+        {
+          "start": 7.465958,
+          "end": 7.799708,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            7.405958,
+            7.859708
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 12.957708,
+          "end": 13.399187,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            12.897708,
+            13.459187
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 20.326292,
+          "end": 20.754187,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            20.266292,
+            20.814187
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 26.78,
+          "end": 28.79,
+          "reason": "删就在服务器端就做好渲染的重复解释；保留此前初始HTML和后续只是初筛",
+          "type": "semantic"
+        },
+        {
+          "start": 32.6,
+          "end": 34.0,
+          "reason": "删打开你的网站看下吧及尾部",
+          "type": "semantic"
+        }
+      ],
+      "estimated_output_duration_before_any_speed_change": 26.242,
+      "reduction_percent": 22.8,
+      "join_audio_review_required": true,
+      "preserved_qualifier": "但这一步只是初筛，更重要的是靠Search Console去看实际渲染效果"
+    },
+    {
+      "group": 19,
+      "source": "/workspace/video-review-15-20/19.1.mp4",
+      "original_duration": 49.533,
+      "keep_intervals": [
+        [
+          4.33,
+          8.696938
+        ],
+        [
+          9.261729,
+          13.357042
+        ],
+        [
+          13.723479,
+          17.035479
+        ],
+        [
+          17.572229,
+          21.242125
+        ],
+        [
+          21.648271,
+          22.901083
+        ],
+        [
+          23.295271,
+          29.344208
+        ],
+        [
+          29.78075,
+          32.528583
+        ],
+        [
+          33.157062,
+          38.87
+        ],
+        [
+          39.74,
+          43.238958
+        ],
+        [
+          43.741875,
+          47.75
+        ]
+      ],
+      "delete_intervals": [
+        {
+          "start": 0,
+          "end": 4.33,
+          "reason": "删泛招呼、错误11月13日日期及我觉得非常值得研究；从以前做GEO的对比开始",
+          "type": "semantic"
+        },
+        {
+          "start": 8.696938,
+          "end": 9.261729,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            8.636938,
+            9.321729
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 13.357042,
+          "end": 13.723479,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            13.297042,
+            13.783479
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 17.035479,
+          "end": 17.572229,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            16.975479,
+            17.632229
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 21.242125,
+          "end": 21.648271,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            21.182125,
+            21.708271
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 22.901083,
+          "end": 23.295271,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            22.841083,
+            23.355271
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 29.344208,
+          "end": 29.78075,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            29.284208,
+            29.84075
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 32.528583,
+          "end": 33.157062,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            32.468583,
+            33.217062
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 38.87,
+          "end": 39.74,
+          "reason": "删就是查询的重复翻译；保留Queries与后续这样就可以找到",
+          "type": "semantic"
+        },
+        {
+          "start": 43.238958,
+          "end": 43.741875,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            43.178958,
+            43.801875
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 47.75,
+          "end": 49.533,
+          "reason": "删GEO有问题的推广结尾与尾部",
+          "type": "semantic"
+        }
+      ],
+      "estimated_output_duration_before_any_speed_change": 38.714,
+      "reduction_percent": 21.8,
+      "join_audio_review_required": true,
+      "extra_note": "保留以前整理prompt再测试的对比，避免从但是突兀开场；已删含错误日期的句子。"
+    },
+    {
+      "group": 20,
+      "source": "/workspace/video-review-15-20/20.1.mp4",
+      "original_duration": 22.233,
+      "keep_intervals": [
+        [
+          3.29,
+          7.321875
+        ],
+        [
+          8.140958,
+          10.224813
+        ],
+        [
+          10.862979,
+          14.0685
+        ],
+        [
+          14.605167,
+          22.13
+        ]
+      ],
+      "delete_intervals": [
+        {
+          "start": 0,
+          "end": 3.29,
+          "reason": "删今天教你一个很小但却很重要的GEO技术细节；从很多网站的导航按钮开始",
+          "type": "semantic"
+        },
+        {
+          "start": 7.321875,
+          "end": 8.140958,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            7.261875,
+            8.200958
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 10.224813,
+          "end": 10.862979,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            10.164813,
+            10.922979
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 14.0685,
+          "end": 14.605167,
+          "reason": "缩短测得停顿，前后各保留60ms（合计120ms）",
+          "type": "pause",
+          "detected_silence": [
+            14.0085,
+            14.665167
+          ],
+          "threshold_db": -42
+        },
+        {
+          "start": 22.13,
+          "end": 22.233,
+          "reason": "保留末词后的0.1秒，删除尾部",
+          "type": "semantic"
+        }
+      ],
+      "estimated_output_duration_before_any_speed_change": 16.846,
+      "reduction_percent": 24.2,
+      "join_audio_review_required": true
+    }
+  ]
+}
