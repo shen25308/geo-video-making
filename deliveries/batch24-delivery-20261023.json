@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "repository": "shen25308/geo-video-making",
+  "delivery_id": "batch24-delivery-20261023",
+  "groups": [
+    24
+  ],
+  "raw_sources_included": false,
+  "archives": [
+    {
+      "archive_name": "24.zip",
+      "bytes": 47303221,
+      "sha256": "d6e7102d8d2ac6e1de50289b5e8a25a558cd2e20d0544c067adfd5c8a5b11058",
+      "files": [
+        {
+          "path": "24.1.mp4",
+          "bytes": 11429533,
+          "sha256": "400d77a383b703d256a0374fe35497304ff738aff01ebda5ef831953c9398721",
+          "video": {
+            "width": 720,
+            "height": 1280,
+            "duration": 32.512,
+            "mirror": false,
+            "speed": 1
+          }
+        },
+        {
+          "path": "24.2.mp4",
+          "bytes": 12089654,
+          "sha256": "668830d2433ac467fb8afc51af0165bcd9961084ab2ae02768f5200057f1c77c",
+          "video": {
+            "width": 720,
+            "height": 1280,
+            "duration": 36.931778,
+            "mirror": true,
+            "speed": 0.88
+          }
+        },
+        {
+          "path": "24.3.mp4",
+          "bytes": 11892447,
+          "sha256": "d9e55a7c2658510b6623364c8d601ef0d769ff08a15fab093b11dfc303fcc1e4",
+          "video": {
+            "width": 720,
+            "height": 1280,
+            "duration": 34.946189,
+            "mirror": true,
+            "speed": 0.93
+          }
+        },
+        {
+          "path": "24.4.mp4",
+          "bytes": 11891117,
+          "sha256": "b749f26f33c6d322065af0be87ab03af0b65c3d162300ec41f5f814efe7fa69c",
+          "video": {
+            "width": 720,
+            "height": 1280,
+            "duration": 33.854133,
+            "mirror": true,
+            "speed": 0.96
+          }
+        }
+      ],
+      "parts": [
+        {
+          "bytes": 737280,
+          "sha256": "e2e485dfcc2d748cf0e030c89b62596ee6c98fe538357f04b0b88ad9ea42625d",
+          "blob_sha": "abb559a1e6daa73a208b465416a4c58b2ac05e9e"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "b40c4238c092784dfcd27cfe30f5fb3ead37b0d906cfc5d4b057ec9487862a84",
+          "blob_sha": "55f49e7b4e223c397eea95a21b988afdff305cd6"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "15a3bea30a6cc1c0afc1769d322af42448bfd8f3c540482072c9e687dfd22e04",
+          "blob_sha": "acbf1bcdd8d91139b86e61302ffb52b22d5e2936"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "dcc346d2dd5beae3af2ab96c2d35e34f58ff0f40b5904fe9e287f7fb351aeb20",
+          "blob_sha": "51dee4eb0368f4437ad919523bea9602cb0b8f1f"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "ebea7df3740344b94e8e9943222cdd431985c6ee27e34c3fb2eb7970ca38d255",
+          "blob_sha": "2abcf208a8071ab5a4bb63726902ba8ea8204101"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "efd3e3fa3c85f9c517b8bdaaab126cb3a88074aabfed290482baca0693e3d852",
+          "blob_sha": "c2dad9dc1294931393d3230125e40dc0029cbce5"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "bc869931952f24edd1a8a37ef8ff75d5ff55477efc68456f16e9957ec00db941",
+          "blob_sha": "c686821169d0c6a2a799c81c9eadddea5b2e5f22"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "247b10d744797ce0153b6662ce01998b88fd9d0954778f011acf6258214181cd",
+          "blob_sha": "297b44208d316b088f78f28f3541c4ff61a6ef69"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "70fde6474ef1223fe08e881b6c5b753d05152ae0532929e8bf2f1d4ce2a446bf",
+          "blob_sha": "34d2e6f799eabdb71ae43c525a58854e05dcc663"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "8b57485ee6efe70d16b6e31c7d5f6171d97d147abe9be661f8bbb47a371de0d6",
+          "blob_sha": "6834ebee62b1b5bdf63e5c558ade0c291d0daf8a"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "c72ce4ed2126c0a84afa52cb70b6959ff7897d89179cdc1023d3e9fc51a060d5",
+          "blob_sha": "91b5ee23fd0a28afbbabd53fef368c33e1beeb46"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "c6d9cc01282fc6061828c257cd1b52da945a0df4b09dab773fce5239f0466df7",
+          "blob_sha": "9c3582676c23ed37f126b221bbcd985de1a01251"
+        },
+        {
+          "bytes": 428597,
+          "sha256": "df2347a74428364a7ed21cbb6309716fcf2255537c11fd8bb3de75fbef1e7829",
+          "blob_sha": "983d2e9b34ac6aa87fd3b84b3808632c0fd107e1"
+        }
+      ]
+    },
+    {
+      "archive_name": "24-carousel.zip",
+      "bytes": 3381373,
+      "sha256": "1ade29aab7e48ac65041f4c0f2b92518b1a1aadb9ff8fa0d2fc6d98b8db6b56d",
+      "files": [
+        {
+          "path": "01-封面.png",
+          "bytes": 928175,
+          "sha256": "6dd8bd2a9189d311708223833d718aeacacc8b78b666a377619b75665659d763"
+        },
+        {
+          "path": "02.png",
+          "bytes": 216766,
+          "sha256": "79c78b72df5a313306dcb5a77689124ca80249e08eca3fe498937cafffa0ff6f"
+        },
+        {
+          "path": "03.png",
+          "bytes": 258150,
+          "sha256": "20a79cfb1bde2f95abfadd1da57c8dd55f92585c8d0ca4cc548feca684dbe331"
+        },
+        {
+          "path": "04.png",
+          "bytes": 212906,
+          "sha256": "fc838cb838e003ea6c729e15a3517beafb136de67fae3951606e28a221158852"
+        },
+        {
+          "path": "05.png",
+          "bytes": 199375,
+          "sha256": "4e3d9b3b5186d373d2f500245ab62a60986e769089c7ac5912332b079c638aa7"
+        },
+        {
+          "path": "06.png",
+          "bytes": 199778,
+          "sha256": "823f04463a687af7513ffee1d2b7a9cfbc99c7229c673d7850069c4491a24f3d"
+        },
+        {
+          "path": "07.png",
+          "bytes": 262727,
+          "sha256": "e595c0b52febc6a4204e79e3dafb93ad94b4237838f29b1574702d2576b9d57a"
+        },
+        {
+          "path": "08.png",
+          "bytes": 211505,
+          "sha256": "f9e2ec265ff71995a23f18cf498763b216054d2862487ff999cb3bfb0e517fa1"
+        },
+        {
+          "path": "09.png",
+          "bytes": 204980,
+          "sha256": "99bf60e690107506e60559d7c61e387d3e58458922db3e42abe0f60f2c348c3c"
+        },
+        {
+          "path": "10.png",
+          "bytes": 263413,
+          "sha256": "9272c88150c06823b987a18552757195e2a3ba80a56c8e63ce8389063e9abcaa"
+        },
+        {
+          "path": "11.png",
+          "bytes": 182043,
+          "sha256": "9360e4922223f1b89a3506cf4765bea09f86905ebd57cc92a10713b5cd438fe7"
+        },
+        {
+          "path": "交付清单.json",
+          "bytes": 10792,
+          "sha256": "f48452cb42ce56aeed56cb4c481802aa987690037e9b94b688e90d79a835e8dc"
+        },
+        {
+          "path": "全套预览.jpg",
+          "bytes": 443017,
+          "sha256": "a7c54e68072e4b99c88873fa07b3708598963192d5ec59c268fecf4fdd7f4263"
+        },
+        {
+          "path": "来源.md",
+          "bytes": 1581,
+          "sha256": "5c682b6ddf44e5cb6034be2fabc24319cf84f3b1edb54f733907e55cebc7afaa"
+        },
+        {
+          "path": "标题.txt",
+          "bytes": 104,
+          "sha256": "d76653aa069b862479f4aaf05e0024f48f23981edb268cad7c6e1b01a27241e7"
+        },
+        {
+          "path": "正文.txt",
+          "bytes": 914,
+          "sha256": "9a87621a882420e15a3aaf8eaa458b0ec310985a468ea6ea0a746d64409128bc"
+        },
+        {
+          "path": "置顶评论.txt",
+          "bytes": 431,
+          "sha256": "10bf40400b3e1747ae24eb5dc05e816ce72c7c15d29588aee5add8d6cbd6a0d6"
+        }
+      ],
+      "parts": [
+        {
+          "bytes": 3381373,
+          "sha256": "1ade29aab7e48ac65041f4c0f2b92518b1a1aadb9ff8fa0d2fc6d98b8db6b56d",
+          "blob_sha": "fac9deec52184eccb89119c5fe1b0876e127691d"
+        }
+      ]
+    }
+  ],
+  "release_notes": {
+    "24.zip": "第24组四版完整视频。原素材约42.9秒，原速紧剪至32.5秒，删去重复、赘词和停顿，修正字幕断行及一处剪口残留字尾。\n\n唯一附件24.zip根目录只包含24.1.mp4至24.4.mp4：原背景1.00倍、办公室0.88倍、书房0.93倍、绿植0.96倍。后三版镜像人物，字幕保持正向，保留原声。\n\n300／600／82%按用户要求不另加citation；四五倍保留为有前提的推测。四版完整解码与音画时长检查通过，字幕和人物画面已抽查，未宣称连续人工播放验收。\n\n[11页图文及配套文案](https://github.com/shen25308/geo-video-making/releases/tag/batch24-delivery-20261023-carousel)",
+    "24-carousel.zip": "第24组图文：11张1440×1920 PNG，附3个标题、正文、置顶评论、来源说明及全套预览。\n\n依据同批原口播，300／600／82%按用户要求不另加citation；四五倍保留条件推测。封面人物来自用户原视频，其余为原创解释图，没有冒充外部研究截图。\n\n图文技术检查零错误；已查看全套预览和部分原尺寸页面，风格建议保留在交付记录，不将技术通过视为用户视觉批准。未向社交平台发布。\n\n[下载四版视频24.zip](https://github.com/shen25308/geo-video-making/releases/tag/batch24-delivery-20261023-videos)"
+  }
+}

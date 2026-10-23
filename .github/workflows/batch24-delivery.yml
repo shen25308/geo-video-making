@@ -1,0 +1,35 @@
+name: 第24组四版视频与图文交付
+run-name: 第24组 · 紧剪视频与11页图文 · 校验并发布
+on:
+  push:
+    branches: [codex/batch24-delivery-20261023]
+    paths:
+      - deliveries/batch24-delivery-20261023.json
+permissions:
+  contents: read
+concurrency:
+  group: batch24-delivery-20261023
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/batch24-delivery-20261023'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install verification tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Verify delivered archives and publish private Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/deliver_batch24.py --manifest deliveries/batch24-delivery-20261023.json --output-dir outputs/batch24-verified
