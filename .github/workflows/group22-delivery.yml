@@ -1,0 +1,42 @@
+name: 第22组四版视频与图文交付
+run-name: 第22组 · 紧剪成片与真实引用 · GitHub Releases
+
+on:
+  push:
+    branches: [codex/group22-first40-20261023]
+    paths:
+      - deliveries/group22-first40-20261023.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: group22-first40-20261023
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/group22-first40-20261023'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install video verification tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Verify both archives and publish two private Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/deliver_group22.py \
+            --manifest deliveries/group22-first40-20261023.json \
+            --output-dir outputs/group22-verified
+          printf '%s\n' '[下载四版视频](https://github.com/shen25308/geo-video-making/releases/tag/group22-first40-20261023-videos)' '[下载11张图文、文案和引用资料](https://github.com/shen25308/geo-video-making/releases/tag/group22-first40-20261023-carousel)' >> "$GITHUB_STEP_SUMMARY"

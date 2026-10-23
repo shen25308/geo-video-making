@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "repository": "shen25308/geo-video-making",
+  "delivery_id": "group22-first40-20261023",
+  "groups": [
+    22
+  ],
+  "raw_sources_included": false,
+  "archives": [
+    {
+      "archive_name": "22.zip",
+      "bytes": 32780526,
+      "sha256": "3d688ec35fccdd188f60d64717dc822290de36d84fca8f47d889f0ff071657be",
+      "files": [
+        {
+          "path": "22.1.mp4",
+          "bytes": 8034609,
+          "sha256": "32b2f9c8b03b035c01fe4cdc4196570659e686ba05334a7c4e13db66d8dd6872",
+          "video": {
+            "width": 720,
+            "height": 1280,
+            "duration": 26.366667,
+            "mirror": false,
+            "speed": 1.0
+          }
+        },
+        {
+          "path": "22.2.mp4",
+          "bytes": 8356415,
+          "sha256": "2ce0408a31c3f4b21312c427d528d0cc9e2161492ab645b64e112a79c06bf34c",
+          "video": {
+            "width": 720,
+            "height": 1280,
+            "duration": 29.943218,
+            "mirror": true,
+            "speed": 0.88
+          }
+        },
+        {
+          "path": "22.3.mp4",
+          "bytes": 8113655,
+          "sha256": "6b432e84ef8bf83a13834f060d37ea8d0f6c130320f01f1600ca2d6c3614911a",
+          "video": {
+            "width": 720,
+            "height": 1280,
+            "duration": 28.334328,
+            "mirror": true,
+            "speed": 0.93
+          }
+        },
+        {
+          "path": "22.4.mp4",
+          "bytes": 8275377,
+          "sha256": "bf9bc3fc487268d422f6875e1ca55afba2a60f69bf0176b481df5b0e248be32f",
+          "video": {
+            "width": 720,
+            "height": 1280,
+            "duration": 27.465278,
+            "mirror": true,
+            "speed": 0.96
+          }
+        }
+      ],
+      "parts": [
+        {
+          "bytes": 4194304,
+          "sha256": "67e2536b72322c80377002ca970a11ba524acf7fd68416537fd6744343bf130c",
+          "blob_sha": "9345d5d25fb0b21a3445fb329ce55bc7cb472dbf"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "49211e93314fb3543a09d978c656869848915e530bbec57d24c51fb78c9c375d",
+          "blob_sha": "dae90846151dd79081784f37faa7ecd820b47520"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "4267021ddc5a6fc4e82dbb0a6cd249fa83975db64314b4a0958d6e08ecabc0cd",
+          "blob_sha": "0dfd9fd804a3e29c3677cfd3a5b019c16134e86f"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "f7177453ac582e0292711251c878fd829b40db9dea7f78f01926755acba82c09",
+          "blob_sha": "c174672a72af1bda5aa3bf3e9d67b7dedbc28341"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "59c5da2c2ddc57d76b3dc9f31a8366a9a35d8d36bdf93fd9ac5eae2f467582d4",
+          "blob_sha": "4a3582e43bb28da864accf736ed6b4e689fb87cc"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "845b37375a8c8cd67d15f60755d39d0274ac5e2412206b4fa8bab2d09283603e",
+          "blob_sha": "e4218e5d14fb0437d49e863a4d17072953651604"
+        },
+        {
+          "bytes": 4194304,
+          "sha256": "d3907e336ba66c6037267b708e14b178b2181d000b52fd3af0a0579452eab4d9",
+          "blob_sha": "e13b61536b1e05a851b0694151933836ca788dc0"
+        },
+        {
+          "bytes": 3420398,
+          "sha256": "2663b2f3d624f94598a2a1905642688987332ccb903759f37a8a2616d8c84327",
+          "blob_sha": "eb383f3b79eb67d108e2fbc0f96ea2d2b7fbcd53"
+        }
+      ]
+    },
+    {
+      "archive_name": "22-carousel.zip",
+      "bytes": 2910825,
+      "sha256": "8fc993ed721ae4467b1d7318d623b6d1419fa9b5bc8b486eaeed35fffa69ef96",
+      "files": [
+        {
+          "path": "01-封面.png",
+          "bytes": 161895,
+          "sha256": "1410635fd2b1e011d98117db82115901e310c3c607d9aa7517dc5682e4904004"
+        },
+        {
+          "path": "02.png",
+          "bytes": 233673,
+          "sha256": "6d9ad5d197a94b28fbc0552d324a002b6764e537d3f8257a7ebde93efc0c58f4"
+        },
+        {
+          "path": "03.png",
+          "bytes": 483404,
+          "sha256": "1ffea499075704ac29e56bbb167cbdc502b7a1a64c418811299dffb9f826a0ac"
+        },
+        {
+          "path": "04.png",
+          "bytes": 223686,
+          "sha256": "ac86504bbe77c774b60e441a8f89badbb221c8caea337da8233bf7daa3799f6a"
+        },
+        {
+          "path": "05.png",
+          "bytes": 204520,
+          "sha256": "baeff347b3bbcd77c996f35595524a40c4ac6fbd88755e19a225724aa476385b"
+        },
+        {
+          "path": "06.png",
+          "bytes": 222971,
+          "sha256": "50825e5067d83b22fd911c9b77bd069095dedf14c748b2383382a9f67563b718"
+        },
+        {
+          "path": "07.png",
+          "bytes": 236564,
+          "sha256": "a6dbc65e30b20a2b9e31de84e94981e510ca7042ecc21595250647a54c3fd51a"
+        },
+        {
+          "path": "08.png",
+          "bytes": 189341,
+          "sha256": "cd7ea47d9460b3f7c179a52ab2db54944dc78db216f0454d5f95a82ee8da2fe2"
+        },
+        {
+          "path": "09.png",
+          "bytes": 203225,
+          "sha256": "23ee136ef3a86c833434e3535ee9bd3e129b7659be55265187391e70bef0afcf"
+        },
+        {
+          "path": "10.png",
+          "bytes": 148005,
+          "sha256": "c1cdbe1daa1c21aa243331c032b6cb7323f5eff5bf5c69495a7190c55cae2fb0"
+        },
+        {
+          "path": "11.png",
+          "bytes": 192390,
+          "sha256": "f4363aaf8acb8cc618fc9f7f5d98b549c684556668142111974a870c9857af42"
+        },
+        {
+          "path": "交付清单.json",
+          "bytes": 11078,
+          "sha256": "771b56096afb55182c570e76f0d144ca62de2ad8ed85be1f9df782580e2f22c0"
+        },
+        {
+          "path": "交付说明.txt",
+          "bytes": 364,
+          "sha256": "a59ce39e7ffd5a1d7ed05d2498a3a3076fc2d89e87744ead9f5edb4551058c28"
+        },
+        {
+          "path": "全套预览.jpg",
+          "bytes": 491157,
+          "sha256": "fc33860baa4972c4f9028c674e0ad59bdb03b85d6dd9add644dafe84b5d76ce2"
+        },
+        {
+          "path": "引用资料/check-final.json",
+          "bytes": 1758,
+          "sha256": "09f8771023b626aa57deeed5a80e3c6d23d9b22d87c992d3ad78b2c734172ae9"
+        },
+        {
+          "path": "引用资料/citation-provenance.json",
+          "bytes": 3846,
+          "sha256": "bd6cd46fb5d0feae77bdbcec7d67e892fd48a22383b0934170873ef1c8fecd5b"
+        },
+        {
+          "path": "引用资料/peec-50-tokens.png",
+          "bytes": 71059,
+          "sha256": "bdb483f05b5ff9727d4181e8966806b7eeae53a25562fce7c76b1267376d89c6"
+        },
+        {
+          "path": "引用资料/peec-article-title.png",
+          "bytes": 77720,
+          "sha256": "b2a3d5429ad9b9ac9ba3b638399c5e66f57ad180b3823bf13aefb514fd87a224"
+        },
+        {
+          "path": "引用资料/quality-report.json",
+          "bytes": 965,
+          "sha256": "b194843ba035adf2b51b02f3d88383c58e7d16de3b65763d4c2a10124335129a"
+        },
+        {
+          "path": "引用资料/事实表.md",
+          "bytes": 2148,
+          "sha256": "f913188f9772639ee97919b0077095b5deed0502bd0836edac064e34efe1ce31"
+        },
+        {
+          "path": "引用资料/素材清单.json",
+          "bytes": 3572,
+          "sha256": "c55b55fd94b937552b39bda1a4ddc1a916492dc3a6ccfc246f0ae114ae347fbe"
+        },
+        {
+          "path": "来源.md",
+          "bytes": 2442,
+          "sha256": "883108a219a4771a42177035bcc11c21e70d5cceb43dab875d7a5ea601f3b982"
+        },
+        {
+          "path": "标题.txt",
+          "bytes": 95,
+          "sha256": "c87bb2b2ac073e83f78da8c0c8e55ab807c11ba5bcb73da3dbc4a09d3bb71283"
+        },
+        {
+          "path": "正文.txt",
+          "bytes": 1073,
+          "sha256": "a70825c508000f73f7ff737e3d04e68f87bdc4d1444d3ed521205af3ac1848a4"
+        },
+        {
+          "path": "置顶评论.txt",
+          "bytes": 1172,
+          "sha256": "a3d1a1a211904fe98b35ff6a415b37e3bc5e5df13404e0d5272ce5fccf6dbba0"
+        }
+      ],
+      "parts": [
+        {
+          "bytes": 2910825,
+          "sha256": "8fc993ed721ae4467b1d7318d623b6d1419fa9b5bc8b486eaeed35fffa69ef96",
+          "blob_sha": "fa48d6c6808ebd6f1cf20262a9192ae8d065da7f"
+        }
+      ]
+    }
+  ],
+  "release_notes": {
+    "22.zip": "第22组最终成片：从45.7秒素材紧剪至原速约26.3秒。已补入用户提供的Peec原文标题及50 token段落，并注明美国购物检索样本范围。\n\n唯一附件22.zip根目录仅包含22.1.mp4至22.4.mp4：原景1.00倍、办公室0.88倍、书房0.93倍、绿植0.96倍；2–4版人物镜像，原声保留。四片完整解码通过，引用前后及中点画面已检查，引用叠加未改变音轨。\n\n[下载11张图文、文案与引用资料](https://github.com/shen25308/geo-video-making/releases/tag/group22-first40-20261023-carousel)\n\n出处：https://peec.ai/blog/chatgpt-shopping-optimization-in-2026-us-vs.-europe",
+    "22-carousel.zip": "第22组最终图文：11张1440×1920图片，3个标题选项、正文、置顶评论和来源记录。第3页已补入用户提供的Peec标题/作者/日期及50 token原文截图。使用相关截图2张，其余9张未采用。\n\n图文技术检查零错误；引用页已逐图检查。35条风格建议保留在引用资料的检查报告中，不作为事实或视觉通过的替代依据。\n\n[下载四版视频22.zip](https://github.com/shen25308/geo-video-making/releases/tag/group22-first40-20261023-videos)\n\n引用来源：\n- https://peec.ai/blog/chatgpt-shopping-optimization-in-2026-us-vs.-europe\n- https://help.openai.com/en/articles/4936856-understanding-and-counting-tokens"
+  }
+}
