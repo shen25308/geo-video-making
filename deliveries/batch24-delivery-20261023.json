@@ -232,5 +232,10 @@
   "release_notes": {
     "24.zip": "第24组四版完整视频。原素材约42.9秒，原速紧剪至32.5秒，删去重复、赘词和停顿，修正字幕断行及一处剪口残留字尾。\n\n唯一附件24.zip根目录只包含24.1.mp4至24.4.mp4：原背景1.00倍、办公室0.88倍、书房0.93倍、绿植0.96倍。后三版镜像人物，字幕保持正向，保留原声。\n\n300／600／82%按用户要求不另加citation；四五倍保留为有前提的推测。四版完整解码与音画时长检查通过，字幕和人物画面已抽查，未宣称连续人工播放验收。\n\n[11页图文及配套文案](https://github.com/shen25308/geo-video-making/releases/tag/batch24-delivery-20261023-carousel)",
     "24-carousel.zip": "第24组图文：11张1440×1920 PNG，附3个标题、正文、置顶评论、来源说明及全套预览。\n\n依据同批原口播，300／600／82%按用户要求不另加citation；四五倍保留条件推测。封面人物来自用户原视频，其余为原创解释图，没有冒充外部研究截图。\n\n图文技术检查零错误；已查看全套预览和部分原尺寸页面，风格建议保留在交付记录，不将技术通过视为用户视觉批准。未向社交平台发布。\n\n[下载四版视频24.zip](https://github.com/shen25308/geo-video-making/releases/tag/batch24-delivery-20261023-videos)"
+  },
+  "verification_toolchain": {
+    "ffmpeg_download_url": "https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz",
+    "sha256": "002028f3e81128f0f8ac525092a8dd72b5e7491a787971836287c043cc316ea6",
+    "reason": "Avoid unrelated apt repository update delays; use runner tools when present"
   }
 }
