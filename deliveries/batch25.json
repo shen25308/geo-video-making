@@ -1,0 +1,263 @@
+{
+  "repository": "shen25308/geo-video-making",
+  "package": "batch25-delivery.zip",
+  "bytes": 30620476,
+  "sha256": "0e2a0f9624f0ce639c7c267916b47580aae90601e1d1da3eb135b44dd93622ee",
+  "assets": [
+    {
+      "name": "01-original.mp4",
+      "member": "25-视频与图文/视频/01-原背景/video.mp4",
+      "bytes": 6960146,
+      "sha256": "f1ab76cc18a010be4a400edee35fc1597773be144d517e2e442accc11c6929d3"
+    },
+    {
+      "name": "02-office.mp4",
+      "member": "25-视频与图文/视频/02-办公室/video.mp4",
+      "bytes": 6735498,
+      "sha256": "9daa4a27c1e4e196872e5aa14d5c35ed2bd09777707897d7a803a22e5a46bf9b"
+    },
+    {
+      "name": "03-study.mp4",
+      "member": "25-视频与图文/视频/03-书房/video.mp4",
+      "bytes": 6987734,
+      "sha256": "1a43dba69748b03ffd88e895eae15ec5367446658f7044d6a7d2ea629a6e82dc"
+    },
+    {
+      "name": "04-plants.mp4",
+      "member": "25-视频与图文/视频/04-绿植/video.mp4",
+      "bytes": 7209988,
+      "sha256": "7f028b58a1464c7308e8c0eb85d623241de1f4540951fc48521fdab838663242"
+    },
+    {
+      "name": "carousel-preview.jpg",
+      "member": "25-视频与图文/图文/全套预览.jpg",
+      "bytes": 385514,
+      "sha256": "040afd3a5068ea6682481f25904668471933581a5f137c93247553408b6af95b"
+    },
+    {
+      "name": "source-links.md",
+      "member": "25-视频与图文/图文/来源.md",
+      "bytes": 2883,
+      "sha256": "0279ca2d30c73813da60d01985b434ac417231c1f4801b669902f6df5cb53a86"
+    }
+  ],
+  "parts": [
+    {
+      "blob_sha": "d475353280ddc4e955d63816db8ee19452b447f0",
+      "bytes": 524288,
+      "sha256": "239d93af2138f69b45e2f39245e2caadd83fc7c842700361bcf6637922d3e52a"
+    },
+    {
+      "blob_sha": "3781cd7a1107eb720fe3f9c2d0ac1aa5b752a5cd",
+      "bytes": 737280,
+      "sha256": "789422d6d9b1880e40511af079c8ae56e3f7993c3b94d5f55590f4c0a8c8b1a4"
+    },
+    {
+      "blob_sha": "c49252d943fc0966f666b61a5c871ee9552ff109",
+      "bytes": 737280,
+      "sha256": "699151a64065725d84f3038281252965c66ebaaf407c52fc3f89411a21500ac6"
+    },
+    {
+      "blob_sha": "f35fa4d8f7088028cbff45b46663691dd53f7360",
+      "bytes": 737280,
+      "sha256": "94a34617688c2322a9fa61054bc02e346d0e51d5eaff365771b48df63e4a9823"
+    },
+    {
+      "blob_sha": "5b7d860f3198031a2b0d2a1321f828ea2b0b843f",
+      "bytes": 737280,
+      "sha256": "beaa0b169579db3fc922ef42035aeed97ac4aee32ad9d546e67161eb11e9e530"
+    },
+    {
+      "blob_sha": "ee130070b68bb371b7d3ae1e356be24e0b32aa60",
+      "bytes": 737280,
+      "sha256": "dc844187be5c05e6c1358329fc14b53505beda2bc93ae092964795a6b86adbbc"
+    },
+    {
+      "blob_sha": "3725c93ed093e65d82ce1291b40b33ddb7d357e2",
+      "bytes": 737280,
+      "sha256": "d809a728192c27fee21c7cf4b5250d47488283abb86db284e96e96698d3b8ffd"
+    },
+    {
+      "blob_sha": "bab3ee38b8dd7f23dfd946a5c5c0d077193f0702",
+      "bytes": 737280,
+      "sha256": "825efaeed6302da91869a9cfb511869ceb9503a7580147122e8085454cf789c5"
+    },
+    {
+      "blob_sha": "0fc11ad901131ef1d4a31ecd8f58e2656ae4f0d5",
+      "bytes": 737280,
+      "sha256": "cb153d637b73b43f35abcaac995ae5440254475510f83bfb17257896b54749d0"
+    },
+    {
+      "blob_sha": "703e054aae06b8c0191f767a521ba14022defc95",
+      "bytes": 737280,
+      "sha256": "883b4dc86cd6e07caaec1917637dd3fada107cfbb009d2d01dcfedbd121718db"
+    },
+    {
+      "blob_sha": "e5ef403bc004fac70bb9e805a3fed3e0560b1ae4",
+      "bytes": 737280,
+      "sha256": "a64b333e9559af21710ff0aab1cb605e148cb9acea2879ada69bd103f51edf05"
+    },
+    {
+      "blob_sha": "e1d0b5e76b760549368ab65cb80c1f3013fc1f56",
+      "bytes": 737280,
+      "sha256": "73097fc6b52fcfd06540077451949ba2b60772c8a8bc204802230118781f9ce8"
+    },
+    {
+      "blob_sha": "b3795157d7b948724407281c876e30317f20153b",
+      "bytes": 737280,
+      "sha256": "fb58ae6142fbd629a8f685892d8296e96e5e89fcd2e9381403423e2d086a213d"
+    },
+    {
+      "blob_sha": "d569013ed275c4833daf1e53dad8d42e5889ea2f",
+      "bytes": 737280,
+      "sha256": "ecf9777e6b6fbfa1437ebda24f203b9294c9acfe1959c444cbf42e53b13063bd"
+    },
+    {
+      "blob_sha": "b6e51006f075200fb8b3f7773fe0fb6343c2e0db",
+      "bytes": 737280,
+      "sha256": "d23ed50f5d6d0b42b3033e5d3c8e538ec5ef01eaa27a6fa887564b05081fed6c"
+    },
+    {
+      "blob_sha": "e0c9363ec74026878094cadf0c42d37b872bed7a",
+      "bytes": 737280,
+      "sha256": "588e0b235e024724d0f541783c125d3b65de389b1f9cbee4ba9e46cab0602ed8"
+    },
+    {
+      "blob_sha": "ecae50d1bb9f8646749f0e8902b138fc3e998cfe",
+      "bytes": 737280,
+      "sha256": "72a97177da39db2b29b6f8b31baec0b456db054e94ce0a0594bd71984a0076a4"
+    },
+    {
+      "blob_sha": "050d83e737291ea0908e09baf8a97f1cb2737ee3",
+      "bytes": 737280,
+      "sha256": "7d44883cf2460b1da6e7b0eef75f416badcc7df300cf80906b4493e857ca2f50"
+    },
+    {
+      "blob_sha": "833b9509b26a06e32e1e9987fe6d5c3f8b67e024",
+      "bytes": 737280,
+      "sha256": "5d1b7c0beaac98449f851cc28348582af55badc6a2fd75ed0c775735820d5a29"
+    },
+    {
+      "blob_sha": "2b6c2ad4cc30826cfe0f6b8acea0cbed178a87a7",
+      "bytes": 737280,
+      "sha256": "5746861fb1bb67b9896fc20a8b415c01d777871218c5ccc276fa20d8876f930d"
+    },
+    {
+      "blob_sha": "7efc20838c6aa169e7102d636aef145d3877ec7b",
+      "bytes": 737280,
+      "sha256": "deded6fcd28bd60fc649d807bad78ce6745a56217d463b666ac2f096cc03165c"
+    },
+    {
+      "blob_sha": "530fa6a40077732d6adb15662c4deba97a99c984",
+      "bytes": 737280,
+      "sha256": "f39cb4ba7c2c9b961f7353f40760dd793869f414c1f1b1c3933287556c304494"
+    },
+    {
+      "blob_sha": "34ff9032ff0e5ad33b71ea740c294350718134c1",
+      "bytes": 737280,
+      "sha256": "f1e167e145d187722427242fc81614720f5352677bf5a9d9a538a9e32f1dc7ec"
+    },
+    {
+      "blob_sha": "51190bdcffd8a28dbe07c4de8e1b3631c166abd3",
+      "bytes": 737280,
+      "sha256": "805baf0f06de593261d6ca3beb14ea3a2526cf7350299427f11e84a5b8758a24"
+    },
+    {
+      "blob_sha": "939db8876053fcb20c81ae7fee77ba704467cf2c",
+      "bytes": 737280,
+      "sha256": "b7c9d25b5278a640e9d47a5a197e557c7e70a5561aaacc512d50e0d543a61884"
+    },
+    {
+      "blob_sha": "2e5f4c5d3dcd7ffeddd406d1d48c48b9fb0cee34",
+      "bytes": 737280,
+      "sha256": "267c9a8c9f24fce94dbe4ca7a913d26a61d54d3c3541b18caeecb252b5ec136a"
+    },
+    {
+      "blob_sha": "564b35cdc7780ae44c9cecec3ecb8c1893f4daff",
+      "bytes": 737280,
+      "sha256": "78c981ee805b1630d97ecd9fb250892f611be68c218415d15719c6c3616b6b1b"
+    },
+    {
+      "blob_sha": "e801a71de92de90acbab9a52aa43c633ad90bb17",
+      "bytes": 737280,
+      "sha256": "274bf749033cba34a9ca125fe5691eda24d9620ac77bdddf0c96fe2a72ebecca"
+    },
+    {
+      "blob_sha": "5cca3458a7393912dbd9fd215cd36cc14bbfc7d8",
+      "bytes": 737280,
+      "sha256": "3fdea05359d3b978b3cb4bf8c56db475a626f3b3dcde918a895b7f5d092b0614"
+    },
+    {
+      "blob_sha": "25d3b4bd21e3d704a50b3330fa5284efec3edbbe",
+      "bytes": 737280,
+      "sha256": "d535103dbb13f4059c231fcaeb488a591d5e789ecedb77d6b471aa0095ed79e9"
+    },
+    {
+      "blob_sha": "12b6746e30bab486773bf2fab7d5b97e446b7590",
+      "bytes": 737280,
+      "sha256": "88e8936d081d768167d2f263a1ca5dbfde7cc573abfb31540cde643b2af564c3"
+    },
+    {
+      "blob_sha": "c8f0c42eec11d002a0de4b544b7f63b178a64e6c",
+      "bytes": 737280,
+      "sha256": "2eabf5f94844c07e3eb54ec9a50f314f4c5e224fefc5e20ec0fd143aae682b9c"
+    },
+    {
+      "blob_sha": "ac008b76372d6aa9b8d0af3651b0e8d8e8be8469",
+      "bytes": 737280,
+      "sha256": "0fb97c12eb2084683b3c47ea94850567d14efd5cc08db32d86e83ef549c510e9"
+    },
+    {
+      "blob_sha": "d24228d10f2a40a60b89e425ea99aa2d31bbb433",
+      "bytes": 737280,
+      "sha256": "394305f81cb26ea23da560fb0b7b4849ecc833dc31972bf0838cdd66b9744b56"
+    },
+    {
+      "blob_sha": "9d2cab2ed45e08573ce1eb1f8128467764a4fc95",
+      "bytes": 737280,
+      "sha256": "2ddc92c90b0ab1a3e777b6973015af3dcbf45b635dbc9e1569dbe8e6a56796b6"
+    },
+    {
+      "blob_sha": "5d266aabe9f16508b84fadaf4de580173707b235",
+      "bytes": 737280,
+      "sha256": "811fb567844dcf50ad0c47c199d48a98dae3843a6badb64ce9572cdbc0530974"
+    },
+    {
+      "blob_sha": "89e2c50d63aefc3945581654379f00fe40f1da37",
+      "bytes": 737280,
+      "sha256": "18926403dbb3b9e47239553b30a67bc4fe1d5c0a16f0ff5cdda1ddb39d2cb5a4"
+    },
+    {
+      "blob_sha": "e21677d11286978edab95f40eae55f1e30d3a0cd",
+      "bytes": 737280,
+      "sha256": "86a5bdfd53c1ccdbc083034b05e3f207476a2ac6b9a0f12675015efee0876918"
+    },
+    {
+      "blob_sha": "4e963ad203bf69293054ded2216d34a5455fad14",
+      "bytes": 737280,
+      "sha256": "51700949131cd17bb8bf84ff67cbf80b4a0eb2e07938f9fa29a83073f0730939"
+    },
+    {
+      "blob_sha": "2795f9993f9e8104c577c378731fdde01bc2693c",
+      "bytes": 737280,
+      "sha256": "5515a38b91a10fac89060032dbb69c546f57bde7717922ed1103c0064e7dcc45"
+    },
+    {
+      "blob_sha": "cbe2183a8836094db02d4635518d66c66886cd21",
+      "bytes": 737280,
+      "sha256": "7e7a371ec796a03d350c9b9836d39a5dcf980168effdd8f385920cfd80dab273"
+    },
+    {
+      "blob_sha": "1e713e7641d99ccf3919978b2078eb1ccba63e8f",
+      "bytes": 604988,
+      "sha256": "029baf3fd4ee8cbe564f48798bc2e790a5f6ff33e34d8ad145cafcf98e67cfbd"
+    }
+  ],
+  "raw_sources_included": false,
+  "release": {
+    "publish": true,
+    "tag": "batch25-20261022-r1",
+    "title": "25｜图片 alt 与 GEO：四版视频与 11 页图文",
+    "notes": "本次交付包含 4 个完整 MP4、11 页图文、字幕、发布文案及查证来源。\n\n原素材合计 42.9 秒，原速精剪版 21.0 秒；办公室、书房、绿植版本分别为 21.6、22.5、23.8 秒。压缩停顿、删除重复铺垫，保留所用片段原声。\n\n按用户要求不显示 citation；未核实的测试数字已删除。Google 与 W3C 的来源链接在 source-links.md 和完整包中。\n\n视频解码、字幕时间轴、图文技术检查和抽帧检查已完成；接缝未逐一人工试听。上传后下载附件核对 SHA-256，再发布此 Release。原始素材和工作编辑文件未上传。\n\n下载 batch25-delivery.zip 可获得全部成品；四个 MP4 也可单独下载。"
+  }
+}
