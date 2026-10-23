@@ -1,0 +1,122 @@
+{
+  "repository": "shen25308/geo-video-making",
+  "batch": "video-21-daci",
+  "bytes": 45025861,
+  "sha256": "f47ff0499b0efc8446710238b847550083492ac2a5b6235022045fbc8fcfbdfb",
+  "parts": [
+    {
+      "blob_sha": "b15b9743f653b7ceace2e28971fc7e4d759d8bab",
+      "bytes": 4194304,
+      "sha256": "72254bd0f9e3f76ef69314b81644a69307abcc9fa5812eb1ca83929efa57c897"
+    },
+    {
+      "blob_sha": "7491f99129aeaa834d50cd30a582d5f36b49b6f1",
+      "bytes": 4194304,
+      "sha256": "ea8ef28ca020bf1d22d9655eb905859fb8ea97cd1d7f69e9014affa140c2a3c5"
+    },
+    {
+      "blob_sha": "9e7f4b40fd30b4101473a4aef9d3555829a6d26d",
+      "bytes": 4194304,
+      "sha256": "6763ae55dbddeee35d5cf048a08ec805ccc5e8d9d338164252e7a6007f5d3a2c"
+    },
+    {
+      "blob_sha": "4a982b3684de4e22b438d0ae5f904cfbc7f71926",
+      "bytes": 4194304,
+      "sha256": "8b9cf17bcb77a748fad8beafbd40eeae1f82aa6e725233083b67f61ea5ccfa41"
+    },
+    {
+      "blob_sha": "2d0f202097374a1c3bd38ba3b23121ba8e7963c1",
+      "bytes": 4194304,
+      "sha256": "23a5e0d59653adae394e55976d18526d849fef719d35e6af16fd1aca9102b7a9"
+    },
+    {
+      "blob_sha": "69e8e6f742b44ff9acb142737d77b8a4fd4f7a15",
+      "bytes": 4194304,
+      "sha256": "c199e0fa257a6f24c6b9620aa765f8ce737b49b5a0f0d7699c76fdf6a25908cb"
+    },
+    {
+      "blob_sha": "883db9277067ccd9fb27c43acfefedf148b35aff",
+      "bytes": 4194304,
+      "sha256": "4040aa2573fff5816f295b692c26da6bc30b3a79fe67a0ab19c0532f5cb9cf35"
+    },
+    {
+      "blob_sha": "1724e7fd90ad67de8677f1ac97e8f36b115b5d16",
+      "bytes": 4194304,
+      "sha256": "35adf8cae11bab1c94a2c105a9af164fda7ea07c94fc13f53b6cfb7d38c1266a"
+    },
+    {
+      "blob_sha": "d2b13ae0819af438544f5ff5fa963638eb155359",
+      "bytes": 4194304,
+      "sha256": "f6d2c385b705dc59328792e8248657349752cf298aa730ba6de7b7d8f42b02a9"
+    },
+    {
+      "blob_sha": "055e1a1babb764c0b0a26266e5520bd4b43013a2",
+      "bytes": 4194304,
+      "sha256": "86e1f95af42b3d14fa5d52eee8cb9579f285ba0fd2325cb2b298f68f49c344b6"
+    },
+    {
+      "blob_sha": "1e90bbfd7489183c097b3e35a8ea180081d6899f",
+      "bytes": 3082821,
+      "sha256": "d262f0fc357d3ee5afe94b3f60094093e96dcf94000356dd5c5058ab0dc405cf"
+    }
+  ],
+  "raw_sources_included": false,
+  "versions": [
+    {
+      "id": "01-original",
+      "speed": 1,
+      "duration": 22.833333,
+      "bytes": 10332898,
+      "sha256": "79a48d0231214a06baf89500596551c985a2b30d2bb7cdbc19efb0d03c05b6e4",
+      "audio_bitstream_unchanged": true
+    },
+    {
+      "id": "02-office",
+      "speed": 0.97,
+      "duration": 23.553009,
+      "bytes": 9871981,
+      "sha256": "710a42c22488f3d510b8f757f6fbbd6660397d5d9cf02dd565adb0cb3ad2a4ea",
+      "audio_bitstream_unchanged": true
+    },
+    {
+      "id": "03-study",
+      "speed": 0.93,
+      "duration": 24.537313,
+      "bytes": 10125842,
+      "sha256": "fe0eb99263dde50d8995b470f5d2d711a20001a20be17b7529656eb935ba0769",
+      "audio_bitstream_unchanged": true
+    },
+    {
+      "id": "04-plants",
+      "speed": 0.88,
+      "duration": 25.930599,
+      "bytes": 10636741,
+      "sha256": "15409f293eab2b6403023aede40922954c23a2b994e106fcf68e64595f5766d0",
+      "audio_bitstream_unchanged": true
+    }
+  ],
+  "extra_assets": [
+    {
+      "path": "carousel-11-pages.zip",
+      "bytes": 3149644,
+      "sha256": "643542071a7fd29ed92c97302e6e0957ae74679c2942d1fc743fe3d6cb6ba9af"
+    },
+    {
+      "path": "carousel-preview.jpg",
+      "bytes": 438558,
+      "sha256": "843cfc0d4ba337dc679941dd8ebf962bd4e4946c14a899e91c8260a36084d338"
+    },
+    {
+      "path": "video-preview.jpg",
+      "bytes": 564046,
+      "sha256": "db717d6edbfdff92ce5cc5e6305121dfa47a20490c8145c113d8dd194d21b14c"
+    }
+  ],
+  "release": {
+    "publish": true,
+    "tag": "video-21-daci-20261022",
+    "title": "第21组「大词」｜四版视频＋11页图文",
+    "package_name": "video-21-complete.zip",
+    "notes": "四版视频与11页独立图文已完成，引用使用用户提供的 Peec AI 原文截图。\n\n- 视频：原背景1.00倍速、办公室0.97、书房0.93、绿植0.88；原速约22.8秒。\n- 图文：11张1440×1920 PNG，以及标题、正文、置顶评论和来源说明。\n- 采用两张相关截图，其余九张未使用。原文数字为38.6%与低于5%，已删除错误数字口播。\n- 视频通过完整解码检查，加入引用前后音轨一致；已做抽帧检查和图文逐页目检。\n\n下载：四个MP4可分别下载；carousel-11-pages.zip为图文；video-21-complete.zip含全部视频、字幕、图文、文案与记录。\n\n案例原文：https://peec.ai/blog/how-two-teams-run-their-own-geo-experiments\n补充记录：https://divijrakhra.com/blog/the-zero-dr-citation/\n\n原始视频素材和无关截图未上传。附件校验值见SHA256SUMS.txt。"
+  }
+}
