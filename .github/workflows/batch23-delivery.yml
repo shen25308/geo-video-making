@@ -1,0 +1,41 @@
+name: 第23组视频与图文交付
+run-name: 第23组 · 四版紧剪视频与11页图文 · 官方截图引用
+
+on:
+  push:
+    branches: [codex/batch23-citations-20261022]
+    paths:
+      - deliveries/batch23-citations-20261022.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: batch23-citations-20261022
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/batch23-citations-20261022'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install video verification tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Verify and publish both delivery archives
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/deliver_batch23.py \
+            --manifest deliveries/batch23-citations-20261022.json \
+            --output-dir outputs/batch23-verified
