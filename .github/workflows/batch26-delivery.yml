@@ -1,0 +1,41 @@
+name: 第26组视频与图文交付
+run-name: 第26组 · 四版紧剪视频与11页图文 · 引用截图
+
+on:
+  push:
+    branches: [codex/batch26-citations-delivery-20261022]
+    paths: [deliveries/batch26-citations-delivery-20261022.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: batch26-citations-delivery-20261022
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/batch26-citations-delivery-20261022'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install decoding tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Verify and deliver final files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/deliver_batch26.py \
+            --manifest deliveries/batch26-citations-delivery-20261022.json \
+            --output-dir outputs/batch26-verified
+          printf '%s\n' '[四版视频](https://github.com/shen25308/geo-video-making/releases/tag/geo-video-${{ github.run_id }}-${{ github.run_attempt }})' '[11页图文和引用资料](https://github.com/shen25308/geo-video-making/releases/tag/batch26-carousel-20261022)' >> "$GITHUB_STEP_SUMMARY"
