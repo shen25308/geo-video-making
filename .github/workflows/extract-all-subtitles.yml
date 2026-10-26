@@ -37,6 +37,7 @@ jobs:
         with:
           name: historical-subtitles-only-${{ github.run_id }}
           path: subtitle-export/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 7
           compression-level: 9
