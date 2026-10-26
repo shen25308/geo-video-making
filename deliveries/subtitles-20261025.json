@@ -1,0 +1,5915 @@
+{
+  "archive_root": "字幕整理-20261025",
+  "archive_sha256": "48e684bb4e6e63f2138d270d60a1fd6f29a23bea14784a889a497ae01a91a16d",
+  "files": [
+    {
+      "path": "01_llms.txt 的作用/其他版本/01-历史成片-outputs_中文字幕工作流_成品_示例视频-全片字幕_字幕版-镜像-0.93倍速.srt",
+      "bytes": 1911,
+      "sha256": "c1eb0e99442e266c9078d81eeec0da1cbbf42d0a166d5b79e572178ce77b7c8a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "01_llms.txt 的作用/其他版本/01-历史成片-outputs_中文字幕工作流_成品_示例视频-全片字幕_字幕版-镜像-0.93倍速.txt",
+      "bytes": 996,
+      "sha256": "0e56615ae997921628e6bd870999c071a8ebed4552fc05892a6dd0b53a03cc77",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "01_llms.txt 的作用/其他版本/02-历史成片-outputs_双版本字幕视频_0.91倍速-浅青圆体.srt",
+      "bytes": 1911,
+      "sha256": "39d6b3df247470e618f6b3d267e68b801dcd597aa92a753f5e7aba9dda85a107",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "01_llms.txt 的作用/其他版本/02-历史成片-outputs_双版本字幕视频_0.91倍速-浅青圆体.txt",
+      "bytes": 996,
+      "sha256": "0e56615ae997921628e6bd870999c071a8ebed4552fc05892a6dd0b53a03cc77",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "01_llms.txt 的作用/其他版本/03-历史成片-outputs_双版本字幕视频_0.95倍速-暖黄楷体.srt",
+      "bytes": 1911,
+      "sha256": "762ce9da1881dca2f554b87f177d1e6816d72b65d1c143734a3a98c8c3ea9666",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "01_llms.txt 的作用/其他版本/03-历史成片-outputs_双版本字幕视频_0.95倍速-暖黄楷体.txt",
+      "bytes": 996,
+      "sha256": "0e56615ae997921628e6bd870999c071a8ebed4552fc05892a6dd0b53a03cc77",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "01_llms.txt 的作用/字幕.srt",
+      "bytes": 1911,
+      "sha256": "fd2b65bbf1b7d49a90cdf2740ca11f03236064ecb8132b36fdcf463444f66947",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "01_llms.txt 的作用/对应视频.csv",
+      "bytes": 4268,
+      "sha256": "92e358461cb58b43229ac56b9184fdc53090086a5014c6f4fbd272867b139284",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "01_llms.txt 的作用/文稿.txt",
+      "bytes": 996,
+      "sha256": "0e56615ae997921628e6bd870999c071a8ebed4552fc05892a6dd0b53a03cc77",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "01_llms.txt 的作用/说明.txt",
+      "bytes": 418,
+      "sha256": "66eced57b9caa69415e2f1cf590e19d0c26c6202fa49f99e0a1608f670bb3513",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/其他版本/01-历史成片-outputs_中文字幕工作流_成品_2282ec949f86b49ea29e78d940c53ff0-20261004-234333-gov2xjb1_字幕.srt",
+      "bytes": 2291,
+      "sha256": "b6068df3f21e77ed2018a6cd47ed5d7178937257c5479d5addb2d47ab5755e1d",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/其他版本/01-历史成片-outputs_中文字幕工作流_成品_2282ec949f86b49ea29e78d940c53ff0-20261004-234333-gov2xjb1_字幕.txt",
+      "bytes": 1177,
+      "sha256": "83a856c4e20852d340d13a9b6c6a706bae7c72152ab97016a36bd86efdb0e5af",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/其他版本/02-历史成片-三版成品-20261004_01-0.97倍速-现代办公室-蓝色信息条.srt",
+      "bytes": 2290,
+      "sha256": "36a27ec2529323b6d669499a9e598ae2308ac14e9c9fe484f6a9ef48da9193c7",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/其他版本/02-历史成片-三版成品-20261004_01-0.97倍速-现代办公室-蓝色信息条.txt",
+      "bytes": 1177,
+      "sha256": "83a856c4e20852d340d13a9b6c6a706bae7c72152ab97016a36bd86efdb0e5af",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/其他版本/03-历史成片-三版成品-20261004_02-0.93倍速-暖色书房-暖白宋体卡片.srt",
+      "bytes": 2290,
+      "sha256": "0b5fe726d73abc01702c2bf15f004a64ab402c84ef9b778573645748a6b948d2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/其他版本/03-历史成片-三版成品-20261004_02-0.93倍速-暖色书房-暖白宋体卡片.txt",
+      "bytes": 1177,
+      "sha256": "83a856c4e20852d340d13a9b6c6a706bae7c72152ab97016a36bd86efdb0e5af",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/其他版本/04-历史成片-三版成品-20261004_03-0.88倍速-绿植空间-黄字黑描边.srt",
+      "bytes": 2290,
+      "sha256": "080ec8fe1c3a30281fee00c7205abeefe8977b397d7e9576ddd12b30b126cd93",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/其他版本/04-历史成片-三版成品-20261004_03-0.88倍速-绿植空间-黄字黑描边.txt",
+      "bytes": 1177,
+      "sha256": "83a856c4e20852d340d13a9b6c6a706bae7c72152ab97016a36bd86efdb0e5af",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/其他版本/05-新增版本原片字幕.srt",
+      "bytes": 2308,
+      "sha256": "fafde2c68579a7afd4d49854a93b5a91b3c80178acaff18bb53306536f820d7e",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/其他版本/05-新增版本原片字幕.txt",
+      "bytes": 1195,
+      "sha256": "c3549e7299513fd1646c09af459617a55db533dac649452297676c059e7edf71",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/字幕.srt",
+      "bytes": 2290,
+      "sha256": "ecfe9256efa24aa3f8c49d9ccc98afc359b6b9a63f2c0a55e8858ebee2d6d1bb",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/对应视频.csv",
+      "bytes": 4009,
+      "sha256": "a98757b266ce776c6dd2d8b31216d224dc7bfe28de25ca5480b50db0748471ca",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/文稿.txt",
+      "bytes": 1177,
+      "sha256": "83a856c4e20852d340d13a9b6c6a706bae7c72152ab97016a36bd86efdb0e5af",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "02_llms.txt 与产品参数表/说明.txt",
+      "bytes": 427,
+      "sha256": "a97dbe42514db2dd576558125f38d95e97ef249e08ff5c4d32dc4a174269a45f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/01-历史成片-三版成品-20261005_01-0.97倍速-现代办公室-蓝色信息条.srt",
+      "bytes": 1959,
+      "sha256": "1afa89682d9fa8fee3bc6ad732e24a857cfc86227db65467b3ac334177d84cdf",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/01-历史成片-三版成品-20261005_01-0.97倍速-现代办公室-蓝色信息条.txt",
+      "bytes": 1077,
+      "sha256": "d0ed6612d762c175ac2cfc64a95f0fd519006beb21e1b3f65ece55909eff018f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/02-历史成片-三版成品-20261005_02-0.93倍速-暖色书房-暖白宋体卡片.srt",
+      "bytes": 1959,
+      "sha256": "d958014786a715658fd63d42c28a198c2f4f66c24e07fa591a35cfcd63d8cf30",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/02-历史成片-三版成品-20261005_02-0.93倍速-暖色书房-暖白宋体卡片.txt",
+      "bytes": 1077,
+      "sha256": "d0ed6612d762c175ac2cfc64a95f0fd519006beb21e1b3f65ece55909eff018f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/03-历史成片-三版成品-20261005_03-0.88倍速-绿植空间-黄字黑描边.srt",
+      "bytes": 1959,
+      "sha256": "75a0c01a1b433923636e10ffd65a0c6217c84474b4b2e2ec0bb9c72f25a8a1a0",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/03-历史成片-三版成品-20261005_03-0.88倍速-绿植空间-黄字黑描边.txt",
+      "bytes": 1077,
+      "sha256": "d0ed6612d762c175ac2cfc64a95f0fd519006beb21e1b3f65ece55909eff018f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/04-新增版本原片字幕.srt",
+      "bytes": 1975,
+      "sha256": "6154e7a66a67f58eb14c08df8e3a26d47449def0d7efe4ba552f3496751be2b0",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/04-新增版本原片字幕.txt",
+      "bytes": 1093,
+      "sha256": "0b9f0c1107d96c56bbd68cc7f9fbb91d892cf48324f5ba0092458eec292ccd2a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/05-历史修订前-三版成品-20261005_.superseded-before-final-caption-fix_01-0.97倍速-现代办公室-蓝色信息条.srt",
+      "bytes": 1956,
+      "sha256": "26fb399bcb96221435bded5ffe14e38f55daf0d346477ea531abad50f515e38a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/05-历史修订前-三版成品-20261005_.superseded-before-final-caption-fix_01-0.97倍速-现代办公室-蓝色信息条.txt",
+      "bytes": 1074,
+      "sha256": "f3f9567dc5fa12374efc4c71f6290cd2cc1837f253e8bdc78d61e8ef4aa81ef1",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/06-历史修订前-三版成品-20261005_.superseded-before-final-caption-fix_02-0.93倍速-暖色书房-暖白宋体卡片.srt",
+      "bytes": 1956,
+      "sha256": "f7dad01ad66007b7a59a36e8203df461fa0290ef8344bb6fcf6fb241e586d8d8",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/06-历史修订前-三版成品-20261005_.superseded-before-final-caption-fix_02-0.93倍速-暖色书房-暖白宋体卡片.txt",
+      "bytes": 1074,
+      "sha256": "f3f9567dc5fa12374efc4c71f6290cd2cc1837f253e8bdc78d61e8ef4aa81ef1",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/07-历史修订前-三版成品-20261005_.superseded-before-final-caption-fix_03-0.88倍速-绿植空间-黄字黑描边.srt",
+      "bytes": 1956,
+      "sha256": "06ea96aa364caf3e47d31bb2ae28b62ffd22dadb2084d077b299631e3b37c754",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/其他版本/07-历史修订前-三版成品-20261005_.superseded-before-final-caption-fix_03-0.88倍速-绿植空间-黄字黑描边.txt",
+      "bytes": 1074,
+      "sha256": "f3f9567dc5fa12374efc4c71f6290cd2cc1837f253e8bdc78d61e8ef4aa81ef1",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/字幕.srt",
+      "bytes": 1959,
+      "sha256": "3a00069c6027f09f1dea80e7c7e91d40ae28844d9b8151935df9fbba7c45045a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/对应视频.csv",
+      "bytes": 6572,
+      "sha256": "c8f5e70163dc7f5eb759c7bd243107cca2f9877a5ce9ad8758809a1cd63bb8eb",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/文稿.txt",
+      "bytes": 1077,
+      "sha256": "d0ed6612d762c175ac2cfc64a95f0fd519006beb21e1b3f65ece55909eff018f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "03_连锁门店的 NAP 与结构化数据/说明.txt",
+      "bytes": 438,
+      "sha256": "e3b4d87cc8f288628d983938a83d77a11594c0197cc7000ae1db5c26745b8e13",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/01-历史成片-outputs_中文字幕工作流_成品_5c8bf5b6a87b82ac356a65841edb38e7-20261006-145708-zz5bhe77_字幕.srt",
+      "bytes": 1658,
+      "sha256": "824779cf62ca2818ba60f2dc73460ce98d41562242814e01f83e1465894560bc",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/01-历史成片-outputs_中文字幕工作流_成品_5c8bf5b6a87b82ac356a65841edb38e7-20261006-145708-zz5bhe77_字幕.txt",
+      "bytes": 875,
+      "sha256": "60c6f5d4c8fa8259060be182821e5301d2560300b9643844c24e504d39bc630f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/02-历史成片-三版成品-20261006_01-0.97倍速-现代办公室-蓝底金色强调.srt",
+      "bytes": 1658,
+      "sha256": "4a3ce8472968cd6639504f843fb8baca9d648126ba44493503a566a689bfbe0e",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/02-历史成片-三版成品-20261006_01-0.97倍速-现代办公室-蓝底金色强调.txt",
+      "bytes": 875,
+      "sha256": "60c6f5d4c8fa8259060be182821e5301d2560300b9643844c24e504d39bc630f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/03-历史成片-三版成品-20261006_02-0.93倍速-暖色书房-宋体砖红强调.srt",
+      "bytes": 1658,
+      "sha256": "aae90b098d15b896e84fd083041c5d07112846b88561eb5ba57560d0ac5ed26a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/03-历史成片-三版成品-20261006_02-0.93倍速-暖色书房-宋体砖红强调.txt",
+      "bytes": 875,
+      "sha256": "60c6f5d4c8fa8259060be182821e5301d2560300b9643844c24e504d39bc630f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/04-历史成片-三版成品-20261006_03-0.88倍速-绿植空间-黄字青绿强调.srt",
+      "bytes": 1658,
+      "sha256": "72b971dc9667620cfd462d0b4b7dd5d9c76e6c15c394fd3cb9c16d0c593fd9a2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/04-历史成片-三版成品-20261006_03-0.88倍速-绿植空间-黄字青绿强调.txt",
+      "bytes": 875,
+      "sha256": "60c6f5d4c8fa8259060be182821e5301d2560300b9643844c24e504d39bc630f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/05-历史成片-卡通加强版-20261006_01-0.97倍速-现代办公室-蓝底漫画金色粗体.srt",
+      "bytes": 1660,
+      "sha256": "d4d01baf1f739587b2055af2716b1cc3ba52470b6cf854eb3e56f89067e49161",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/05-历史成片-卡通加强版-20261006_01-0.97倍速-现代办公室-蓝底漫画金色粗体.txt",
+      "bytes": 877,
+      "sha256": "04b367f9dbd1b838a049ce33d263324d64c125846ad0c1a9768ecdc6105ab6e8",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/06-历史成片-卡通加强版-20261006_02-0.93倍速-暖色书房-暖白卡片漫画橘红粗体.srt",
+      "bytes": 1660,
+      "sha256": "c628dd4c55a6207f7e75c9a067b2a74204c961c57cc17541b16224d6bffa8967",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/06-历史成片-卡通加强版-20261006_02-0.93倍速-暖色书房-暖白卡片漫画橘红粗体.txt",
+      "bytes": 877,
+      "sha256": "04b367f9dbd1b838a049ce33d263324d64c125846ad0c1a9768ecdc6105ab6e8",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/07-历史成片-卡通加强版-20261006_03-0.88倍速-绿植空间-黄字描边漫画青绿粗体.srt",
+      "bytes": 1660,
+      "sha256": "81eeedf2d3100f410167dba5f7b40db86746e4863f419cff13d3dbc991e7ba4a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/07-历史成片-卡通加强版-20261006_03-0.88倍速-绿植空间-黄字描边漫画青绿粗体.txt",
+      "bytes": 877,
+      "sha256": "04b367f9dbd1b838a049ce33d263324d64c125846ad0c1a9768ecdc6105ab6e8",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/08-新增版本原片字幕.srt",
+      "bytes": 1667,
+      "sha256": "51678ca9b49f7f67d3d990ddfac60a1a39bf0e389e70316e3a3dc516add9d0e1",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/其他版本/08-新增版本原片字幕.txt",
+      "bytes": 884,
+      "sha256": "f05c88b889e63048ffc8d9a0e953103f3a9878895bffb7675584dee5c9ca94bb",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/字幕.srt",
+      "bytes": 1660,
+      "sha256": "f4160557e3f9683777a0e186c7bc974d86b7f933c99ef426a126146a21b65e31",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/对应视频.csv",
+      "bytes": 6336,
+      "sha256": "a7da7f3fbd52152b12ac5ecb5d189e93418ae2a024ecfd62a55422eabb8d9195",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/文稿.txt",
+      "bytes": 877,
+      "sha256": "04b367f9dbd1b838a049ce33d263324d64c125846ad0c1a9768ecdc6105ab6e8",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "04_robots.txt 与 AI 爬虫/说明.txt",
+      "bytes": 424,
+      "sha256": "369b0745e8c4c0351484e559725db503e8b33e1fad602bb4a1cd9e42187e2b03",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/其他版本/01-历史成片-outputs_中文字幕工作流_成品_11cb3155aec5394efd5c892182fd5418-20261004-232003-lyi4sax2_字幕.srt",
+      "bytes": 3495,
+      "sha256": "e2c3f8bcae8a047a3a4047d0fc6eff4dff28651b64466da74c76fe2dae4255cf",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/其他版本/01-历史成片-outputs_中文字幕工作流_成品_11cb3155aec5394efd5c892182fd5418-20261004-232003-lyi4sax2_字幕.txt",
+      "bytes": 1755,
+      "sha256": "442fb5b0f83bd9a6c18af6c002828d3d56effca804692c5a468e778926dc89de",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/其他版本/02-历史成片-三版成品-20261006_01-0.97倍速-现代办公室-黄红漫画粗体.srt",
+      "bytes": 2266,
+      "sha256": "83418a8ff917915d905858960edc2dae59fe1edc68cc16b5d2f88648229d8604",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/其他版本/02-历史成片-三版成品-20261006_01-0.97倍速-现代办公室-黄红漫画粗体.txt",
+      "bytes": 1054,
+      "sha256": "ddb3b2455d431ada21fa09ad47bae90e828a99d115468faf2c0071a940c369d2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/其他版本/03-历史成片-三版成品-20261006_02-0.93倍速-暖色书房-奶油莓红漫画气泡.srt",
+      "bytes": 2266,
+      "sha256": "ff09b7aae1389304522702afdbc6e82007ef7136769418e9cc5f0ab3f21d03c8",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/其他版本/03-历史成片-三版成品-20261006_02-0.93倍速-暖色书房-奶油莓红漫画气泡.txt",
+      "bytes": 1054,
+      "sha256": "ddb3b2455d431ada21fa09ad47bae90e828a99d115468faf2c0071a940c369d2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/其他版本/04-历史成片-三版成品-20261006_03-0.88倍速-绿植空间-青橙立体漫画字.srt",
+      "bytes": 2266,
+      "sha256": "74e3dd45432265f0870581a613acc372c9c13c7356c44c90476b820211d57f35",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/其他版本/04-历史成片-三版成品-20261006_03-0.88倍速-绿植空间-青橙立体漫画字.txt",
+      "bytes": 1054,
+      "sha256": "ddb3b2455d431ada21fa09ad47bae90e828a99d115468faf2c0071a940c369d2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/其他版本/05-新增版本原片字幕.srt",
+      "bytes": 2267,
+      "sha256": "b67cc84342bc7773d03e1709a8dd00d05c8655bbee9e7c8aa973b2e7dd712eb6",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/其他版本/05-新增版本原片字幕.txt",
+      "bytes": 1055,
+      "sha256": "836c51d11ac08155c0dc97c9d13601e0730fc2fb5d17acf0a09c4dd45b77a56f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/字幕.srt",
+      "bytes": 2266,
+      "sha256": "80476aefae7f1ae09b3acfb57b68efc7c455f10cecf2ea0ed1564f60fb8f0959",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/对应视频.csv",
+      "bytes": 4505,
+      "sha256": "fee9017647fefbab8eac3a8802256773e837345857606e522c4c7ce6255b3587",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/文稿.txt",
+      "bytes": 1054,
+      "sha256": "ddb3b2455d431ada21fa09ad47bae90e828a99d115468faf2c0071a940c369d2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "05_象棋式与围棋式创业/说明.txt",
+      "bytes": 427,
+      "sha256": "a9c1a097db591836b4f5ce35add509378453c20ec968d1b0ddb382bde2322039",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "06_连锁门店的信息索引/其他版本/01-office-comic-097-full.srt",
+      "bytes": 1785,
+      "sha256": "79cd1216cd3ed92d778f39f1dcc5eab73190a42b763e2ae8906b1e61707a8966",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "06_连锁门店的信息索引/其他版本/01-office-comic-097-full.txt",
+      "bytes": 936,
+      "sha256": "58ceeeb938de56992cfbc665e1ee78657cc26ce74319824cc55ae5d2147534ed",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "06_连锁门店的信息索引/其他版本/02-plants-electric-088-full.srt",
+      "bytes": 1785,
+      "sha256": "a48db0f973b1b957f319e3919d4a8ca7dc0059d3761d1406dbdb06daac2c32e2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "06_连锁门店的信息索引/其他版本/02-plants-electric-088-full.txt",
+      "bytes": 936,
+      "sha256": "58ceeeb938de56992cfbc665e1ee78657cc26ce74319824cc55ae5d2147534ed",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "06_连锁门店的信息索引/其他版本/03-study-bubble-093-full.srt",
+      "bytes": 1785,
+      "sha256": "0ad4bab701240f145c32ff05fa071863735ede229d2d85a5be092c9a67c554d3",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "06_连锁门店的信息索引/其他版本/03-study-bubble-093-full.txt",
+      "bytes": 936,
+      "sha256": "58ceeeb938de56992cfbc665e1ee78657cc26ce74319824cc55ae5d2147534ed",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "06_连锁门店的信息索引/其他版本/04-新增版本原片字幕.srt",
+      "bytes": 1796,
+      "sha256": "1f7d3b30d7d04ba2cf4f1093b0dc6144e9f25e5bd1653f303bc087751f7002c0",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "06_连锁门店的信息索引/其他版本/04-新增版本原片字幕.txt",
+      "bytes": 947,
+      "sha256": "3450fb0d7e96dd0bff2deeb0eb77348a52680b05659e85e9a1a05e773725ed64",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "06_连锁门店的信息索引/字幕.srt",
+      "bytes": 1785,
+      "sha256": "68af8ec5e4e4128e92d0823a7cc35e51ed28dc316e6f2f8be417072f49dd6828",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "06_连锁门店的信息索引/对应视频.csv",
+      "bytes": 2540,
+      "sha256": "24a48d80b8d94f41a66cfaf8b632544a47557232c157829a588c41457491300c",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "06_连锁门店的信息索引/文稿.txt",
+      "bytes": 936,
+      "sha256": "58ceeeb938de56992cfbc665e1ee78657cc26ce74319824cc55ae5d2147534ed",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "06_连锁门店的信息索引/说明.txt",
+      "bytes": 427,
+      "sha256": "67f93df79951c7573934d369ed738f494376bda7ee858901074396d082245bb1",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "07_TLDR 与 GEO 文章结构/其他版本/01-office-comic-097-full.srt",
+      "bytes": 1663,
+      "sha256": "b5cfe503df70c1f66fcd49e119fa6d22598214ddcc491169d664ccb19b5c246f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "07_TLDR 与 GEO 文章结构/其他版本/01-office-comic-097-full.txt",
+      "bytes": 880,
+      "sha256": "3b28fb63c8aab32a7c46523f5683da8e131394512c0cff22e1b0b127e75baad5",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "07_TLDR 与 GEO 文章结构/其他版本/02-plants-electric-088-full.srt",
+      "bytes": 1663,
+      "sha256": "c1fe08d049c4392cdbea9c8bd808832a8adf938962cbb44d9d71327857814f9d",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "07_TLDR 与 GEO 文章结构/其他版本/02-plants-electric-088-full.txt",
+      "bytes": 880,
+      "sha256": "3b28fb63c8aab32a7c46523f5683da8e131394512c0cff22e1b0b127e75baad5",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "07_TLDR 与 GEO 文章结构/其他版本/03-study-bubble-093-full.srt",
+      "bytes": 1663,
+      "sha256": "dd1e9dadaffdd070e4966db8f3563b8a955a1782bbbd8bbac7a3354ddf7fe4aa",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "07_TLDR 与 GEO 文章结构/其他版本/03-study-bubble-093-full.txt",
+      "bytes": 880,
+      "sha256": "3b28fb63c8aab32a7c46523f5683da8e131394512c0cff22e1b0b127e75baad5",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "07_TLDR 与 GEO 文章结构/其他版本/04-新增版本原片字幕.srt",
+      "bytes": 1674,
+      "sha256": "441dde7ea7f03047c8ce0c3aa4855eb438332b4454e969bd3ace203528e0d99f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "07_TLDR 与 GEO 文章结构/其他版本/04-新增版本原片字幕.txt",
+      "bytes": 891,
+      "sha256": "955c8dcf6c7287f2fdd200bca9e7159669bb8994d351539903ec4ca01a294584",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "07_TLDR 与 GEO 文章结构/字幕.srt",
+      "bytes": 1663,
+      "sha256": "8a1985d01a0720c491d891685c96287fd57574ef4a01b1e2eb13be01182d91fd",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "07_TLDR 与 GEO 文章结构/对应视频.csv",
+      "bytes": 2504,
+      "sha256": "2999bb597ff097155fd9ba25470ba6c56533db6ed8b6ce29bccc129548b11ccd",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "07_TLDR 与 GEO 文章结构/文稿.txt",
+      "bytes": 880,
+      "sha256": "3b28fb63c8aab32a7c46523f5683da8e131394512c0cff22e1b0b127e75baad5",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "07_TLDR 与 GEO 文章结构/说明.txt",
+      "bytes": 425,
+      "sha256": "fb3ca2fa4403f276ffba95b1886ff6b2aa255ac307d2200d70e0e8c1ed162550",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "08_ChatGPT Instant 与 Thinking/其他版本/01-图文归档中的视频字幕快照.srt",
+      "bytes": 1896,
+      "sha256": "a06d0bec8d2e4ff3dc9717b65d292fbb58b31ebb53d887f8f7e53f546d69ed3c",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "08_ChatGPT Instant 与 Thinking/其他版本/01-图文归档中的视频字幕快照.txt",
+      "bytes": 848,
+      "sha256": "376b5aa7767da7e800086c7c192686ff647fdbbd5650ad5f64f9f8d6c3bb6645",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "08_ChatGPT Instant 与 Thinking/其他版本/02-原稿-video-02-08-extra.srt",
+      "bytes": 1140,
+      "sha256": "d46bc24d0c58f6b3eae029e48bbda3394045844bd827aef153b1bcda3c0b7cbf",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "08_ChatGPT Instant 与 Thinking/其他版本/02-原稿-video-02-08-extra.txt",
+      "bytes": 555,
+      "sha256": "370371bbd2e71acf2b1a4268a3048ef17bd3fd699475a34cc5cc0b17409c8569",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "08_ChatGPT Instant 与 Thinking/其他版本/03-原稿-video-08-delivery.srt",
+      "bytes": 1895,
+      "sha256": "e47fc08d171b1822a42bf05261c68b62508682fc81f2f02991e0c6be2356ecda",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "08_ChatGPT Instant 与 Thinking/其他版本/03-原稿-video-08-delivery.txt",
+      "bytes": 848,
+      "sha256": "376b5aa7767da7e800086c7c192686ff647fdbbd5650ad5f64f9f8d6c3bb6645",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "08_ChatGPT Instant 与 Thinking/其他版本/04-新增版本原片字幕.srt",
+      "bytes": 1141,
+      "sha256": "11370e99f3520003aa079ab850c6a14e1c71854a38c7a1211e573fcee6cc5502",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "08_ChatGPT Instant 与 Thinking/其他版本/04-新增版本原片字幕.txt",
+      "bytes": 556,
+      "sha256": "e5eb561f37abac3eb1058b5ee8dc63052088add799b8bb1e06b69acd55b5c264",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "08_ChatGPT Instant 与 Thinking/字幕.srt",
+      "bytes": 1895,
+      "sha256": "fea37cda54fb575ac0b6ea17e77c2f8f621416a218d9436709f14c7e1b2a7b4c",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "08_ChatGPT Instant 与 Thinking/对应视频.csv",
+      "bytes": 3857,
+      "sha256": "32938df538da1e0531c73e8d2347ad328c1d1b673d715d6ac6887fec27a81384",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "08_ChatGPT Instant 与 Thinking/文稿.txt",
+      "bytes": 848,
+      "sha256": "376b5aa7767da7e800086c7c192686ff647fdbbd5650ad5f64f9f8d6c3bb6645",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "08_ChatGPT Instant 与 Thinking/说明.txt",
+      "bytes": 494,
+      "sha256": "2a69fd4897d1502136ae70ee43511efde1c5ce9eccbbce7c9fb50eafb89f1fbe",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "09_AI 代理购物/其他版本/01-图文归档中的视频字幕快照.srt",
+      "bytes": 2959,
+      "sha256": "a5e98602ca75a9edbcc4d385e355e1e71916bdfe5625b8cd476ca64cf324302d",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "09_AI 代理购物/其他版本/01-图文归档中的视频字幕快照.txt",
+      "bytes": 1581,
+      "sha256": "cfa4787d8ab44a51df739d0e5151d83ae5d8828ed4e4d2f4c07afae75339b641",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "09_AI 代理购物/其他版本/02-原稿-video-09-compilation.srt",
+      "bytes": 2958,
+      "sha256": "1ff823d4037c3b60fbe6f9f48a59873127b2db4054727712ca8285c59deaf87a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "09_AI 代理购物/其他版本/02-原稿-video-09-compilation.txt",
+      "bytes": 1581,
+      "sha256": "cfa4787d8ab44a51df739d0e5151d83ae5d8828ed4e4d2f4c07afae75339b641",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "09_AI 代理购物/字幕.srt",
+      "bytes": 2958,
+      "sha256": "6576933a6efc48e2b3ad1819a406dfe8dd04f0059e12872b6aff8bfd0cbad57d",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "09_AI 代理购物/对应视频.csv",
+      "bytes": 1442,
+      "sha256": "f7b0205a5689b5b70fdfd27f877af347952a160c607143b18d006178f0c056bf",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "09_AI 代理购物/文稿.txt",
+      "bytes": 1581,
+      "sha256": "cfa4787d8ab44a51df739d0e5151d83ae5d8828ed4e4d2f4c07afae75339b641",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "09_AI 代理购物/说明.txt",
+      "bytes": 481,
+      "sha256": "677672d9706e4fec34506d54057031cae5b7de092dc17f7a1314c565ec71d95e",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "10_多模态与图片搜索/其他版本/01-multimodal-four-088-093-095-20261014_02_办公室_漫画黄字_0.88x.srt",
+      "bytes": 1981,
+      "sha256": "96da7241b8d93f8b5184a9760de52e6600cd2aaab191ddd82286bd25548006a9",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "10_多模态与图片搜索/其他版本/01-multimodal-four-088-093-095-20261014_02_办公室_漫画黄字_0.88x.txt",
+      "bytes": 835,
+      "sha256": "825b95fa923ca985cddd25dd1ffaec892a4eba2ce78dce27d8981610c833e3dc",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "10_多模态与图片搜索/其他版本/02-multimodal-four-088-093-095-20261014_03_书房_暖色气泡_0.93x.srt",
+      "bytes": 1981,
+      "sha256": "5a9e0c74d30475c739be61c887154639ba57b4569aae153714762bc9b24026ab",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "10_多模态与图片搜索/其他版本/02-multimodal-four-088-093-095-20261014_03_书房_暖色气泡_0.93x.txt",
+      "bytes": 835,
+      "sha256": "825b95fa923ca985cddd25dd1ffaec892a4eba2ce78dce27d8981610c833e3dc",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "10_多模态与图片搜索/其他版本/03-multimodal-four-088-093-095-20261014_04_绿植_青橙字幕_0.95x.srt",
+      "bytes": 1981,
+      "sha256": "e4dd2c4a647a1f44e378c55fe6638e03c134f3a575fc8eedc35767f90771d40e",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "10_多模态与图片搜索/其他版本/03-multimodal-four-088-093-095-20261014_04_绿植_青橙字幕_0.95x.txt",
+      "bytes": 835,
+      "sha256": "825b95fa923ca985cddd25dd1ffaec892a4eba2ce78dce27d8981610c833e3dc",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "10_多模态与图片搜索/其他版本/04-图文归档中的视频字幕快照.srt",
+      "bytes": 1982,
+      "sha256": "79914a3b4f1b549226ac4207dd98c48086bac6e9656b53002b511f9fc4836ab7",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "10_多模态与图片搜索/其他版本/04-图文归档中的视频字幕快照.txt",
+      "bytes": 835,
+      "sha256": "825b95fa923ca985cddd25dd1ffaec892a4eba2ce78dce27d8981610c833e3dc",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "10_多模态与图片搜索/字幕.srt",
+      "bytes": 1981,
+      "sha256": "b408660d2c29aa64bd2bbe19f4a762b0eee8faf806944925a6dcb6dac235e1e7",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "10_多模态与图片搜索/对应视频.csv",
+      "bytes": 3211,
+      "sha256": "37e2ec30c77fcd66ba469e3a0aec5057dd5c2dff12c0a96a6ccf3796bca3a7a4",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "10_多模态与图片搜索/文稿.txt",
+      "bytes": 835,
+      "sha256": "825b95fa923ca985cddd25dd1ffaec892a4eba2ce78dce27d8981610c833e3dc",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "10_多模态与图片搜索/说明.txt",
+      "bytes": 555,
+      "sha256": "d5b1f251fe9de35aacc1ba89fb301a0ec440d02c2e3531679969fe10b0149d62",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/01-nine-clips-four-versions-20261015_delivery_02_office_0.88x.srt",
+      "bytes": 1843,
+      "sha256": "bd08556638644221f1e91a2ef1f11f7a1882e9f3967ae3217b45cfaca0a23c59",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/01-nine-clips-four-versions-20261015_delivery_02_office_0.88x.txt",
+      "bytes": 763,
+      "sha256": "8a020f3cf815e7fc783bb0ce3fa3cd57f3031d9943a31c50f7d6ad5b80387ff0",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/02-nine-clips-four-versions-20261015_delivery_03_study_0.93x.srt",
+      "bytes": 1843,
+      "sha256": "269ddb821480243d94972e6149d2b36735a0d807303c42798139453204d0f3db",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/02-nine-clips-four-versions-20261015_delivery_03_study_0.93x.txt",
+      "bytes": 763,
+      "sha256": "8a020f3cf815e7fc783bb0ce3fa3cd57f3031d9943a31c50f7d6ad5b80387ff0",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/03-nine-clips-four-versions-20261015_delivery_04_plants_0.95x.srt",
+      "bytes": 1843,
+      "sha256": "a8781ffbcaf1ac681a5cbf77939e4e833d2100611bde13db35c6febb4fa25e20",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/03-nine-clips-four-versions-20261015_delivery_04_plants_0.95x.txt",
+      "bytes": 763,
+      "sha256": "8a020f3cf815e7fc783bb0ce3fa3cd57f3031d9943a31c50f7d6ad5b80387ff0",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/04-four-versions-20261014_01_原版_白底黑字_1.00x_source.srt",
+      "bytes": 571,
+      "sha256": "8732f2c1631fcbf204ebe679e01ad343bd47778985b461bab73e9b6320c90036",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/04-four-versions-20261014_01_原版_白底黑字_1.00x_source.txt",
+      "bytes": 217,
+      "sha256": "6119e727c4dabd5f50659b19ffed1528bf33a58e12452d1f04207ff3b9d6cdd2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/05-four-versions-20261014_02_办公室_漫画字幕_0.97x_video.srt",
+      "bytes": 571,
+      "sha256": "ab5e83dc57ddb5df91d0787a846382c42713014673a5e92034bc88fd3207442c",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/05-four-versions-20261014_02_办公室_漫画字幕_0.97x_video.txt",
+      "bytes": 217,
+      "sha256": "6119e727c4dabd5f50659b19ffed1528bf33a58e12452d1f04207ff3b9d6cdd2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/06-four-versions-20261014_03_暖色书房_气泡字幕_0.93x_video.srt",
+      "bytes": 571,
+      "sha256": "66760dbf93340de53728f78ff64f2aa7357c68ee507da05157bf9c39ae89f037",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/06-four-versions-20261014_03_暖色书房_气泡字幕_0.93x_video.txt",
+      "bytes": 217,
+      "sha256": "6119e727c4dabd5f50659b19ffed1528bf33a58e12452d1f04207ff3b9d6cdd2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/07-four-versions-20261014_04_绿植空间_电光字幕_0.88x_video.srt",
+      "bytes": 571,
+      "sha256": "c30c8e6064bf33823cc8019944e129fe2554e9e8df84b104eb5436ac69002532",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/其他版本/07-four-versions-20261014_04_绿植空间_电光字幕_0.88x_video.txt",
+      "bytes": 217,
+      "sha256": "6119e727c4dabd5f50659b19ffed1528bf33a58e12452d1f04207ff3b9d6cdd2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/字幕.srt",
+      "bytes": 1843,
+      "sha256": "ee84c2bf3447ccfff74e271a96bbbb62f84f90ceef7c6ad5a7ba7d13c94887b3",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/对应视频.csv",
+      "bytes": 12342,
+      "sha256": "122fe991ab514eeda7a0ed0792e2fee74a4ac8f172e9faa59fb587859272c5a3",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/文稿.txt",
+      "bytes": 763,
+      "sha256": "8a020f3cf815e7fc783bb0ce3fa3cd57f3031d9943a31c50f7d6ad5b80387ff0",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "11_品牌提及研究/说明.txt",
+      "bytes": 544,
+      "sha256": "1d258fd9b2d587db8465ef5f7f359ae0e5bc7ce2bdd6d3f15a6c7d0be7461874",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "12_Prompt tracking/其他版本/01-prompt-tracking-four-20261016-web-citations_delivery_02-office-1.06x.srt",
+      "bytes": 2259,
+      "sha256": "b4c1e17974122727e7d2837288446a9a20b0e47f12825b00a5b08009a2f0dd4a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "12_Prompt tracking/其他版本/01-prompt-tracking-four-20261016-web-citations_delivery_02-office-1.06x.txt",
+      "bytes": 948,
+      "sha256": "0f7333c0dc1c0e7a6495a260ab5d781af662a3fcee395a4b8fd0d382c49a91c3",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "12_Prompt tracking/其他版本/02-prompt-tracking-four-20261016-web-citations_delivery_03-study-0.94x.srt",
+      "bytes": 2259,
+      "sha256": "fe9d426a058aa3105759223d834e5b5cbe0af766b5d61d251934befacfd5884f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "12_Prompt tracking/其他版本/02-prompt-tracking-four-20261016-web-citations_delivery_03-study-0.94x.txt",
+      "bytes": 948,
+      "sha256": "0f7333c0dc1c0e7a6495a260ab5d781af662a3fcee395a4b8fd0d382c49a91c3",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "12_Prompt tracking/其他版本/03-prompt-tracking-four-20261016-web-citations_delivery_04-plants-1.12x.srt",
+      "bytes": 2259,
+      "sha256": "121d7205be0ffa498e94339ab14809781dc78125f3ef82164b5d6b7777740db2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "12_Prompt tracking/其他版本/03-prompt-tracking-four-20261016-web-citations_delivery_04-plants-1.12x.txt",
+      "bytes": 948,
+      "sha256": "0f7333c0dc1c0e7a6495a260ab5d781af662a3fcee395a4b8fd0d382c49a91c3",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "12_Prompt tracking/字幕.srt",
+      "bytes": 2259,
+      "sha256": "37bec7195b09b404220fa6cbcaa39ab158c5d8285792472d57ab6dd07ae334f2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "12_Prompt tracking/对应视频.csv",
+      "bytes": 7066,
+      "sha256": "19e4d040104112f3492d05fbe2e7c38750b2df5509cc94f93fd025fa648b00b5",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "12_Prompt tracking/文稿.txt",
+      "bytes": 948,
+      "sha256": "0f7333c0dc1c0e7a6495a260ab5d781af662a3fcee395a4b8fd0d382c49a91c3",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "12_Prompt tracking/说明.txt",
+      "bytes": 545,
+      "sha256": "35ea5d4f485d5809682c8657fc2add72358062ff3d072fea2bb24b69d2961f76",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "15_品牌名称语义与AI判断/其他版本/01-画面提取-15.2.mp4.srt",
+      "bytes": 713,
+      "sha256": "260017ebb8f20e4d4b1700a95b2e5cb1064681853892f24b3c4878aa90d8376b",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "15_品牌名称语义与AI判断/其他版本/01-画面提取-15.2.mp4.txt",
+      "bytes": 424,
+      "sha256": "1a1466262583e0957075932ef052c990b95e8bf9852f5177a8163036e3c19875",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "15_品牌名称语义与AI判断/其他版本/02-画面提取-15.3.mp4.srt",
+      "bytes": 713,
+      "sha256": "f0f1bf542211f936ba873c3322b9d74df0be56dc1a12ae0b61f8ac9a97737c93",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "15_品牌名称语义与AI判断/其他版本/02-画面提取-15.3.mp4.txt",
+      "bytes": 424,
+      "sha256": "1a1466262583e0957075932ef052c990b95e8bf9852f5177a8163036e3c19875",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "15_品牌名称语义与AI判断/其他版本/03-画面提取-15.4.mp4.srt",
+      "bytes": 713,
+      "sha256": "60569b07d337d63a8cf933b856fdf9191e7d4e90614227b366d6c140b6b6375b",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "15_品牌名称语义与AI判断/其他版本/03-画面提取-15.4.mp4.txt",
+      "bytes": 424,
+      "sha256": "1a1466262583e0957075932ef052c990b95e8bf9852f5177a8163036e3c19875",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "15_品牌名称语义与AI判断/字幕.srt",
+      "bytes": 713,
+      "sha256": "4e99e03e7642d9848d20144b14eb091802d554ab14d0977efb9a3e2e1424276e",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "15_品牌名称语义与AI判断/对应视频.csv",
+      "bytes": 2552,
+      "sha256": "0ba2b80bd07d835a0d017c1c94f7275ad6f9c25512a2ba333a3284a0fbb5ffc2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "15_品牌名称语义与AI判断/文稿.txt",
+      "bytes": 424,
+      "sha256": "1a1466262583e0957075932ef052c990b95e8bf9852f5177a8163036e3c19875",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "15_品牌名称语义与AI判断/说明.txt",
+      "bytes": 708,
+      "sha256": "6a2d333069ff09255016570a1be48718964a1053d3fae39ed5998745c14afd27",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "16_ChatGPT 三种爬虫/其他版本/01-紧剪成片-16.2.srt",
+      "bytes": 864,
+      "sha256": "1fad59996f7b6b6c063ada47fdaf73408c38fb94f1a46e7817f176f5d0474607",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "16_ChatGPT 三种爬虫/其他版本/01-紧剪成片-16.2.txt",
+      "bytes": 444,
+      "sha256": "133ae49928e891421bbaf12bdf8c98a8748191a66b182b17bbb28a84b07c8caf",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "16_ChatGPT 三种爬虫/其他版本/02-紧剪成片-16.3.srt",
+      "bytes": 864,
+      "sha256": "0ec2d95564105b2b944e5c227ee179e1b84b88355f8027d9685b61728f4476d3",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "16_ChatGPT 三种爬虫/其他版本/02-紧剪成片-16.3.txt",
+      "bytes": 444,
+      "sha256": "133ae49928e891421bbaf12bdf8c98a8748191a66b182b17bbb28a84b07c8caf",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "16_ChatGPT 三种爬虫/其他版本/03-紧剪成片-16.4.srt",
+      "bytes": 864,
+      "sha256": "316afa81e3fcc2383a3e828182b48fca64384aafce345d71e2e0ad05130fea85",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "16_ChatGPT 三种爬虫/其他版本/03-紧剪成片-16.4.txt",
+      "bytes": 444,
+      "sha256": "133ae49928e891421bbaf12bdf8c98a8748191a66b182b17bbb28a84b07c8caf",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "16_ChatGPT 三种爬虫/其他版本/04-紧剪前原稿.srt",
+      "bytes": 988,
+      "sha256": "cc17e6fdaebf5753e9d32b031aa7cab412da9fc149cfbd82fcc6e50fd9ad6d34",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "16_ChatGPT 三种爬虫/其他版本/04-紧剪前原稿.txt",
+      "bytes": 502,
+      "sha256": "df1640cf46677a021726739f15d9c89a918bb31b769336e146ee8d69e720c191",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "16_ChatGPT 三种爬虫/字幕.srt",
+      "bytes": 864,
+      "sha256": "ba412090520b8c53a3dc1e37d2206723cb2e6e9005885ffb2b9f5ad2fa52a913",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "16_ChatGPT 三种爬虫/对应视频.csv",
+      "bytes": 2535,
+      "sha256": "ae533e0e583a2605cb7d47b9bcf20f4e5b173367a04d6573414254b787039877",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "16_ChatGPT 三种爬虫/文稿.txt",
+      "bytes": 444,
+      "sha256": "133ae49928e891421bbaf12bdf8c98a8748191a66b182b17bbb28a84b07c8caf",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "16_ChatGPT 三种爬虫/说明.txt",
+      "bytes": 641,
+      "sha256": "3a0b0971caa3061efd556320381f90c507e3b870ea0fe28dd4417b31f58030aa",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "17_查看网页源代码/其他版本/01-紧剪成片-17.2.srt",
+      "bytes": 1148,
+      "sha256": "d6bf6bcc4a025b22ba708e6c7fb51efd0f9872f9fc07dac1eb390831c2fd5b09",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "17_查看网页源代码/其他版本/01-紧剪成片-17.2.txt",
+      "bytes": 563,
+      "sha256": "2301a74edb898491e3e074a8cc5225b30f3c71b105c3ed4e96f0ba27ee15d955",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "17_查看网页源代码/其他版本/02-紧剪成片-17.3.srt",
+      "bytes": 1148,
+      "sha256": "648bf7160bf6d9d5ff45f8ea283249bee186203bc05c5fec55e1fa5adf77ed8b",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "17_查看网页源代码/其他版本/02-紧剪成片-17.3.txt",
+      "bytes": 563,
+      "sha256": "2301a74edb898491e3e074a8cc5225b30f3c71b105c3ed4e96f0ba27ee15d955",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "17_查看网页源代码/其他版本/03-紧剪成片-17.4.srt",
+      "bytes": 1148,
+      "sha256": "d9ee18136493c9be91feb4d7d86c2beb3b1631735b30fddcf91304577e70199e",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "17_查看网页源代码/其他版本/03-紧剪成片-17.4.txt",
+      "bytes": 563,
+      "sha256": "2301a74edb898491e3e074a8cc5225b30f3c71b105c3ed4e96f0ba27ee15d955",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "17_查看网页源代码/其他版本/04-紧剪前原稿.srt",
+      "bytes": 1301,
+      "sha256": "efbc197e99a3cec0237e364a757cd441e1f3843dca8d0d75747eeab4b8a7a81c",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "17_查看网页源代码/其他版本/04-紧剪前原稿.txt",
+      "bytes": 650,
+      "sha256": "b17f330541380eb33798a474311ec3d9ebcf18f19d791fdd641ea2d0d3375acd",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "17_查看网页源代码/字幕.srt",
+      "bytes": 1148,
+      "sha256": "b347377092676a6d6a2d0bbafe5112c927676a1d9252f6a8e5f0aad10d996a90",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "17_查看网页源代码/对应视频.csv",
+      "bytes": 2118,
+      "sha256": "cc076d107f26bea3fe849323e46af016d2df4975b597f1797f3fb3ea621a64a3",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "17_查看网页源代码/文稿.txt",
+      "bytes": 563,
+      "sha256": "2301a74edb898491e3e074a8cc5225b30f3c71b105c3ed4e96f0ba27ee15d955",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "17_查看网页源代码/说明.txt",
+      "bytes": 525,
+      "sha256": "fbee6c8609285b806ccca0be477c9ccd4f883e6cf5d83d4f9d7b0b12d6a5789d",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "19_微软 Topics Portfolio/其他版本/01-紧剪成片-19.2.srt",
+      "bytes": 1523,
+      "sha256": "e0f4607c748ccb37155bdae0f3f27fad63d24fe6e3cdd7d34d7c781625543def",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "19_微软 Topics Portfolio/其他版本/01-紧剪成片-19.2.txt",
+      "bytes": 773,
+      "sha256": "a005aaae344b17b7b664504da03e138f799e291fcba7e0a35f55d32f7fc2d3a4",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "19_微软 Topics Portfolio/其他版本/02-紧剪成片-19.3.srt",
+      "bytes": 1523,
+      "sha256": "856664e01cebe8833be307457dbff5709a9d62641291b04a1cc276add4352646",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "19_微软 Topics Portfolio/其他版本/02-紧剪成片-19.3.txt",
+      "bytes": 773,
+      "sha256": "a005aaae344b17b7b664504da03e138f799e291fcba7e0a35f55d32f7fc2d3a4",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "19_微软 Topics Portfolio/其他版本/03-紧剪成片-19.4.srt",
+      "bytes": 1523,
+      "sha256": "ff133b2b95843e026f8dc20e6aaecc722487fd51212a755e28a06da1bf8a777b",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "19_微软 Topics Portfolio/其他版本/03-紧剪成片-19.4.txt",
+      "bytes": 773,
+      "sha256": "a005aaae344b17b7b664504da03e138f799e291fcba7e0a35f55d32f7fc2d3a4",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "19_微软 Topics Portfolio/其他版本/04-紧剪前原稿.srt",
+      "bytes": 1763,
+      "sha256": "a5cedb90fb782986fd02227799b9f02c37950a046630306d95727b4de19688dd",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "19_微软 Topics Portfolio/其他版本/04-紧剪前原稿.txt",
+      "bytes": 881,
+      "sha256": "3f561f153959a9ee2375e4abc3b3e9121f4fe8e4cee440b4f0438f4bbc19c4b9",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "19_微软 Topics Portfolio/字幕.srt",
+      "bytes": 1523,
+      "sha256": "982a7841c723eed52e56eb86dcc5d6613c6548ade6eae35cbc9d8d69367b3e1c",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "19_微软 Topics Portfolio/对应视频.csv",
+      "bytes": 2148,
+      "sha256": "acfcfba42dead0c0ee6c776cabe7143e6206c74ccbb00435e0727859f74a57fe",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "19_微软 Topics Portfolio/文稿.txt",
+      "bytes": 773,
+      "sha256": "a005aaae344b17b7b664504da03e138f799e291fcba7e0a35f55d32f7fc2d3a4",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "19_微软 Topics Portfolio/说明.txt",
+      "bytes": 527,
+      "sha256": "097f3ffede7fdd79c57eec3abe6adfcaccf7456ccbbc600f635e74eee6273b18",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "20_可抓取的导航链接/其他版本/01-紧剪成片-20.2.srt",
+      "bytes": 561,
+      "sha256": "3ee64d1ee72ff9f32ebed7bdede87243ed2f5d68dd135324ad74ba61d455f928",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "20_可抓取的导航链接/其他版本/01-紧剪成片-20.2.txt",
+      "bytes": 337,
+      "sha256": "1e23e7b5b5c9d74d0f9cb995fcaceb9cb99890804dc42835af4d32691167a0c7",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "20_可抓取的导航链接/其他版本/02-紧剪成片-20.3.srt",
+      "bytes": 561,
+      "sha256": "d4c8405bfa719b42a000d34e500822a800abeeca3f74bfccc683f9e2e075a1f3",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "20_可抓取的导航链接/其他版本/02-紧剪成片-20.3.txt",
+      "bytes": 337,
+      "sha256": "1e23e7b5b5c9d74d0f9cb995fcaceb9cb99890804dc42835af4d32691167a0c7",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "20_可抓取的导航链接/其他版本/03-紧剪成片-20.4.srt",
+      "bytes": 561,
+      "sha256": "bc3119539e9874d8ca83e293a81b5fd38d9d6678018d366a9456117f81e42708",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "20_可抓取的导航链接/其他版本/03-紧剪成片-20.4.txt",
+      "bytes": 337,
+      "sha256": "1e23e7b5b5c9d74d0f9cb995fcaceb9cb99890804dc42835af4d32691167a0c7",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "20_可抓取的导航链接/其他版本/04-紧剪前原稿.srt",
+      "bytes": 654,
+      "sha256": "14628bbf6346f840bbb2ef8a959c50b0adf767f0dfa9b399390b0491b2f5f1ab",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "20_可抓取的导航链接/其他版本/04-紧剪前原稿.txt",
+      "bytes": 398,
+      "sha256": "8b8295fb0fcfa91b73909753f62ee31c225d2094de74ca6efc35cf309b23360e",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "20_可抓取的导航链接/字幕.srt",
+      "bytes": 561,
+      "sha256": "1f6491a7be7926acedfea2a48f033160ac119e106f969afc518fb92f8f0cea48",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "20_可抓取的导航链接/对应视频.csv",
+      "bytes": 2163,
+      "sha256": "6c0228c2bbcb6dbb45eba921bcf8da089a55cee58a5333d8395447fe68caa187",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "20_可抓取的导航链接/文稿.txt",
+      "bytes": 337,
+      "sha256": "1e23e7b5b5c9d74d0f9cb995fcaceb9cb99890804dc42835af4d32691167a0c7",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "20_可抓取的导航链接/说明.txt",
+      "bytes": 528,
+      "sha256": "84fb4a1f57384c6c38da76bc40d5ae2456f5538462d8c0ab562cb2d86714c9ec",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "21_大词与 GEO 结果/其他版本/01-成片-02-office.srt",
+      "bytes": 1050,
+      "sha256": "5b5d3aa2558447a4434b83a6a66528fb4ef4f558d5cbf38d478a1513cec10e18",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "21_大词与 GEO 结果/其他版本/01-成片-02-office.txt",
+      "bytes": 465,
+      "sha256": "f6fdc9ac424daea603086f825d808562748043922baff0b540672a5d35b69e04",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "21_大词与 GEO 结果/其他版本/02-成片-03-study.srt",
+      "bytes": 1050,
+      "sha256": "566b57f90b0023bf6889ca6ccf86e840d3890755d55a2b9fc17228f3963b537b",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "21_大词与 GEO 结果/其他版本/02-成片-03-study.txt",
+      "bytes": 465,
+      "sha256": "f6fdc9ac424daea603086f825d808562748043922baff0b540672a5d35b69e04",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "21_大词与 GEO 结果/其他版本/03-成片-04-plants.srt",
+      "bytes": 1050,
+      "sha256": "c4385ca926780c60dbc0c0f8d10c061047a4e6ddcd4dea1fe2a25ccea1baf0a7",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "21_大词与 GEO 结果/其他版本/03-成片-04-plants.txt",
+      "bytes": 465,
+      "sha256": "f6fdc9ac424daea603086f825d808562748043922baff0b540672a5d35b69e04",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "21_大词与 GEO 结果/字幕.srt",
+      "bytes": 1050,
+      "sha256": "c71501d3569c179f356102c52ea0225e4c4938193187d7925f06804d8f89589d",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "21_大词与 GEO 结果/对应视频.csv",
+      "bytes": 3013,
+      "sha256": "e06381322828934e9641d315bf9fb292ad4d9788149ab0930ad7aad1f45bb431",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "21_大词与 GEO 结果/文稿.txt",
+      "bytes": 465,
+      "sha256": "f6fdc9ac424daea603086f825d808562748043922baff0b540672a5d35b69e04",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "21_大词与 GEO 结果/说明.txt",
+      "bytes": 475,
+      "sha256": "ff47e3f34e3824b8c48a72ef0b0a82763a8c52183471e5a73a2619864e37c9d2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "22_商品描述的前40个单词/其他版本/01-画面提取-22.2.mp4.srt",
+      "bytes": 1188,
+      "sha256": "84436bad76188189687f9f6b321b1438f231c0a1230ffafb42da7e9c2e2b3ecd",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "22_商品描述的前40个单词/其他版本/01-画面提取-22.2.mp4.txt",
+      "bytes": 536,
+      "sha256": "fa8a4e423eaa283c80365cf0dd45c4c7483254ad26a7f7385080936df8ad3379",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "22_商品描述的前40个单词/其他版本/02-画面提取-22.3.mp4.srt",
+      "bytes": 1188,
+      "sha256": "1046a663ace93e8d3951af1f44f7414e968d2f44b76a7431cb1f82a0c8e79214",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "22_商品描述的前40个单词/其他版本/02-画面提取-22.3.mp4.txt",
+      "bytes": 536,
+      "sha256": "fa8a4e423eaa283c80365cf0dd45c4c7483254ad26a7f7385080936df8ad3379",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "22_商品描述的前40个单词/其他版本/03-画面提取-22.4.mp4.srt",
+      "bytes": 1188,
+      "sha256": "4320aa92ec9de41e3b001d135cdeef4f12677fa05a00be9602024206ac702bb5",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "22_商品描述的前40个单词/其他版本/03-画面提取-22.4.mp4.txt",
+      "bytes": 536,
+      "sha256": "fa8a4e423eaa283c80365cf0dd45c4c7483254ad26a7f7385080936df8ad3379",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "22_商品描述的前40个单词/字幕.srt",
+      "bytes": 1188,
+      "sha256": "714ee100adc3a16dc1b6d30f27be32f8ae8d55287c04d77099bc98014cf2d2f7",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "22_商品描述的前40个单词/对应视频.csv",
+      "bytes": 2580,
+      "sha256": "eebca885d36558b4dc29e99449b9b64a3f8abe76c5f5c278d3b3e7da2efa4db2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "22_商品描述的前40个单词/文稿.txt",
+      "bytes": 536,
+      "sha256": "fa8a4e423eaa283c80365cf0dd45c4c7483254ad26a7f7385080936df8ad3379",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "22_商品描述的前40个单词/说明.txt",
+      "bytes": 708,
+      "sha256": "ad06f62b0ecb9d18160f032825ed9536d8c27c86f29d8ed0b674c6100c7a7495",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "23_内容真更新与伪更新/其他版本/01-画面提取-23.2.mp4.srt",
+      "bytes": 760,
+      "sha256": "23b1f7bcb897137be43811baed179a31abb063f215c2aff09fe914c3a5d7cb21",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "23_内容真更新与伪更新/其他版本/01-画面提取-23.2.mp4.txt",
+      "bytes": 339,
+      "sha256": "98fc8aba59a3911479c17a69406d3f40a78c5ea77681070430b80c9b7e6447e0",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "23_内容真更新与伪更新/其他版本/02-画面提取-23.3.mp4.srt",
+      "bytes": 760,
+      "sha256": "92512f4678bf4d3198f7a42e6cee81a559faebda97691880a8c43c9e1f5fa621",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "23_内容真更新与伪更新/其他版本/02-画面提取-23.3.mp4.txt",
+      "bytes": 339,
+      "sha256": "98fc8aba59a3911479c17a69406d3f40a78c5ea77681070430b80c9b7e6447e0",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "23_内容真更新与伪更新/其他版本/03-画面提取-23.4.mp4.srt",
+      "bytes": 760,
+      "sha256": "3f5a7cc13bafc7b0629d918132f1eeba58f89cedb87163b0adcd759351c2c9ed",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "23_内容真更新与伪更新/其他版本/03-画面提取-23.4.mp4.txt",
+      "bytes": 339,
+      "sha256": "98fc8aba59a3911479c17a69406d3f40a78c5ea77681070430b80c9b7e6447e0",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "23_内容真更新与伪更新/字幕.srt",
+      "bytes": 760,
+      "sha256": "aabb0e8b5379653684191a67e860ef8c5644174cecfaf50e82bdcd786b33aad1",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "23_内容真更新与伪更新/对应视频.csv",
+      "bytes": 2524,
+      "sha256": "0b0bc83fdfc5af9ffa1456cd51d603c1be1fa2b00ea8fac53504745154c8758c",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "23_内容真更新与伪更新/文稿.txt",
+      "bytes": 339,
+      "sha256": "98fc8aba59a3911479c17a69406d3f40a78c5ea77681070430b80c9b7e6447e0",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "23_内容真更新与伪更新/说明.txt",
+      "bytes": 706,
+      "sha256": "a0b206e32198ad33a7265f7f385abbd6a63c7448a10718239d175a4554c48017",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "24_AI购买路径与GEO效果/其他版本/01-画面提取-24.2.mp4.srt",
+      "bytes": 1358,
+      "sha256": "72edb96cbc8caf7815742cd985f1389631eb27b6f32f33aee4f014a5aa5cadb5",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "24_AI购买路径与GEO效果/其他版本/01-画面提取-24.2.mp4.txt",
+      "bytes": 607,
+      "sha256": "fc1572aa4cc71e712bad0e0f1e1b8a1137e74e652de753a4af6afd7e541fb385",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "24_AI购买路径与GEO效果/其他版本/02-画面提取-24.3.mp4.srt",
+      "bytes": 1358,
+      "sha256": "a9b11d3415031b6a0345602878811b471bb265bcc0df65461adcd73839de4ff0",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "24_AI购买路径与GEO效果/其他版本/02-画面提取-24.3.mp4.txt",
+      "bytes": 607,
+      "sha256": "fc1572aa4cc71e712bad0e0f1e1b8a1137e74e652de753a4af6afd7e541fb385",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "24_AI购买路径与GEO效果/其他版本/03-画面提取-24.4.mp4.srt",
+      "bytes": 1358,
+      "sha256": "7daf40946583d05158ed3a8cd6bd00744222b1fa7c388cb3d5d16aa4a3ae0e57",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "24_AI购买路径与GEO效果/其他版本/03-画面提取-24.4.mp4.txt",
+      "bytes": 607,
+      "sha256": "fc1572aa4cc71e712bad0e0f1e1b8a1137e74e652de753a4af6afd7e541fb385",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "24_AI购买路径与GEO效果/字幕.srt",
+      "bytes": 1358,
+      "sha256": "b90693a1641a53e567e1af92d39aeba24eae50c9c829d1e3a0fce54a24512767",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "24_AI购买路径与GEO效果/对应视频.csv",
+      "bytes": 2548,
+      "sha256": "f03afcfa11a1d59344add8d98bc814a614c4dad8441e184ca7120a2383e27ca9",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "24_AI购买路径与GEO效果/文稿.txt",
+      "bytes": 607,
+      "sha256": "fc1572aa4cc71e712bad0e0f1e1b8a1137e74e652de753a4af6afd7e541fb385",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "24_AI购买路径与GEO效果/说明.txt",
+      "bytes": 705,
+      "sha256": "4fffd2775d17f267209d41213403bdd40f06d01543cde3404b38b7cb30f64975",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "25_图片 alt 与 GEO/其他版本/01-成片-02-办公室.srt",
+      "bytes": 914,
+      "sha256": "41e0d6997051cb0f68e2ebdd6eec01dc851a9a56b2a06f205356e7cb09821807",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "25_图片 alt 与 GEO/其他版本/01-成片-02-办公室.txt",
+      "bytes": 428,
+      "sha256": "2db8f2f4cdfe669533cb9f8e0b5bd04b0f130bea2247fd76b927cd3b7c551447",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "25_图片 alt 与 GEO/其他版本/02-成片-03-书房.srt",
+      "bytes": 914,
+      "sha256": "ef7bcd556488564f16e7c986a35e023475e98688b87e594e77e2d762f74d1597",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "25_图片 alt 与 GEO/其他版本/02-成片-03-书房.txt",
+      "bytes": 428,
+      "sha256": "2db8f2f4cdfe669533cb9f8e0b5bd04b0f130bea2247fd76b927cd3b7c551447",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "25_图片 alt 与 GEO/其他版本/03-成片-04-绿植.srt",
+      "bytes": 914,
+      "sha256": "b4cd2590c548c26426b8391e58946738b782dcb797ce48cc6e17235b967f962e",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "25_图片 alt 与 GEO/其他版本/03-成片-04-绿植.txt",
+      "bytes": 428,
+      "sha256": "2db8f2f4cdfe669533cb9f8e0b5bd04b0f130bea2247fd76b927cd3b7c551447",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "25_图片 alt 与 GEO/字幕.srt",
+      "bytes": 914,
+      "sha256": "bc10328311f07ff60b8261fd99877b1a536fe95d09b3e31b913af8092617f6a5",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "25_图片 alt 与 GEO/对应视频.csv",
+      "bytes": 2980,
+      "sha256": "072d0f15b3834fc247423d4fa2c6f77557911f1f38b5c3d4afa4c364732e05a2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "25_图片 alt 与 GEO/文稿.txt",
+      "bytes": 428,
+      "sha256": "2db8f2f4cdfe669533cb9f8e0b5bd04b0f130bea2247fd76b927cd3b7c551447",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "25_图片 alt 与 GEO/说明.txt",
+      "bytes": 474,
+      "sha256": "125c2b1bac4b37483405f8f6c53a796ea841cbc028e26ac05180994aaa092df2",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "26_Google AI Overview 与 GEO/其他版本/01-紧剪成片-26.2.srt",
+      "bytes": 1714,
+      "sha256": "498b9f5a72fb9701690e6b9b4bc46ac63e28268c676c3008e4007d19946adbfd",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "26_Google AI Overview 与 GEO/其他版本/01-紧剪成片-26.2.txt",
+      "bytes": 700,
+      "sha256": "e365c02d13077fed7e3fe103143a328ff78d85b5abcf56d29d08c67ae5b8e923",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "26_Google AI Overview 与 GEO/其他版本/02-紧剪成片-26.3.srt",
+      "bytes": 1714,
+      "sha256": "16a3c525ae9434a43997414ad0a2ab9d3dd6c154839550b359cddd1df5ab5ef1",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "26_Google AI Overview 与 GEO/其他版本/02-紧剪成片-26.3.txt",
+      "bytes": 700,
+      "sha256": "e365c02d13077fed7e3fe103143a328ff78d85b5abcf56d29d08c67ae5b8e923",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "26_Google AI Overview 与 GEO/其他版本/03-紧剪成片-26.4.srt",
+      "bytes": 1714,
+      "sha256": "6e6cb04d550d180e51c941e85ce254a36a6ea08cb1b8c34d7e7ebb6202502830",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "26_Google AI Overview 与 GEO/其他版本/03-紧剪成片-26.4.txt",
+      "bytes": 700,
+      "sha256": "e365c02d13077fed7e3fe103143a328ff78d85b5abcf56d29d08c67ae5b8e923",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "26_Google AI Overview 与 GEO/字幕.srt",
+      "bytes": 1714,
+      "sha256": "8f10b29bdb2a8fa8ca31e62b8c54da095b38be1b8f86c919d34b0600e906ad40",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "26_Google AI Overview 与 GEO/对应视频.csv",
+      "bytes": 1921,
+      "sha256": "4e69ddce08feee2a9e51efe4e64ab5680bbadc4973e055b3d2e78e8a9519d7e6",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "26_Google AI Overview 与 GEO/文稿.txt",
+      "bytes": 700,
+      "sha256": "e365c02d13077fed7e3fe103143a328ff78d85b5abcf56d29d08c67ae5b8e923",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "26_Google AI Overview 与 GEO/说明.txt",
+      "bytes": 518,
+      "sha256": "5a70d381c70e984d252f9b463ee46eae4ed827c8c316dba74e537b86edc5b83e",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "Google索引_Google 索引与 AI Overviews/其他版本/01-video-08-google-screenshots_02-office_video.srt",
+      "bytes": 1338,
+      "sha256": "08b07595d2005d7d1aa912cb63ba8748ef4853d7dddef1c7e1acf47af9a802b9",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "Google索引_Google 索引与 AI Overviews/其他版本/01-video-08-google-screenshots_02-office_video.txt",
+      "bytes": 621,
+      "sha256": "346376b8877bfd555f06688767f06faf76785bf2c5328ee9148f92ba42627a25",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "Google索引_Google 索引与 AI Overviews/其他版本/02-video-08-google-screenshots_03-study_video.srt",
+      "bytes": 1338,
+      "sha256": "208e8db7bd3157261a1fbf92922527f7f67fb003ebf006d83a86cf7b99d12f53",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "Google索引_Google 索引与 AI Overviews/其他版本/02-video-08-google-screenshots_03-study_video.txt",
+      "bytes": 621,
+      "sha256": "346376b8877bfd555f06688767f06faf76785bf2c5328ee9148f92ba42627a25",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "Google索引_Google 索引与 AI Overviews/其他版本/03-video-08-google-screenshots_04-plants_video.srt",
+      "bytes": 1338,
+      "sha256": "a2103ca64b3000affd9e178c1490ed60a84f5c75311967a04c6df8df927d7037",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "Google索引_Google 索引与 AI Overviews/其他版本/03-video-08-google-screenshots_04-plants_video.txt",
+      "bytes": 621,
+      "sha256": "346376b8877bfd555f06688767f06faf76785bf2c5328ee9148f92ba42627a25",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "Google索引_Google 索引与 AI Overviews/字幕.srt",
+      "bytes": 1338,
+      "sha256": "d005d1bce30afbc954226b13eda7474fa970d60d6ba0fa237ba22e22cba4bf84",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "Google索引_Google 索引与 AI Overviews/对应视频.csv",
+      "bytes": 2228,
+      "sha256": "30394fa8375e8e23719043e19fa05c89c611b5dd1f25409930e3c987a6447125",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "Google索引_Google 索引与 AI Overviews/文稿.txt",
+      "bytes": 621,
+      "sha256": "346376b8877bfd555f06688767f06faf76785bf2c5328ee9148f92ba42627a25",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "Google索引_Google 索引与 AI Overviews/说明.txt",
+      "bytes": 550,
+      "sha256": "e539c173315684191772a3fc9184447b3c96979fc70c975288c8df82da26f09b",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/01-pac-seven-clips-four-versions-20261016_four-videos-delivery-20261016_01-original.srt",
+      "bytes": 1415,
+      "sha256": "23cced648c44e8ef469e036fdcddc0a528d72cb32ad7a9d25c1c64296a2939f6",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/01-pac-seven-clips-four-versions-20261016_four-videos-delivery-20261016_01-original.txt",
+      "bytes": 764,
+      "sha256": "e0dbdbced296dd95400c7437a772c5017081324153c30f836627ef2077990a7a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/02-pac-seven-clips-four-versions-20261016_four-videos-delivery-20261016_02-office-1.06x.srt",
+      "bytes": 1415,
+      "sha256": "30e01545721546758f6c2b4d0026bcba66afcd45d0bdad4547b044bb4718c1cf",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/02-pac-seven-clips-four-versions-20261016_four-videos-delivery-20261016_02-office-1.06x.txt",
+      "bytes": 764,
+      "sha256": "e0dbdbced296dd95400c7437a772c5017081324153c30f836627ef2077990a7a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/03-pac-seven-clips-four-versions-20261016_four-videos-delivery-20261016_03-study-0.96x.srt",
+      "bytes": 1415,
+      "sha256": "691f9069b9893a5b06a1cb9893fb49755da1b9eeada76954d9938372a28bcd57",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/03-pac-seven-clips-four-versions-20261016_four-videos-delivery-20261016_03-study-0.96x.txt",
+      "bytes": 764,
+      "sha256": "e0dbdbced296dd95400c7437a772c5017081324153c30f836627ef2077990a7a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/04-pac-seven-clips-four-versions-20261016_four-videos-delivery-20261016_04-plants-1.12x.srt",
+      "bytes": 1415,
+      "sha256": "c76fc2515b266ebc59ebf829eff64a8133342ac33beb000bcebd60aa9019db4f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/04-pac-seven-clips-four-versions-20261016_four-videos-delivery-20261016_04-plants-1.12x.txt",
+      "bytes": 764,
+      "sha256": "e0dbdbced296dd95400c7437a772c5017081324153c30f836627ef2077990a7a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/05-peec-actual-image-four-versions-20261016_four-videos-peec-overlay-20261016_02-office-1.06x.srt",
+      "bytes": 1419,
+      "sha256": "b00db2f02407967078b9e9a1ed2813f29e2df650331ab4ad91ccc8542c0aa3d3",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/05-peec-actual-image-four-versions-20261016_four-videos-peec-overlay-20261016_02-office-1.06x.txt",
+      "bytes": 768,
+      "sha256": "c575eb6ccc9a7028ec0e399bc0226755b3aa163895fd380a990a955c846fa06c",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/06-peec-actual-image-four-versions-20261016_four-videos-peec-overlay-20261016_03-study-0.96x.srt",
+      "bytes": 1419,
+      "sha256": "cbc8cc1b3d7c1c51808cef9a30b92676b0079e08651d7101e080eaa6277bb926",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/06-peec-actual-image-four-versions-20261016_four-videos-peec-overlay-20261016_03-study-0.96x.txt",
+      "bytes": 768,
+      "sha256": "c575eb6ccc9a7028ec0e399bc0226755b3aa163895fd380a990a955c846fa06c",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/07-peec-actual-image-four-versions-20261016_four-videos-peec-overlay-20261016_04-plants-1.12x.srt",
+      "bytes": 1419,
+      "sha256": "046d88e18ba5c76a6e09fb467cbebf0ed5336c368f774f47a7516fd869b126ff",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/其他版本/07-peec-actual-image-four-versions-20261016_four-videos-peec-overlay-20261016_04-plants-1.12x.txt",
+      "bytes": 768,
+      "sha256": "c575eb6ccc9a7028ec0e399bc0226755b3aa163895fd380a990a955c846fa06c",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/字幕.srt",
+      "bytes": 1419,
+      "sha256": "fac0bd48d95b7250c1f41712376241e37845fd10a66a3250eb7c1ed08c97012f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/对应视频.csv",
+      "bytes": 6831,
+      "sha256": "69560d836453fdd31586fc7639b326477de8cdafe891d7e2b75af083a85b2094",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/文稿.txt",
+      "bytes": 768,
+      "sha256": "c575eb6ccc9a7028ec0e399bc0226755b3aa163895fd380a990a955c846fa06c",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "PAC_案例和数据的 GEO 影响/说明.txt",
+      "bytes": 582,
+      "sha256": "76db2c5da8c7697fe8cdda03772e2b6b83310bc6d51794f53bf3f8cad6b0eab1",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "先看这里.txt",
+      "bytes": 2870,
+      "sha256": "aa1969a8b326caf4f07594011e5909f8e62545299271593d04ed0c271199060a",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "字幕来源清单.json",
+      "bytes": 199300,
+      "sha256": "238774f1ed2872a574378930070cd30711ef8be22cf938ab6a885e2508066f96",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "整理摘要.json",
+      "bytes": 6112,
+      "sha256": "acfca08071484b7ecc8f8d1ff5a641231ad4728ca6431dc8ee4b37cb5225209f",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "未纳入主目录的记录.json",
+      "bytes": 4843,
+      "sha256": "58884a69c0ebe51a9816e2fabfcdfd2010fea44df2f1b1e4c66983bea9743f32",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    },
+    {
+      "path": "视频字幕总目录.csv",
+      "bytes": 91865,
+      "sha256": "e2c73783e260eb269b2177d9f6e1cdb0330286969e3f41de5148f3b992fd797b",
+      "date_time": [
+        2026,
+        10,
+        26,
+        2,
+        48,
+        16
+      ],
+      "compress_type": 8,
+      "create_system": 3,
+      "create_version": 20,
+      "extract_version": 20,
+      "external_attr": 2172649472,
+      "internal_attr": 0
+    }
+  ]
+}

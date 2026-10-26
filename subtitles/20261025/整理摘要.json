@@ -1,0 +1,227 @@
+[
+  {
+    "group": "01",
+    "topic": "llms.txt 的作用",
+    "folder": "01_llms.txt 的作用",
+    "subtitles": 4,
+    "mappings": 8,
+    "primary": "原片",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "02",
+    "topic": "llms.txt 与产品参数表",
+    "folder": "02_llms.txt 与产品参数表",
+    "subtitles": 6,
+    "mappings": 7,
+    "primary": "原片",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "03",
+    "topic": "连锁门店的 NAP 与结构化数据",
+    "folder": "03_连锁门店的 NAP 与结构化数据",
+    "subtitles": 8,
+    "mappings": 10,
+    "primary": "原片",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "04",
+    "topic": "robots.txt 与 AI 爬虫",
+    "folder": "04_robots.txt 与 AI 爬虫",
+    "subtitles": 9,
+    "mappings": 11,
+    "primary": "原片",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "05",
+    "topic": "象棋式与围棋式创业",
+    "folder": "05_象棋式与围棋式创业",
+    "subtitles": 6,
+    "mappings": 8,
+    "primary": "原片",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "06",
+    "topic": "连锁门店的信息索引",
+    "folder": "06_连锁门店的信息索引",
+    "subtitles": 5,
+    "mappings": 6,
+    "primary": "原片",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "07",
+    "topic": "TLDR 与 GEO 文章结构",
+    "folder": "07_TLDR 与 GEO 文章结构",
+    "subtitles": 5,
+    "mappings": 6,
+    "primary": "原片",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "08",
+    "topic": "ChatGPT Instant 与 Thinking",
+    "folder": "08_ChatGPT Instant 与 Thinking",
+    "subtitles": 5,
+    "mappings": 8,
+    "primary": "紧凑剪辑版",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "09",
+    "topic": "AI 代理购物",
+    "folder": "09_AI 代理购物",
+    "subtitles": 3,
+    "mappings": 3,
+    "primary": "紧凑剪辑版",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "10",
+    "topic": "多模态与图片搜索",
+    "folder": "10_多模态与图片搜索",
+    "subtitles": 5,
+    "mappings": 6,
+    "primary": "multimodal-four-088-093-095-20261014/01_原版_白底黑字_1.00x",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "11",
+    "topic": "品牌提及研究",
+    "folder": "11_品牌提及研究",
+    "subtitles": 8,
+    "mappings": 26,
+    "primary": "nine-clips-four-versions-20261015/delivery/01_original_1.00x",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "12",
+    "topic": "Prompt tracking",
+    "folder": "12_Prompt tracking",
+    "subtitles": 4,
+    "mappings": 14,
+    "primary": "prompt-tracking-four-20261016-web-citations/delivery/01-original",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "15",
+    "topic": "品牌名称语义与AI判断",
+    "folder": "15_品牌名称语义与AI判断",
+    "subtitles": 4,
+    "mappings": 4,
+    "primary": "画面提取-15.1.mp4",
+    "quality": "画面字幕提取（待校对）"
+  },
+  {
+    "group": "16",
+    "topic": "ChatGPT 三种爬虫",
+    "folder": "16_ChatGPT 三种爬虫",
+    "subtitles": 5,
+    "mappings": 5,
+    "primary": "紧剪成片-16.1",
+    "quality": "历史独立字幕（时间轴待复核）"
+  },
+  {
+    "group": "17",
+    "topic": "查看网页源代码",
+    "folder": "17_查看网页源代码",
+    "subtitles": 5,
+    "mappings": 5,
+    "primary": "紧剪成片-17.1",
+    "quality": "历史独立字幕（时间轴待复核）"
+  },
+  {
+    "group": "19",
+    "topic": "微软 Topics Portfolio",
+    "folder": "19_微软 Topics Portfolio",
+    "subtitles": 5,
+    "mappings": 5,
+    "primary": "紧剪成片-19.1",
+    "quality": "历史独立字幕（时间轴待复核）"
+  },
+  {
+    "group": "20",
+    "topic": "可抓取的导航链接",
+    "folder": "20_可抓取的导航链接",
+    "subtitles": 5,
+    "mappings": 5,
+    "primary": "紧剪成片-20.1",
+    "quality": "历史独立字幕（时间轴待复核）"
+  },
+  {
+    "group": "21",
+    "topic": "大词与 GEO 结果",
+    "folder": "21_大词与 GEO 结果",
+    "subtitles": 4,
+    "mappings": 8,
+    "primary": "成片-01-original",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "22",
+    "topic": "商品描述的前40个单词",
+    "folder": "22_商品描述的前40个单词",
+    "subtitles": 4,
+    "mappings": 4,
+    "primary": "画面提取-22.1.mp4",
+    "quality": "画面字幕提取（待校对）"
+  },
+  {
+    "group": "23",
+    "topic": "内容真更新与伪更新",
+    "folder": "23_内容真更新与伪更新",
+    "subtitles": 4,
+    "mappings": 4,
+    "primary": "画面提取-23.1.mp4",
+    "quality": "画面字幕提取（待校对）"
+  },
+  {
+    "group": "24",
+    "topic": "AI购买路径与GEO效果",
+    "folder": "24_AI购买路径与GEO效果",
+    "subtitles": 4,
+    "mappings": 4,
+    "primary": "画面提取-24.1.mp4",
+    "quality": "画面字幕提取（待校对）"
+  },
+  {
+    "group": "25",
+    "topic": "图片 alt 与 GEO",
+    "folder": "25_图片 alt 与 GEO",
+    "subtitles": 4,
+    "mappings": 8,
+    "primary": "成片-01-原背景",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "26",
+    "topic": "Google AI Overview 与 GEO",
+    "folder": "26_Google AI Overview 与 GEO",
+    "subtitles": 4,
+    "mappings": 4,
+    "primary": "紧剪成片-26.1",
+    "quality": "按原字幕及已记录倍速换算"
+  },
+  {
+    "group": "Google索引",
+    "topic": "Google 索引与 AI Overviews",
+    "folder": "Google索引_Google 索引与 AI Overviews",
+    "subtitles": 4,
+    "mappings": 4,
+    "primary": "video-08-google-screenshots/01-original/video",
+    "quality": "已有字幕原样提取"
+  },
+  {
+    "group": "PAC",
+    "topic": "案例和数据的 GEO 影响",
+    "folder": "PAC_案例和数据的 GEO 影响",
+    "subtitles": 8,
+    "mappings": 10,
+    "primary": "peec-actual-image-four-versions-20261016/four-videos-peec-overlay-20261016/01-original",
+    "quality": "已有字幕原样提取"
+  }
+]

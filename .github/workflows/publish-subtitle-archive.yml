@@ -1,0 +1,66 @@
+name: Publish organized video subtitles
+
+on:
+  push:
+    branches: [codex/subtitle-archive-20261025]
+    paths:
+      - subtitles/20261025/**
+      - deliveries/subtitles-20261025.json
+      - scripts/package_subtitle_archive.py
+      - .github/workflows/publish-subtitle-archive.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-subtitles-20261025
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/subtitle-archive-20261025'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            subtitles/20261025
+            deliveries
+            scripts
+      - name: Rebuild the approved ZIP and verify all checksums
+        run: python3 scripts/package_subtitle_archive.py
+      - name: Publish the subtitle archive to this private repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: subtitles-20261025-final
+        run: |
+          cat > dist/release-notes.md <<'NOTES'
+          按视频整理的字幕合集，涵盖工作区及本仓库历史视频。
+
+          - 25个视频主题/分组，128份SRT，183条视频版本对应记录。
+          - 每组提供纯文字稿、SRT及版本对应表；不同倍速、剪辑版本分别标明。
+          - 第15、22、23、24组来自画面字幕提取，文字已逐条核对，时间轴为近似值；其他历史近似时间轴与倍速换算稿也有说明。
+          - ZIP只包含字幕、文字稿及对应清单；原视频、原字幕和仓库可见性保持不变。
+
+          下载 `subtitles-25-groups.zip`，解压后打开“先看这里.txt”。
+          NOTES
+          gh release create "$RELEASE_TAG" dist/subtitles-25-groups.zip dist/SHA256SUMS.txt \
+            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title "25组视频字幕｜按视频整理（含GitHub历史成片）" \
+            --notes-file dist/release-notes.md
+          mkdir verified-download
+          gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern subtitles-25-groups.zip --dir verified-download
+          cmp dist/subtitles-25-groups.zip verified-download/subtitles-25-groups.zip
+          gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --json url,tagName,assets > dist/release-receipt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: subtitle-release-receipt-${{ github.run_id }}
+          path: |
+            dist/release-receipt.json
+            dist/SHA256SUMS.txt
+          retention-days: 7

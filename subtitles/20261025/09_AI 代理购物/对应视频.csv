@@ -1,0 +1,4 @@
+﻿视频分组,主题,字幕版本,时间轴,对应视频,SRT文件,纯文字稿,字幕来源类型,提示,来源链接
+09,AI 代理购物,紧凑剪辑版,剪辑后原速时间轴,来源分支中的紧凑剪辑成片（请按制作版本选择）,09_AI 代理购物/字幕.srt,09_AI 代理购物/文稿.txt,已有字幕原样提取,原仓库字幕；未重新识别或改写文字,https://github.com/shen25308/geo-video-making/blob/f5d94608a553405b8a9d9dfb06435138e92a5396/examples/video-09/source-tight.srt
+09,AI 代理购物,图文归档中的视频字幕快照,归档视频时间轴,历史来源对应表中的同主题成片,09_AI 代理购物/其他版本/01-图文归档中的视频字幕快照.srt,09_AI 代理购物/其他版本/01-图文归档中的视频字幕快照.txt,已有字幕原样提取,原仓库字幕；未重新识别或改写文字,https://github.com/shen25308/geo-video-making/blob/8702ac4db10e5ac35adec5084a6ebed32348b962/content/graphic-posts/source-transcripts/video-09.srt
+09,AI 代理购物,原稿-video-09-compilation,对应来源的原速时间轴,examples/video-09/source.mp4,09_AI 代理购物/其他版本/02-原稿-video-09-compilation.srt,09_AI 代理购物/其他版本/02-原稿-video-09-compilation.txt,已有字幕原样提取,原仓库字幕；未重新识别或改写文字,https://github.com/shen25308/geo-video-making/blob/f5d94608a553405b8a9d9dfb06435138e92a5396/examples/video-09/source.srt

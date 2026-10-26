@@ -1,0 +1,56 @@
+就是以前我们做GEO
+
+要自己整理一大堆prompt
+
+然后再去反复测试它
+
+但是微软提供一个全新的数据入口
+
+它叫做
+Topics Portfolio
+
+集成在
+Bing Webmaster Tools
+
+AI Performance
+报告里面
+
+它会把AI搜索里的
+grounding queries
+
+按照主题来进行分类
+
+然后给出三个指标
+
+Topic Size
+
+这个主题引用规模
+
+Sites Cited
+
+有多少网站
+参与了引用竞争
+
+Queries，这个主题包含
+多少不同的检索查询
+
+我觉得里面最有用的是
+Opportunity Queries
+
+它会展示一些
+引用其他网站
+
+却没有引用你的网站的Queries
+
+就是查询
+
+这样就可以找到
+我们和竞品网站之间的差距
+
+到底相差在哪里
+
+然后我们就可以根据
+Gap Analysis
+
+去做我们针对性的
+GEO优化

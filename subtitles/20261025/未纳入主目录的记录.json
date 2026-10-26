@@ -1,0 +1,114 @@
+[
+  {
+    "source": "n-n/outputs/中文字幕工作流/成品/0.91倍速-浅青圆体-现代办公室-20261004-191327/背景预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "n-n/outputs/中文字幕工作流/成品/0.93倍速-镜像白底字幕-暖色书房-20261004-191327/背景预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "n-n/outputs/中文字幕工作流/成品/0.95倍速-暖黄楷体-绿植空间-20261004-191327/背景预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "n-n/outputs/中文字幕工作流/成品/11cb3155aec5394efd5c892182fd5418-20261004-232003-lyi4sax2/字幕-自动识别未校对.srt",
+    "reason": "已有校对字幕，不混入早期自动识别稿"
+  },
+  {
+    "source": "n-n/outputs/中文字幕工作流/成品/5c8bf5b6a87b82ac356a65841edb38e7-20261006-145708-zz5bhe77/字幕-自动识别未校对.srt",
+    "reason": "已有校对字幕，不混入早期自动识别稿"
+  },
+  {
+    "source": "n-n/outputs/去字幕镜像换背景样片-20261004/03-镜像暖色书房新字幕-0.93倍速-样片.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "n-n/work/ffmpeg-runtime-check/probe.srt",
+    "reason": "程序测试样片"
+  },
+  {
+    "source": "n-n/work/tiny-full-workflow-verification/字幕.srt",
+    "reason": "程序测试样片"
+  },
+  {
+    "source": "n-n/work/tiny-full-workflow-verification/字幕版.srt",
+    "reason": "程序测试样片"
+  },
+  {
+    "source": "n-n/work/workflow-background-integration/check-ogcodf42/成品/中文 样片-20261004-191101-_3pi99sj/不换背景.srt",
+    "reason": "程序测试样片"
+  },
+  {
+    "source": "n-n/work/workflow-background-integration/check-ogcodf42/成品/中文 样片-20261004-191101-_3pi99sj/字幕.srt",
+    "reason": "程序测试样片"
+  },
+  {
+    "source": "n-n/work/workflow-background-integration/check-ogcodf42/成品/中文 样片-20261004-191101-_3pi99sj/换背景字幕版-20261004-191109-623999.srt",
+    "reason": "程序测试样片"
+  },
+  {
+    "source": "n-n/work/workflow-background-integration/check-ogcodf42/成品/中文 样片-20261004-191101-_3pi99sj/换背景字幕版-20261004-191115-887439.srt",
+    "reason": "程序测试样片"
+  },
+  {
+    "source": "n-n/work/workflow-background-integration/check-ogcodf42/成品/中文 样片-20261004-191101-_3pi99sj/背景预览-20261004-191102-891046.srt",
+    "reason": "程序测试样片"
+  },
+  {
+    "source": "n-n/work/workflow-background-integration/check-ogcodf42/成品/中文 样片-20261004-191101-_3pi99sj/背景预览-20261004-191108-159467.srt",
+    "reason": "程序测试样片"
+  },
+  {
+    "source": "Devy第二个视频/三版成品-20261004/预览/01-0.97倍速-现代办公室-蓝色信息条-8秒预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "Devy第二个视频/三版成品-20261004/预览/02-0.93倍速-暖色书房-暖白宋体卡片-8秒预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "Devy第二个视频/三版成品-20261004/预览/03-0.88倍速-绿植空间-黄字黑描边-8秒预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "第三个视频/三版成品-20261005/预览/01-0.97倍速-现代办公室-蓝色信息条-8秒预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "第三个视频/三版成品-20261005/预览/02-0.93倍速-暖色书房-暖白宋体卡片-8秒预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "第三个视频/三版成品-20261005/预览/03-0.88倍速-绿植空间-黄字黑描边-8秒预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "第四个/三版成品-20261006/预览/01-0.97倍速-现代办公室-蓝底金色强调-8秒预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "第四个/三版成品-20261006/预览/02-0.93倍速-暖色书房-宋体砖红强调-8秒预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "第四个/三版成品-20261006/预览/03-0.88倍速-绿植空间-黄字青绿强调-8秒预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "第五个视频/字幕-自动识别.srt",
+    "reason": "已有校对字幕，不混入早期自动识别稿"
+  },
+  {
+    "source": "第五个视频/三版成品-20261006/预览/01-0.97倍速-现代办公室-黄红漫画粗体-8秒预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "第五个视频/三版成品-20261006/预览/02-0.93倍速-暖色书房-奶油莓红漫画气泡-8秒预览.srt",
+    "reason": "短片预览或样片"
+  },
+  {
+    "source": "第五个视频/三版成品-20261006/预览/03-0.88倍速-绿植空间-青橙立体漫画字-8秒预览.srt",
+    "reason": "短片预览或样片"
+  }
+]
