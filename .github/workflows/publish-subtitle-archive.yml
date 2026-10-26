@@ -47,20 +47,31 @@ jobs:
 
           下载 `subtitles-25-groups.zip`，解压后打开“先看这里.txt”。
           NOTES
-          gh release create "$RELEASE_TAG" dist/subtitles-25-groups.zip dist/SHA256SUMS.txt \
-            --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
-            --title "25组视频字幕｜按视频整理（含GitHub历史成片）" \
-            --notes-file dist/release-notes.md
+          if ! gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$RELEASE_TAG" dist/subtitles-25-groups.zip dist/SHA256SUMS.txt \
+              --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+              --title "25组视频字幕｜按视频整理（含GitHub历史成片）" \
+              --notes-file dist/release-notes.md
+          fi
           mkdir verified-download
           gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
             --pattern subtitles-25-groups.zip --dir verified-download
           cmp dist/subtitles-25-groups.zip verified-download/subtitles-25-groups.zip
           gh release view "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
             --json url,tagName,assets > dist/release-receipt.json
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          release = json.loads(Path('dist/release-receipt.json').read_text())
+          print('## 下载完整字幕包')
+          print('本页底部 Artifacts 中的 **subtitles-25-groups-128-srt** 是完整字幕包，解压后直接得到按视频分类的文件夹。')
+          print('包含25组视频、128份SRT及纯文字稿；打开“先看这里.txt”查看对应关系。')
+          print(f"也可在 [Releases 下载页]({release['url']}) 的 Assets 中下载 **subtitles-25-groups.zip**。")
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: subtitle-release-receipt-${{ github.run_id }}
-          path: |
-            dist/release-receipt.json
-            dist/SHA256SUMS.txt
+          name: subtitles-25-groups-128-srt
+          path: subtitles/20261025/
+          if-no-files-found: error
+          compression-level: 9
           retention-days: 7
