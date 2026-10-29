@@ -1,0 +1,41 @@
+name: 第28组视频与图文交付
+run-name: 第28组 · 四版完整视频与图文
+
+on:
+  push:
+    branches: [codex/batch28-production-20261028]
+    paths: [deliveries/batch28-production-20261028.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: batch28-production-20261028
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/batch28-production-20261028'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install decoding tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Verify and deliver final files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/deliver_batch28.py \
+            --manifest deliveries/batch28-production-20261028.json \
+            --output-dir outputs/batch28-verified
+          printf '%s\n' '[四版视频](https://github.com/shen25308/geo-video-making/releases/tag/geo-video-${{ github.run_id }}-${{ github.run_attempt }})' '[图文和来源资料](https://github.com/shen25308/geo-video-making/releases/tag/batch28-graphics-20261028)' >> "$GITHUB_STEP_SUMMARY"
