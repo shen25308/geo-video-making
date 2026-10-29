@@ -1,0 +1,44 @@
+name: 第29组视频与图文交付
+run-name: 第29组 · 四版完整视频与四套图文
+
+on:
+  push:
+    branches: [codex/batch29-delivery-20261028-2145]
+    paths: [deliveries/batch29-delivery-20261028-2145.json]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: batch29-delivery-20261028-2145
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository == 'shen25308/geo-video-making' && github.ref == 'refs/heads/codex/batch29-delivery-20261028-2145'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install decoding tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg
+      - name: Check delivery guards
+        run: python -m unittest discover -s tests -p test_batch29_delivery.py -v
+      - name: Verify and deliver final files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python scripts/deliver_batch29.py \
+            --manifest deliveries/batch29-delivery-20261028-2145.json \
+            --output-dir outputs/batch29-verified
+          printf '%s\n' '[四版视频](https://github.com/shen25308/geo-video-making/releases/tag/batch29-videos-20261028-2145)' '[四套图文和来源资料](https://github.com/shen25308/geo-video-making/releases/tag/batch29-graphics-20261028-2145)' >> "$GITHUB_STEP_SUMMARY"
+
