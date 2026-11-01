@@ -1,0 +1,36 @@
+{
+  "status": "completed_with_disclosed_abbreviations",
+  "models": [
+    "faster-whisper small",
+    "faster-whisper large-v3-turbo"
+  ],
+  "method": "初轮逐词时间戳与强模型文本交叉核对；语境修正同音错字；不是人工逐字听校证明",
+  "corrections": [
+    "重购→重构",
+    "占外多品台内用→站外多平台内容",
+    "高权众→高权重",
+    "责过→结果",
+    "都与图片→都以图片"
+  ],
+  "unclear_phrases": [
+    {
+      "source_start": 27.193,
+      "source_end": 28.093,
+      "rendered_start": 29.239784946236558,
+      "rendered_end": 30.20752688172043,
+      "issue": "末尾英语词识别为out，无法可靠区分是否为alt",
+      "treatment": "完整保留原声；延长显示前一句已确认的AI是没有办法读取的，不擅自指定标签名称"
+    },
+    {
+      "source_start": 47.973,
+      "source_end": 48.873,
+      "rendered_start": 51.58387096774193,
+      "rendered_end": 52.5516129032258,
+      "issue": "GEO后术语无法可靠确认",
+      "treatment": "完整保留原声；延长显示前一句中已确认的Prompt Cluster作为问题库，不猜写末尾术语"
+    }
+  ],
+  "original_audio": "all speech retained",
+  "subtitle_cues": 27,
+  "line_break_review": "7 captions use explicit phrase boundaries; source timing and spoken content unchanged"
+}
