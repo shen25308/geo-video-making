@@ -1,0 +1,22 @@
+{
+  "font_size": 57,
+  "max_width": 0.95,
+  "faux_bold": 2.0,
+  "stroke_width": 1.0,
+  "outer_stroke_width": 2.0,
+  "shadow_x": 9,
+  "shadow_y": 10,
+  "background_color": "#FFF5DCFF",
+  "text_color": "#35203FFF",
+  "stroke_color": "#35203FFF",
+  "outer_stroke_color": "#FFFFFFFF",
+  "shadow_color": "#E76C9ADD",
+  "highlight_words": {
+    "GEO": "#F35637FF",
+    "AI": "#F35637FF",
+    "50": "#F35637FF",
+    "300": "#F35637FF",
+    "6倍": "#F35637FF",
+    "SEO": "#F35637FF"
+  }
+}

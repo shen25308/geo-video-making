@@ -1,6 +1,15 @@
 name: 云端视频制作
-run-name: "${{ github.event_name == 'push' && '视频 06/07 六版交付' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
+run-name: "${{ github.event_name == 'pull_request' && '视频 08 · 四个带字幕视频' || github.event_name == 'push' && '视频 06/07 六版交付' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
 on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - .github/workflows/cloud-video.yml
+      - scripts/render_four.py
+      - scripts/package_result.py
+      - tests/test_render_four.py
+      - tests/test_package_result.py
+      - examples/video-08/**
   push:
     branches: [codex/video-06-07]
     paths:
@@ -12,7 +21,7 @@ on:
       video:
         description: 原视频
         type: choice
-        options: [video-07, video-06, video-05, video-04, video-03, video-02, video-01]
+        options: [video-08, video-07, video-06, video-05, video-04, video-03, video-02, video-01]
         default: video-05
       mode:
         description: preview 为前 8 秒，full 为全片，subtitles 只输出字幕
@@ -68,7 +77,7 @@ jobs:
         run: |
           python - <<'PY'
           import os, math
-          assert os.environ['VIDEO_ID'] in {f'video-0{i}' for i in range(1, 8)}
+          assert os.environ['VIDEO_ID'] in {f'video-0{i}' for i in range(1, 9)}
           assert os.environ['MODE'] in {'preview', 'full', 'subtitles'}
           assert os.environ['BACKGROUND'] in {'office', 'study', 'plants', 'none'}
           assert os.environ['STYLE'] in {'comic', 'bubble', 'electric', 'plain'}
@@ -119,6 +128,98 @@ jobs:
             outputs/result/*.srt
             outputs/result/*.txt
             outputs/result/*.json
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  render_four:
+    if: github.event_name == 'pull_request' && github.head_ref == 'codex/video-08-four'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: video08-four-${{ github.event.pull_request.number }}
+      cancel-in-progress: true
+    env:
+      OMP_NUM_THREADS: '4'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: 安装视频工具、字体和项目环境
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-noto-cjk
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements.txt
+      - name: 检查字幕和四版交付逻辑
+        run: .venv/bin/python -m unittest discover -s tests -v
+      - name: 读取本次制作阶段
+        id: production
+        run: |
+          .venv/bin/python - <<'PY'
+          import json, os, re
+          from pathlib import Path
+          config = json.loads(Path('examples/video-08/production.json').read_text())
+          mode = config['mode']
+          assert mode in {'preview', 'full'}
+          reuse = config.get('reuse_artifact') if mode == 'full' else None
+          if reuse is not None:
+              assert isinstance(reuse['run_id'], int) and reuse['run_id'] > 0
+              assert re.fullmatch(r'[A-Za-z0-9_.-]+', reuse['name'])
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print(f'mode={mode}', file=output)
+              print(f"reuse_run_id={reuse['run_id'] if reuse else ''}", file=output)
+              print(f"reuse_name={reuse['name'] if reuse else ''}", file=output)
+          PY
+      - name: 下载已完成的三个背景版本
+        if: steps.production.outputs.reuse_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: ${{ steps.production.outputs.reuse_run_id }}
+          name: ${{ steps.production.outputs.reuse_name }}
+          path: outputs/reuse-package
+      - name: 展开供校验的历史产物
+        if: steps.production.outputs.reuse_run_id != ''
+        run: |
+          .venv/bin/python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          target = Path('outputs/reuse-package/unpacked').resolve()
+          with ZipFile('outputs/reuse-package/delivery.zip') as archive:
+              for member in archive.infolist():
+                  destination = (target / member.filename).resolve()
+                  assert destination.is_relative_to(target), 'Invalid archive path'
+                  assert (member.external_attr >> 16) & 0o170000 != 0o120000, 'Unexpected symlink'
+              archive.extractall(target)
+          PY
+      - name: 准备抠像模型
+        if: steps.production.outputs.reuse_run_id == ''
+        run: .venv/bin/python scripts/download_models.py --rvm
+      - name: 给原背景版加字幕并准备四个视频
+        env:
+          GEO_PRODUCTION_MODE: ${{ steps.production.outputs.mode }}
+          GEO_REUSE_RUN_ID: ${{ steps.production.outputs.reuse_run_id }}
+        run: |
+          geo_render_args=(--source-dir examples/video-08 --output-dir outputs/video08)
+          if [[ "$GEO_PRODUCTION_MODE" == 'full' ]]; then
+            geo_render_args+=(--approve-preview)
+          fi
+          if [[ -n "$GEO_REUSE_RUN_ID" ]]; then
+            geo_render_args+=(--reuse-dir outputs/reuse-package/unpacked/delivery)
+          fi
+          .venv/bin/python scripts/render_four.py "${geo_render_args[@]}"
+      - name: 仅交付四个MP4视频
+        uses: actions/upload-artifact@v4
+        with:
+          name: geo-video-08-four-videos-only-${{ steps.production.outputs.mode }}-${{ github.run_id }}
+          path: outputs/video08/delivery/*.mp4
           if-no-files-found: error
           retention-days: 7
           compression-level: 0

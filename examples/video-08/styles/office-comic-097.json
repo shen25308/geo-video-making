@@ -1,0 +1,13 @@
+{
+  "font_size": 58,
+  "center_y": 0.77,
+  "max_width": 0.94,
+  "highlight_words": {
+    "GEO": "#FF5B3CFF",
+    "AI": "#FF5B3CFF",
+    "50": "#FF5B3CFF",
+    "300": "#FF5B3CFF",
+    "6倍": "#FF5B3CFF",
+    "SEO": "#FF5B3CFF"
+  }
+}

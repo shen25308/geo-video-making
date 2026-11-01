@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "mode": "full",
+  "preview_approved": true,
+  "preview_review": {
+    "note": "用户已查看三套预览入口和效果对比，并明确答复：通过，继续制作完整三版。",
+    "source_sha256": "b664e485cc011ecafa1e0f92187da36c243e8343bf8335906ce080d9f476262a",
+    "background_sha256": {
+      "office": "704c48edd4ea06b94c5226ef7cef22c5157525556fb9b21b62ba60bdaf67795f",
+      "study": "843a170f0c70096df0f86fd08a6962330ad04d56818b3f42bda7da5f9128933a",
+      "plants": "0df793333ec6ce5989bbf0cd439b681936e6dafc4b83742b89ce6f7d921f81f3"
+    },
+    "preview_variants": [
+      "office-comic-097",
+      "study-bubble-093",
+      "plants-electric-088"
+    ]
+  },
+  "reuse_artifact": {
+    "run_id": 41286384058,
+    "name": "geo-video-08-four-full-41286384058"
+  }
+}

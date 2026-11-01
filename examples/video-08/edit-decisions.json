@@ -1,0 +1,110 @@
+{
+  "purpose": "将同一案例的10段口播按内容顺序连接，保留原声和完整语句",
+  "clips": [
+    {
+      "order": 1,
+      "source": "85802b22867cf1f58fe8a0eb760e48a8.mp4",
+      "original_duration": 4.708333,
+      "assembled_start": 0.0,
+      "normalized_duration": 4.733333333333333,
+      "trim_start": 0,
+      "trim_end": 4.708333,
+      "frame_rate": 30
+    },
+    {
+      "order": 2,
+      "source": "c640fbbd65b047041638b3a6dd1b2eb8.mp4",
+      "original_duration": 3.208333,
+      "assembled_start": 4.733333333333333,
+      "normalized_duration": 3.2333333333333334,
+      "trim_start": 0,
+      "trim_end": 3.208333,
+      "frame_rate": 30
+    },
+    {
+      "order": 3,
+      "source": "ba35d5a92feeec2ae1b1e0e792189c03.mp4",
+      "original_duration": 10.125,
+      "assembled_start": 7.966666666666667,
+      "normalized_duration": 10.133333333333333,
+      "trim_start": 0,
+      "trim_end": 10.125,
+      "frame_rate": 30
+    },
+    {
+      "order": 4,
+      "source": "ee820fc6c5475a4c062baeb0ee461bef.mp4",
+      "original_duration": 4.625,
+      "assembled_start": 18.1,
+      "normalized_duration": 4.633333333333334,
+      "trim_start": 0,
+      "trim_end": 4.625,
+      "frame_rate": 30
+    },
+    {
+      "order": 5,
+      "source": "fb489306ead70c864a270899d2121211.mp4",
+      "original_duration": 5.916667,
+      "assembled_start": 22.733333333333334,
+      "normalized_duration": 5.933333333333334,
+      "trim_start": 0,
+      "trim_end": 5.916667,
+      "frame_rate": 30
+    },
+    {
+      "order": 6,
+      "source": "fad723b7226c36f6d6059ab67b3487b7.mp4",
+      "original_duration": 2.875,
+      "assembled_start": 28.666666666666668,
+      "normalized_duration": 2.9,
+      "trim_start": 0,
+      "trim_end": 2.875,
+      "frame_rate": 30
+    },
+    {
+      "order": 7,
+      "source": "712fd0d5d1227fa05b50ee1ef286fd68.mp4",
+      "original_duration": 4.48,
+      "assembled_start": 31.566666666666666,
+      "normalized_duration": 4.5,
+      "trim_start": 0,
+      "trim_end": 4.48,
+      "frame_rate": 30
+    },
+    {
+      "order": 8,
+      "source": "f98e72d7f77cf9df9078d42dd201e53c.mp4",
+      "original_duration": 6.041667,
+      "assembled_start": 36.06666666666666,
+      "normalized_duration": 6.066666666666666,
+      "trim_start": 0,
+      "trim_end": 6.041667,
+      "frame_rate": 30
+    },
+    {
+      "order": 9,
+      "source": "c01a12c4c3de05f0fe07013ffc794ef5.mp4",
+      "original_duration": 6.916667,
+      "assembled_start": 42.133333333333326,
+      "normalized_duration": 6.933333333333334,
+      "trim_start": 0,
+      "trim_end": 6.916667,
+      "frame_rate": 30
+    },
+    {
+      "order": 10,
+      "source": "e61fba84cf9e7e541f2d984dba89f4c9.mp4",
+      "original_duration": 4.833333,
+      "assembled_start": 49.06666666666666,
+      "normalized_duration": 4.833333333333333,
+      "trim_start": 0,
+      "trim_end": 4.833333,
+      "frame_rate": 30
+    }
+  ],
+  "normalized_duration": 53.9,
+  "subtitle_review": "ASR结合语境修正常见错字；末尾GEO术语待二次核验",
+  "source_media_unchanged": true,
+  "assembled_source": "source-cfr.mp4",
+  "normalization": "Each clip uses ceil(duration*30) frames and matching 48000Hz samples; at most 1 frame of end hold; no speech cuts."
+}
