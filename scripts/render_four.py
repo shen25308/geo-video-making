@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render one unchanged source plus the three studio presets and package them."""
+"""Deliver four captioned videos, keeping production metadata outside the package."""
 from __future__ import annotations
 
 import argparse
@@ -13,6 +13,10 @@ import sys
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "studio"))
+from captions import read_srt
+from make_video import style_for
 VARIANTS = (
     ("office-comic-097", "办公室漫画版", "office", "comic", 0.97),
     ("study-bubble-093", "书房气泡版", "study", "bubble", 0.93),
@@ -77,6 +81,13 @@ def command(source_dir: Path, output: Path, variant: tuple, mode: str) -> list[s
     return args
 
 
+def original_command(source_dir: Path, output: Path) -> list[str]:
+    return [sys.executable, str(ROOT / "make_video.py"), str(source_dir / "source.mp4"),
+            "--srt", str(source_dir / "source.srt"), "--output-dir", str(output),
+            "--background", "none", "--style", "comic", "--speed", "1.0", "--no-mirror",
+            "--style-json", str(source_dir / "styles/office-comic-097.json"), "--mode", "full"]
+
+
 def probe(path: Path) -> dict:
     info = json.loads(subprocess.check_output([
         "ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json", str(path),
@@ -89,15 +100,72 @@ def probe(path: Path) -> dict:
             "audio_duration": float(audio.get("duration") or info["format"]["duration"]) if audio else None}
 
 
-def copy_original(source: Path, destination: Path) -> dict:
-    shutil.copyfile(source, destination)
-    sha = digest(source)
-    if digest(destination) != sha:
-        raise RuntimeError("原片复制校验失败")
-    return {"status": "completed", "mode": "assembled_original", "preview": False,
-            "output": destination.name, "speed": 1.0, "mirror": False,
-            "background": "original", "subtitles_burned": False,
-            "source_sha256": sha, "copy_sha256_verified": True, **probe(destination)}
+def expected_style(source_dir: Path, variant: tuple) -> dict:
+    settings = style_for(variant[3])
+    settings.update(read_json(source_dir / "styles" / f"{variant[0]}.json"))
+    return settings
+
+
+def validate_result(video: Path, rendered_srt: Path, source_srt: Path,
+                    original_info: dict, speed: float, mode: str, report: dict) -> dict:
+    if report.get("status") != "completed" or report.get("decode_passed") is not True:
+        raise ValueError(f"制作未完成或未通过解码检查：{video}")
+    if report.get("mode") != mode or report.get("preview") is not (mode == "preview"):
+        raise ValueError(f"制作模式不符：{video}")
+    actual = probe(video)
+    limit = min(8, original_info["duration"]) if mode == "preview" else original_info["duration"]
+    if (actual["width"], actual["height"]) != (original_info["width"], original_info["height"]):
+        raise ValueError(f"尺寸不符：{video}")
+    if abs(actual["duration"] - limit / speed) > 0.3:
+        raise ValueError(f"时长不符：{video}")
+    if original_info["audio_codec"] and (not actual["audio_codec"] or abs(actual["audio_duration"] - actual["duration"]) > 0.15):
+        raise ValueError(f"音轨或音视频时长检查失败：{video}")
+    expected = [dict(c, end=min(c["end"], limit)) for c in read_srt(source_srt) if c["start"] < limit]
+    cues = read_srt(rendered_srt)
+    if len(cues) != len(expected):
+        raise ValueError(f"字幕数量不符：{rendered_srt}")
+    for source, rendered in zip(expected, cues):
+        if (source["text"] != rendered["text"] or
+                abs(source["start"] / speed - rendered["start"]) > 0.002 or
+                abs(source["end"] / speed - rendered["end"]) > 0.002):
+            raise ValueError(f"字幕文字或时间映射不符：{rendered_srt}")
+    return actual
+
+
+def validated_reuse(source_dir: Path, reuse_dir: Path, original_info: dict) -> dict:
+    """Accept only a matching, successful full delivery with its provenance reports."""
+    batch = read_json(reuse_dir / "report.json")
+    if (batch.get("status") != "completed" or batch.get("mode") != "full" or
+            batch.get("preview") is not False or batch.get("video_count") != 4):
+        raise ValueError("复用目录必须是成功的四视频全片交付，且保留制作报告")
+    source_sha = digest(source_dir / "source.mp4")
+    original = read_json(reuse_dir / "01-original.report.json")
+    if (original.get("status") != "completed" or original.get("source_sha256") != source_sha or
+            digest(reuse_dir / "01-original.mp4") != source_sha):
+        raise ValueError("复用目录的原片与本次原片不一致")
+    if digest(reuse_dir / "source.srt") != digest(source_dir / "source.srt"):
+        raise ValueError("复用目录的原片字幕已变化，不能复用烧录字幕的视频")
+    reused = {}
+    for number, variant in enumerate(VARIANTS, 2):
+        name, _, background, style, speed = variant
+        stem = f"{number:02d}-{name}"
+        video, srt = reuse_dir / f"{stem}.mp4", reuse_dir / f"{stem}.srt"
+        report = read_json(reuse_dir / f"{stem}.report.json")
+        bg = report.get("background")
+        if not isinstance(bg, dict):
+            raise ValueError(f"复用视频缺少背景制作记录：{name}")
+        config = bg.get("config")
+        if (not isinstance(config, dict) or config.get("source_sha256") != source_sha or
+                bg.get("background_sha256") != digest(BACKGROUNDS[background])):
+            raise ValueError(f"复用视频的源片或背景不一致：{name}")
+        if (report.get("background_preset") != background or report.get("subtitle_style") != style or
+                report.get("speed") != speed or report.get("mirror") is not True or
+                report.get("style") != expected_style(source_dir, variant) or
+                report.get("output") != video.name or report.get("rendered_subtitles") != srt.name):
+            raise ValueError(f"复用视频的样式或制作参数不一致：{name}")
+        actual = validate_result(video, srt, source_dir / "source.srt", original_info, speed, "full", report)
+        reused[name] = (video, srt, report, actual)
+    return reused
 
 
 def retime_review(review: dict, speed: float, limit: float) -> dict:
@@ -112,7 +180,8 @@ def retime_review(review: dict, speed: float, limit: float) -> dict:
     return result
 
 
-def render(source_dir: Path, output: Path, mode: str, production: dict) -> Path:
+def render(source_dir: Path, output: Path, mode: str, production: dict,
+           reuse_dir: Path | None = None) -> Path:
     source, subtitles = source_dir / "source.mp4", source_dir / "source.srt"
     required = [source, subtitles] + [source_dir / "styles" / f"{v[0]}.json" for v in VARIANTS]
     for path in required:
@@ -120,74 +189,92 @@ def render(source_dir: Path, output: Path, mode: str, production: dict) -> Path:
             raise ValueError(f"缺少输入：{path}")
     if output == source_dir or source_dir in output.parents:
         raise ValueError("输出目录不能位于源素材目录内")
+    if output.exists():
+        raise FileExistsError(f"输出目录已存在：{output}")
     if mode == "full":
         validate_review(production, source)
     original_info = probe(source)
+    source_sha = digest(source)
+    reused = {}
+    if reuse_dir is not None:
+        if mode != "full":
+            raise ValueError("--reuse-dir 仅支持复用完整成片")
+        if output == reuse_dir or reuse_dir in output.parents:
+            raise ValueError("输出目录不能位于复用素材目录内")
+        reused = validated_reuse(source_dir, reuse_dir, original_info)
     output.mkdir(parents=True, exist_ok=False)
     delivery = output / "delivery"
     delivery.mkdir()
+    reports = output / "reports"
+    reports.mkdir()
     batch = {"status": "running", "mode": mode, "preview": mode == "preview",
              "expected_video_count": 4, "videos": []}
     review_path = source_dir / "subtitle-review.json"
     review = read_json(review_path) if review_path.is_file() else None
     try:
-        original = copy_original(source, delivery / "01-original.mp4")
-        original["label"] = "合并原片（完整，未变速、未镜像、未烧录字幕）"
-        save(delivery / "01-original.report.json", original)
+        first_job = output / "original-captioned"
+        subprocess.run(original_command(source_dir, first_job), check=True, cwd=ROOT)
+        original = read_json(first_job / "report.json")
+        actual = validate_result(first_job / "video.mp4", first_job / "video.srt", subtitles,
+                                 original_info, 1.0, "full", original)
+        if original.get("speed") != 1.0 or original.get("mirror") is not False:
+            raise RuntimeError("原背景字幕版意外改变了速度或镜像设置")
+        shutil.copyfile(first_job / "video.mp4", delivery / "01-original-captioned.mp4")
+        shutil.copyfile(first_job / "video.srt", reports / "01-original-captioned.srt")
+        original.update(output="01-original-captioned.mp4", label="原背景字幕版（完整，1倍速、不镜像）",
+                        background_preset="none", subtitles_burned=True, source_sha256=source_sha,
+                        media_checks=actual, rendered_subtitles="reports/01-original-captioned.srt")
+        save(reports / "01-original-captioned.report.json", original)
         batch["videos"].append(original)
-        shutil.copyfile(subtitles, delivery / "source.srt")
+        shutil.copyfile(subtitles, reports / "source.srt")
         for filename in ("edit-decisions.json", "transcript.txt"):
             if (source_dir / filename).is_file():
-                shutil.copyfile(source_dir / filename, delivery / filename)
+                shutil.copyfile(source_dir / filename, reports / filename)
         if review is not None:
-            save(delivery / "source.subtitle-review.json", retime_review(review, 1, original_info["duration"]))
+            save(reports / "source.subtitle-review.json", retime_review(review, 1, original_info["duration"]))
         for number, variant in enumerate(VARIANTS, 2):
             name, label, background, style, speed = variant
-            job = output / name
-            subprocess.run(command(source_dir, job, variant, mode), check=True, cwd=ROOT)
-            report = read_json(job / "report.json")
-            if report.get("status") != "completed" or not report.get("decode_passed"):
-                raise RuntimeError(f"{name} 未完成或解码检查未通过")
-            if report.get("preview") != (mode == "preview"):
-                raise RuntimeError(f"{name} 的实际制作模式与本批不一致")
-            actual = probe(job / "video.mp4")
+            if name in reused:
+                video, srt, report, actual = reused[name]
+                report = deepcopy(report)
+                report.update(reused_from=str(reuse_dir), reused_video_sha256=digest(video))
+            else:
+                job = output / name
+                subprocess.run(command(source_dir, job, variant, mode), check=True, cwd=ROOT)
+                video, srt = job / "video.mp4", job / "video.srt"
+                report = read_json(job / "report.json")
+                actual = validate_result(video, srt, subtitles, original_info, speed, mode, report)
             limit = min(8, original_info["duration"]) if mode == "preview" else original_info["duration"]
-            if (actual["width"], actual["height"]) != (original_info["width"], original_info["height"]):
-                raise RuntimeError(f"{name} 尺寸不符")
-            if abs(actual["duration"] - limit / speed) > 0.3:
-                raise RuntimeError(f"{name} 时长不符")
-            if original_info["audio_codec"] and (not actual["audio_codec"] or abs(actual["audio_duration"] - actual["duration"]) > 0.15):
-                raise RuntimeError(f"{name} 音轨或音视频时长检查失败")
             stem = f"{number:02d}-{name}"
-            shutil.copyfile(job / "video.mp4", delivery / f"{stem}.mp4")
-            shutil.copyfile(job / "video.srt", delivery / f"{stem}.srt")
-            report.update(output=f"{stem}.mp4", rendered_subtitles=f"{stem}.srt",
+            shutil.copyfile(video, delivery / f"{stem}.mp4")
+            if digest(video) != digest(delivery / f"{stem}.mp4"):
+                raise RuntimeError(f"视频复制校验失败：{name}")
+            shutil.copyfile(srt, reports / f"{stem}.srt")
+            report.update(output=f"{stem}.mp4", rendered_subtitles=f"reports/{stem}.srt",
                           label=label + ("（前8秒预览）" if mode == "preview" else "（完整）"),
                           background_preset=background, subtitle_style=style, media_checks=actual)
             if review is not None:
                 filename = f"{stem}.subtitle-review.json"
-                save(delivery / filename, retime_review(review, speed, limit))
-                report["subtitle_review_file"] = filename
-            save(delivery / f"{stem}.report.json", report)
+                save(reports / filename, retime_review(review, speed, limit))
+                report["subtitle_review_file"] = f"reports/{filename}"
+            save(reports / f"{stem}.report.json", report)
             batch["videos"].append(report)
-        files = sorted(delivery.glob("*.mp4"))
-        if len(files) != 4 or len(batch["videos"]) != 4:
-            raise RuntimeError("交付包必须恰好包含4个视频")
+        files = sorted(delivery.iterdir())
+        if len(files) != 4 or any(not p.is_file() or p.suffix != ".mp4" for p in files) or len(batch["videos"]) != 4:
+            raise RuntimeError("交付目录必须只有4个MP4视频")
+        if digest(source) != source_sha:
+            raise RuntimeError("制作过程中源视频发生变化")
         batch.update(status="completed", video_count=4,
-                     description="1份完整合并原片＋3份前8秒预览，尚不是三套完整成片" if mode == "preview" else "1份完整合并原片＋3份完整处理版",
-                     source_timeline="source.srt 使用合并原片时间轴；每版编号SRT使用对应输出时间轴",
+                     description="1份完整原背景字幕版＋3份前8秒预览，尚不是三套完整成片" if mode == "preview" else "1份完整原背景字幕版＋3份完整处理版；全部包含画面字幕",
+                     source_sha256=source_sha, source_unchanged=True, delivery_files="MP4 only",
+                     source_timeline="内部 reports/source.srt 使用合并原片时间轴；各版SRT及报告不交付",
                      visual_review="预览和技术检查不能自动代表用户视觉批准")
-        (delivery / "说明.txt").write_text(batch["description"] + "\n\n"
-            "01-original.mp4：原背景、原声、1倍速、不镜像、不烧录字幕。\n"
-            "02：办公室、漫画字幕、0.97倍速。\n03：书房、气泡字幕、0.93倍速。\n"
-            "04：绿植、青橙字幕、0.88倍速。三个处理版均保留原声并镜像。\n\n"
-            "source.srt 是合并原片时间轴；编号SRT对应各输出视频。字幕复核记录中的模糊术语保留原声，字幕仅展示能确认的内容。\n",
-            encoding="utf-8")
-        save(delivery / "report.json", batch)
-        subprocess.run([sys.executable, str(ROOT / "scripts/package_result.py"), str(delivery)], check=True, cwd=ROOT)
+        save(output / "report.json", batch)
+        subprocess.run([sys.executable, str(ROOT / "scripts/package_result.py"), str(delivery),
+                        "--videos-only", "--report", str(output / "report.json")], check=True, cwd=ROOT)
         archive = delivery.with_suffix(".zip")
         with ZipFile(archive) as packed:
-            if packed.testzip() is not None or len([n for n in packed.namelist() if n.endswith(".mp4")]) != 4:
+            if packed.testzip() is not None or sorted(packed.namelist()) != [p.name for p in files]:
                 raise RuntimeError("ZIP 完整性或视频数量检查失败")
         batch["archive"] = str(archive)
         save(output / "report.json", batch)
@@ -204,12 +291,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output-dir", type=Path, required=True, help="必须为新的目录")
     parser.add_argument("--mode", choices=("preview", "full"), help="省略时读取 production.json")
     parser.add_argument("--approve-preview", action="store_true", help="仅在本次三套预览已获用户确认时使用")
+    parser.add_argument("--reuse-dir", type=Path, help="复用带报告的旧成功全片交付目录，只重新制作第一个字幕视频")
     args = parser.parse_args(argv)
     try:
         source_dir = args.source_dir.expanduser().resolve()
         production = read_json(source_dir / "production.json")
         mode = resolve_mode(args.mode, production, args.approve_preview)
-        archive = render(source_dir, args.output_dir.expanduser().resolve(), mode, production)
+        reuse_dir = args.reuse_dir.expanduser().resolve() if args.reuse_dir else None
+        archive = render(source_dir, args.output_dir.expanduser().resolve(), mode, production, reuse_dir)
     except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as exc:
         parser.exit(1, str(exc) + "\n")
     print(f"完成：{archive}")
