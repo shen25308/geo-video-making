@@ -26,3 +26,5 @@ downloads/
 *.npz
 # Five small original source clips form the portable examples (27 MB total).
 !examples/video-*/source.mp4
+# Finished English dub track for video-08 (input for the lip-sync step).
+!examples/video-*/en-dub/english.wav

@@ -18,6 +18,8 @@ digital-human model files; do not use them as cloud startup commands.
 ## Production
 
 - Originals and source-timeline SRTs are in `examples/video-01` to `video-05`.
+- `examples/video-08` has a finished English dub track awaiting HeyGen lip sync;
+  follow `examples/video-08/en-dub/README.md`.
 - Read README.md and docs/云端操作指南.md. Preserve existing source media and
   reviewed subtitles. Use a fresh `outputs/` directory for every render.
 - For a new source/background pair, create an 8-second preview, show it, and

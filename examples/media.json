@@ -33,5 +33,12 @@
     "sha256": "6e722f8b6eee46c97afdf2b8863d95b6f5530a83b156fddc2316aabf8c907bc4",
     "subtitles": "examples/video-05/source.srt",
     "source": "examples/video-05/source.mp4"
+  },
+  {
+    "id": "video-08",
+    "bytes": 11068878,
+    "sha256": "4d0cda3876ac0bd24bcf89d7df43dfa9ccc553673c89d677f7791d68138c59a4",
+    "subtitles": "examples/video-08/source.srt",
+    "source": "examples/video-08/source.mp4"
   }
 ]

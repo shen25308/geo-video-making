@@ -1,0 +1,35 @@
+1
+00:00:00,000 --> 00:00:02,580
+Right now, go check this setting on your website
+
+2
+00:00:02,600 --> 00:00:03,960
+robots.txt
+
+3
+00:00:03,980 --> 00:00:05,820
+Check how you've set the rules for AI crawlers
+
+4
+00:00:05,840 --> 00:00:07,400
+and whether you've locked them out
+
+5
+00:00:07,420 --> 00:00:08,840
+I come from a technical background, so
+
+6
+00:00:08,860 --> 00:00:11,240
+I know all too well how crazy powerful Cloudflare is
+
+7
+00:00:11,260 --> 00:00:13,200
+It can straight-up turn a lot of crawlers away
+
+8
+00:00:13,220 --> 00:00:15,740
+If you've been optimizing forever and still see no results,
+
+9
+00:00:15,760 --> 00:00:18,390
+check whether you've just blocked GPT and Gemini altogether
