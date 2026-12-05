@@ -2,4 +2,5 @@
 Pillow>=10.4,<13
 numpy>=1.26,<2
 onnxruntime==1.19.2
+opencv-python-headless>=4.10,<4.12
 opencc-python-reimplemented==0.1.7

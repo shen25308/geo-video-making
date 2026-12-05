@@ -29,7 +29,7 @@ python3 SKILL_DIR/scripts/replace_background.py INPUT.mov \
   --work-dir WORK/matte-test --seconds 8 --reuse-matte
 ```
 
-复用前校验源文件、模型、设置和蒙版 SHA-256；不要用8秒缓存处理全片。多个背景顺序调用并分别计时。保留工作目录中的 alpha.mkv 和 matte.json 才能复用。
+复用前校验源文件、模型、设置和蒙版 SHA-256；不要用8秒缓存处理全片。`--matte-only` 只生成或校验 alpha.mkv 与 matte.json，不合成；项目的增强人物合成（`studio/person_composite.py`）用它取得蒙版。不带该参数时行为与认可基准完全相同。多个背景顺序调用并分别计时。保留工作目录中的 alpha.mkv 和 matte.json 才能复用。
 
 ## 依赖与模型
 

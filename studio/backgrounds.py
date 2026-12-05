@@ -10,11 +10,15 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import time
 import uuid
 
 BASE = Path(__file__).resolve().parent
 MODEL_SHA = "88d4531297118f595bf2fd60f6f566aec2e559393802d1f436c380f0cbbd2828"
 PRESETS = ("现代办公室", "暖色书房", "绿植空间")
+# basic: the user-accepted RVM maskedmerge baseline, byte-identical to before.
+# enhanced: same RVM alpha, composited by person_composite (edges, colour, depth).
+PERSON_MODES = ("basic", "enhanced")
 
 
 def digest(path: Path) -> str:
@@ -56,7 +60,16 @@ def options(config: dict) -> dict:
         if getattr(picture, "n_frames", 1) != 1:
             raise ValueError("背景目前支持静态图片，请选择 PNG、JPEG 或单帧 WebP。")
         picture.verify()
-    return {**value, "enabled": True, "image": str(path), "preview_seconds": float(seconds)}
+    person = value.get("person", "basic")
+    if person not in PERSON_MODES:
+        raise ValueError("background.person 必须是 basic（认可基准）或 enhanced（增强合成）。")
+    result = {**value, "enabled": True, "image": str(path), "preview_seconds": float(seconds), "person": person}
+    if person == "enhanced":
+        import person_composite
+        result["person_params"] = person_composite.params(value.get("person_params"))
+    else:
+        result.pop("person_params", None)
+    return result
 
 
 def for_batch(config: dict, index: int) -> dict:
@@ -101,6 +114,10 @@ def review_key(video: Path, config: dict) -> str:
     identity = {"source": digest(video), "background": digest(Path(value["image"])),
                 "model": MODEL_SHA, "fps": 30, "ratio": 0.375, "threads": 4,
                 "inference_long_edge": 1280, "schema": 1}
+    if value["person"] != "basic":
+        # Existing approvals of the baseline keep their keys; an enhanced look
+        # with any different parameter needs its own preview.
+        identity["person"] = {"mode": value["person"], "params": value["person_params"]}
     return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
 
 
@@ -147,20 +164,7 @@ def cache_location(expected: dict, preview: bool) -> tuple[Path, bool]:
     return root / uuid.uuid4().hex, False
 
 
-def replace(video: Path, output: Path, config: dict, *, seconds: float | None = None) -> dict:
-    value = options(config)
-    python, script, model = runtime()
-    expected = source_config(video, seconds)
-    cache, reuse = cache_location(expected, seconds is not None)
-    args = [str(python), "-u", str(script), str(video), "--background", value["image"],
-            "--output", str(output), "--work-dir", str(cache), "--model", str(model)]
-    if seconds is not None:
-        args.extend(["--seconds", str(seconds)])
-    if reuse:
-        args.append("--reuse-matte")
-    print("换背景：" + ("复用已校验的人物蒙版…" if reuse else "识别人物并保留动作…"), flush=True)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    log = output.with_suffix(".log")
+def _run_tool(args: list[str], log: Path) -> None:
     tail = []
     with log.open("x", encoding="utf-8") as stream:
         process = subprocess.Popen(args, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -177,9 +181,74 @@ def replace(video: Path, output: Path, config: dict, *, seconds: float | None = 
             if process.poll() is None:
                 process.terminate()
                 process.wait()
-    report = json.loads(output.with_suffix(".timing.json").read_text(encoding="utf-8"))
-    if report["config"] != expected or not report.get("decode_passed"):
-        raise RuntimeError("换背景结果与当前视频设置不一致，已停止后续导出。")
+
+
+def _verify_output(output: Path, frames: int, duration: float, audio_streams: int) -> None:
+    result = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(output),
+                             "-map", "0:v:0", "-an", "-f", "null", "-"], capture_output=True, text=True)
+    if result.returncode or result.stderr.strip():
+        raise RuntimeError(f"增强合成解码检查失败：{result.stderr[-2000:]}")
+    info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-show_format",
+                                               "-of", "json", str(output)]))
+    video = next(s for s in info["streams"] if s.get("codec_type") == "video")
+    if int(video.get("nb_frames", -1)) != frames:
+        raise RuntimeError("增强合成帧数与蒙版不一致。")
+    if abs(float(info["format"]["duration"]) - duration) > 0.12:
+        raise RuntimeError("增强合成时长与原片不一致。")
+    if sum(s.get("codec_type") == "audio" for s in info["streams"]) != audio_streams:
+        raise RuntimeError("增强合成音轨数量与原片不一致。")
+
+
+def replace(video: Path, output: Path, config: dict, *, seconds: float | None = None) -> dict:
+    value = options(config)
+    python, script, model = runtime()
+    expected = source_config(video, seconds)
+    cache, reuse = cache_location(expected, seconds is not None)
+    enhanced = value["person"] == "enhanced"
+    args = [str(python), "-u", str(script), str(video), "--work-dir", str(cache), "--model", str(model)]
+    args += ["--matte-only"] if enhanced else ["--background", value["image"], "--output", str(output)]
+    if seconds is not None:
+        args.extend(["--seconds", str(seconds)])
+    if reuse:
+        args.append("--reuse-matte")
+    print("换背景：" + ("复用已校验的人物蒙版…" if reuse else "识别人物并保留动作…"), flush=True)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    log = output.with_suffix(".log")
+    tick = time.perf_counter()
+    _run_tool(args, log)
+    if not enhanced:
+        report = json.loads(output.with_suffix(".timing.json").read_text(encoding="utf-8"))
+        if report["config"] != expected or not report.get("decode_passed"):
+            raise RuntimeError("换背景结果与当前视频设置不一致，已停止后续导出。")
+        report["person"] = "basic"
+    else:
+        import person_composite
+        manifest = json.loads((cache / "matte.json").read_text(encoding="utf-8"))
+        alpha = cache / "alpha.mkv"
+        if manifest["config"] != expected or digest(alpha) != manifest["alpha_sha256"]:
+            raise RuntimeError("人物蒙版与当前视频设置不一致，已停止后续导出。")
+        mask_seconds = time.perf_counter() - tick
+        print("增强人物合成：边缘去色溢、光色匹配、背景景深…", flush=True)
+        composite_tick = time.perf_counter()
+        if output.exists():
+            raise FileExistsError(f"输出已存在：{output}")
+        result = person_composite.render(video, alpha, Path(value["image"]), output,
+                                         width=expected["width"], height=expected["height"],
+                                         duration=expected["duration"], frames=manifest["frames"],
+                                         p=value["person_params"])
+        composite_seconds = time.perf_counter() - composite_tick
+        info = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(video)]))
+        audio = sum(s.get("codec_type") == "audio" for s in info["streams"])
+        _verify_output(output, manifest["frames"], expected["duration"], audio)
+        report = dict(backend="RVM MobileNetV3 FP32 ONNX CPU + enhanced person compositing",
+                      config=expected, frames=manifest["frames"], reused_matte=reuse,
+                      mask_seconds=0 if reuse else mask_seconds, composite_seconds=composite_seconds,
+                      person="enhanced", person_params=value["person_params"],
+                      color_gains=result["gains"], color_stats=result["color_stats"],
+                      audio="original AAC copied", decode_passed=True,
+                      visual_qc="not performed by script", background_type="static image")
+        save_report = output.with_suffix(".timing.json")
+        save_report.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     report["matte_cache"] = saved_path(cache)
     report["background_sha256"] = digest(Path(value["image"]))
     return report

@@ -93,6 +93,9 @@ def parser():
     p.add_argument("--style-json", type=Path, help="覆盖字幕样式；如 highlight_words 和 font_path")
     p.add_argument("--asr-model", default="small", help="faster-whisper 模型名或已下载模型目录")
     p.add_argument("--prompt", default="普通话口播，简体中文。GEO，AI，llms.txt。")
+    p.add_argument("--person", choices=["basic", "enhanced"], default="basic",
+                   help="人物合成：basic 为已认可基准；enhanced 去边缘色溢、匹配光色、背景景深")
+    p.add_argument("--person-json", type=Path, help="覆盖 enhanced 人物合成参数，见 studio/person_composite.py")
     p.add_argument("--approve-preview", action="store_true", help="已检查换背景预览，允许导出全片")
     return p
 
@@ -124,10 +127,22 @@ def main(argv=None):
     presets = dict(office="现代办公室", study="暖色书房", plants="绿植空间")
     bg = (ROOT / "studio/背景素材" / f"{presets[a.background]}.png"
           if a.background in presets else Path(a.background).expanduser().resolve())
+    person_params = None
+    if a.person_json:
+        if a.person != "enhanced":
+            p.error("--person-json 只用于 --person enhanced")
+        person_params = json.loads(a.person_json.read_text(encoding="utf-8"))
+    if a.person == "enhanced" and a.background == "none":
+        p.error("--person enhanced 用于换背景；保留原背景时无需人物合成")
     config = {"background": {"enabled": a.background != "none", "image": str(bg),
-                             "preview_seconds": a.seconds}}
+                             "preview_seconds": a.seconds, "person": a.person}}
+    if person_params is not None:
+        config["background"]["person_params"] = person_params
     if a.mode != "subtitles":
-        backgrounds.options(config)
+        try:
+            backgrounds.options(config)
+        except ValueError as exc:
+            p.error(str(exc))
         render_cards._font(style)
         if a.background != "none":
             backgrounds.runtime()
@@ -138,6 +153,7 @@ def main(argv=None):
     started = time.perf_counter()
     report = dict(status="running", source=video.name, source_duration=duration,
                   mode=a.mode, speed=a.speed, mirror=a.mirror, style=style,
+                  person=a.person if a.background != "none" else None,
                   subtitles_timeline="source.srt = original; video.srt = rendered",
                   visual_review="pending")
     try:

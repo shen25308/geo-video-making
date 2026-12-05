@@ -1,5 +1,5 @@
 name: 云端视频制作
-run-name: "${{ github.event_name == 'push' && '视频 06/07 六版交付' || format('视频 {0} · {1} · {2}', inputs.video, inputs.mode, inputs.background) }}"
+run-name: "${{ github.event_name == 'push' && '视频 06/07 六版交付' || format('视频 {0} · {1} · {2} · {3}', inputs.video, inputs.mode, inputs.background, inputs.person) }}"
 on:
   push:
     branches: [codex/video-06-07]
@@ -29,6 +29,11 @@ on:
         type: choice
         options: [comic, bubble, electric, plain]
         default: comic
+      person:
+        description: basic 为已认可的人物合成；enhanced 增强合成（去边缘色溢、光色匹配、背景景深）
+        type: choice
+        options: [basic, enhanced]
+        default: basic
       speed:
         description: 播放速度（0.5–2）
         type: string
@@ -53,6 +58,7 @@ jobs:
       MODE: ${{ inputs.mode }}
       BACKGROUND: ${{ inputs.background }}
       STYLE: ${{ inputs.style }}
+      PERSON: ${{ inputs.person }}
       SPEED: ${{ inputs.speed }}
       AUTO_ASR: ${{ inputs.auto_asr }}
       APPROVE_PREVIEW: ${{ inputs.approve_preview }}
@@ -72,6 +78,9 @@ jobs:
           assert os.environ['MODE'] in {'preview', 'full', 'subtitles'}
           assert os.environ['BACKGROUND'] in {'office', 'study', 'plants', 'none'}
           assert os.environ['STYLE'] in {'comic', 'bubble', 'electric', 'plain'}
+          assert os.environ['PERSON'] in {'basic', 'enhanced'}
+          if os.environ['PERSON'] == 'enhanced':
+              assert os.environ['BACKGROUND'] != 'none', 'enhanced 人物合成需要换背景'
           speed = float(os.environ['SPEED'])
           assert math.isfinite(speed) and 0.5 <= speed <= 2
           if os.environ['MODE'] == 'full' and os.environ['BACKGROUND'] != 'none':
@@ -94,6 +103,9 @@ jobs:
         run: |
           args=("examples/$VIDEO_ID/source.mp4" --output-dir outputs/result
                 --mode "$MODE" --background "$BACKGROUND" --style "$STYLE" --speed "$SPEED")
+          if [[ "$BACKGROUND" != 'none' ]]; then
+            args+=(--person "$PERSON")
+          fi
           if [[ "$AUTO_ASR" != 'true' ]]; then
             args+=(--srt "examples/$VIDEO_ID/source.srt")
           fi

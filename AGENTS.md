@@ -23,6 +23,10 @@ digital-human model files; do not use them as cloud startup commands.
 - For a new source/background pair, create an 8-second preview, show it, and
   check motion and edges before a full render. If already approved by the user,
   use `--mode full --approve-preview` without asking again.
+- `--person basic` (default) is the user-accepted RVM composite and must stay
+  frame-identical. `--person enhanced` is a comparison look: render it next to
+  basic (`scripts/compare_videos.py`) and use it for full renders only after the
+  user approves it for that source/background pair.
 - Preserve original audio. Mirroring applies to footage, not the subtitles.
   `source.srt` uses source timing; `video.srt` uses rendered timing.
 - Do not claim ASR is fully correct from segmentation tests. Do not claim visual

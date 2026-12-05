@@ -32,22 +32,26 @@ def probe(path):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('input', type=Path)
-    p.add_argument('--background', required=True, type=Path)
-    p.add_argument('--output', required=True, type=Path)
+    p.add_argument('--background', type=Path, help='Required unless --matte-only')
+    p.add_argument('--output', type=Path, help='Required unless --matte-only')
     p.add_argument('--work-dir', required=True, type=Path, help='New directory; or valid cache with --reuse-matte')
     p.add_argument('--model', type=Path, default=Path.home()/'.codex/models/rvm/rvm_mobilenetv3_fp32.onnx')
     p.add_argument('--seconds', type=float, help='Test the beginning; omit for full video')
     p.add_argument('--reuse-matte', action='store_true')
+    p.add_argument('--matte-only', action='store_true',
+                   help='Create or verify alpha.mkv and matte.json only; another compositor uses them')
     a = p.parse_args()
+    if not a.matte_only and (a.background is None or a.output is None):
+        p.error('--background and --output are required unless --matte-only')
     start = time.perf_counter()
     for tool in ('ffmpeg', 'ffprobe'):
         if not shutil.which(tool):
             p.error(f'Missing {tool}')
-    for path in (a.input, a.background, a.model):
+    for path in (a.input, a.model) + (() if a.matte_only else (a.background,)):
         if not path.is_file():
             p.error(f'File missing: {path}')
-    report = a.output.with_suffix('.timing.json')
-    if a.output.suffix.lower() != '.mp4' or a.output.exists() or report.exists():
+    report = None if a.matte_only else a.output.with_suffix('.timing.json')
+    if report and (a.output.suffix.lower() != '.mp4' or a.output.exists() or report.exists()):
         p.error('Choose a new .mp4 output and timing report')
     if a.seconds is not None and a.seconds <= 0:
         p.error('--seconds must be positive')
@@ -84,7 +88,8 @@ def main():
     elif a.work_dir.exists():
         p.error('Work directory exists; use a new one or --reuse-matte for a completed cache')
     a.work_dir.mkdir(parents=True, exist_ok=a.reuse_matte)
-    a.output.parent.mkdir(parents=True, exist_ok=True)
+    if not a.matte_only:
+        a.output.parent.mkdir(parents=True, exist_ok=True)
     preflight = time.perf_counter() - start
     processing = time.perf_counter()
     mask_seconds = 0
@@ -130,6 +135,11 @@ def main():
         cached = dict(config=config, frames=frames, alpha_sha256=digest(mask),
                       original_mask_seconds=mask_seconds)
         manifest.write_text(json.dumps(cached, indent=2))
+    if a.matte_only:
+        print(json.dumps(dict(config=config, frames=cached['frames'], reused_matte=a.reuse_matte,
+                              mask_seconds=mask_seconds, work_dir=str(a.work_dir.resolve()),
+                              wall_seconds=time.perf_counter() - start), indent=2))
+        return
     # Both foreground and mask use exactly the same 30fps timeline.
     tick = time.perf_counter()
     graph = (f'[0:v]scale={w}:{h}:force_original_aspect_ratio=increase,crop={w}:{h},'

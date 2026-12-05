@@ -2,7 +2,7 @@
 
 这是从本地“geo视频”文件夹整理的可运行项目，供 Codex / ChatGPT 云端 AI 处理口播视频。
 
-已有能力：中文语音识别、人工校对字幕、人物抠像换静态背景、漫画字幕、镜像、保持音调的变速、MP4 导出。输入是现有视频；文生视频、换声音和数字人口型生成需要另外接入模型或服务。
+已有能力：中文语音识别、人工校对字幕、人物抠像换静态背景（可选增强人物合成）、漫画字幕、镜像、保持音调的变速、MP4 导出。输入是现有视频；文生视频、换声音和数字人口型生成需要另外接入模型或服务，评估见 [数字人口型生成方案](docs/数字人口型方案.md)。
 
 ## 在云端 AI 中使用
 
@@ -46,7 +46,27 @@ bash scripts/setup_cloud.sh --with-asr
 
 省略 `--srt` 会用 faster-whisper small 识别完整原片。已有校对字幕时可以只运行 `bash scripts/setup_cloud.sh`，不安装语音识别环境。只识别字幕用 `--mode subtitles`，校对生成的 `source.srt` 后再次传给 `--srt`。
 
-选项：`--background office|study|plants|none` 或自定义图片路径；`--style comic|bubble|electric|plain`；`--no-mirror` 取消镜像；`--style-json` 指定字体、字号、关键词颜色等样式。Linux 使用 Noto 中文字体，与 Mac 字体的字形略有差异。
+选项：`--background office|study|plants|none` 或自定义图片路径；`--person basic|enhanced` 选择人物合成方式（见下节）；`--style comic|bubble|electric|plain`；`--no-mirror` 取消镜像；`--style-json` 指定字体、字号、关键词颜色等样式。Linux 使用 Noto 中文字体，与 Mac 字体的字形略有差异。
+
+## 人物合成：认可基准与增强版
+
+换背景时默认 `--person basic`，即 2026-10 用户认可的 RVM 合成，逐帧结果与以前相同。`--person enhanced` 使用同一份 RVM 蒙版，只改进人物与新背景的融合：
+
+- 边缘去色溢：头发、肩膀、手臂边缘的半透明像素改用人物颜色，减少原背景墙色残留形成的灰边（blur-fusion 前景色估计）。
+- 蒙版整理：去掉 3% 以下的淡雾，平滑小幅边缘闪烁；运动中的手不做平滑，也不腐蚀蒙版，不会切掉手指或手臂。
+- 光色匹配：用人物与背景中的近中性色（白 T 恤、墙面）估计白平衡，人物向背景色温轻微靠拢（最多 ±10%，全片固定不闪）。找不到中性色参考时不调色，并写入报告。
+- 景深与接触阴影：背景轻微虚化，人物身后加柔和阴影；边缘带一点背景环境光（light wrap）。
+
+```bash
+.venv/bin/python make_video.py examples/video-05/source.mp4 \
+  --srt examples/video-05/source.srt --background office --style comic --speed 0.93 \
+  --person enhanced --mode preview --output-dir outputs/video05-enhanced-preview
+.venv/bin/python scripts/compare_videos.py \
+  outputs/video05-preview/video.mp4 outputs/video05-enhanced-preview/video.mp4 \
+  --labels 认可基准 增强合成 --output outputs/video05-compare/对比.mp4
+```
+
+参数可用 `--person-json` 覆盖，例如 `{"background_blur": 0, "shadow": 0.1}`；全部参数及范围见 `studio/person_composite.py` 顶部。增强版需要连续播放对比确认，确认前继续以基准版为准。8 秒预览实测增强合成约 70 ms/帧（4 核 CPU）；按此推算一分钟视频约多 2 分钟，全片耗时尚未实测。
 
 ## 成片下载到本地
 
@@ -73,7 +93,7 @@ bash scripts/setup_cloud.sh --with-asr
 
 ## 限制与依赖
 
-- 换背景使用 RVM MobileNetV3 ONNX CPU，静态图片背景，输出统一 30 fps。输入需为已转正、偶数尺寸、方形像素的 SDR 视频，AAC 音轨或无声音。
+- 换背景使用 RVM MobileNetV3 ONNX CPU，静态图片背景，输出统一 30 fps。增强合成改善边缘与融合，不会修复 RVM 漏抠或多抠的区域。输入需为已转正、偶数尺寸、方形像素的 SDR 视频，AAC 音轨或无声音。
 - 复杂遮挡、头发和快速手势需要预览检查。不会重新生成输入人物或声音。
 - 默认使用 CPU，不假定云端环境有 NVIDIA GPU。当前项目不包含文生视频或数字人口型生成环境。
 - GitHub Actions 会消耗账号的运行额度及临时产物存储，具体以账号设置为准。仅手动触发，推送不会自动制作视频。
